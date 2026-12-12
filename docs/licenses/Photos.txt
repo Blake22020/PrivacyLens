@@ -1,0 +1,7 @@
+PrivacyLens opening screen. Photographs from the design-taste-frontend library,
+cropped and resized, with a pixelation effect on the mountain photograph.
+Unsplash License https://unsplash.com/license
+
+photo-507 — Jeff Sheldon, https://unsplash.com/photos/oOFrXiz8-0A
+photo-809 — Namphuong Van, https://unsplash.com/photos/sP4UZnpSiN4
+photo-640 — Sarah Bürvenich, Unsplash via Lorem Picsum, image 640

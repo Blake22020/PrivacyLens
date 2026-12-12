@@ -15,3 +15,8 @@ PrivacyLens-main.bundle
 .agents/
 .aws/
 .codex/
+.windows-python/
+.windows-bundle.json
+artifacts/
+
+.taste-skill/
