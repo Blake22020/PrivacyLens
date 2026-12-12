@@ -1,0 +1,20 @@
+{
+  "weights": {"face": 14, "document": 18, "name": 4, "address": 8, "phone": 14, "plate": 12, "qr": 16, "secret": 18, "metadata": 12, "school": 3, "city": 2, "manual": 0},
+  "critical": ["document", "phone", "qr", "secret", "metadata"],
+  "scenarios": {
+    "public": {"label": "Открытая публикация", "multiplier": 1.25, "threshold": 12},
+    "conference": {"label": "Конференция", "multiplier": 1, "threshold": 16},
+    "internal": {"label": "Внутренний обмен", "multiplier": 0.65, "threshold": 24},
+    "social": {"label": "Социальные сети", "multiplier": 1.4, "threshold": 10},
+    "press": {"label": "СМИ и пресс-релиз", "multiplier": 1.2, "threshold": 12},
+    "education": {"label": "Учебный материал", "multiplier": 1, "threshold": 16},
+    "archive": {"label": "Долгое хранение", "multiplier": 1.15, "threshold": 12}
+  },
+  "edges": [
+    {"types": ["name", "school"], "weight": 12, "label": "Имя и учебное заведение"},
+    {"types": ["face", "name"], "weight": 14, "label": "Лицо и имя"},
+    {"types": ["plate", "address"], "weight": 14, "label": "Номер и адрес"},
+    {"types": ["name", "school", "city"], "weight": 25, "scenarios": {"public": 30, "internal": 14}, "label": "Имя, школа и город"},
+    {"types": ["face", "name", "school"], "weight": 24, "label": "Лицо, имя и школа"}
+  ]
+}

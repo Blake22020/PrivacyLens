@@ -1,0 +1,21 @@
+{
+  "productName": "PrivacyLens",
+  "version": "0.1.0",
+  "identifier": "org.privacylens.desktop",
+  "build": {"beforeDevCommand": "npm run dev", "devUrl": "http://127.0.0.1:1438", "beforeBuildCommand": "npm run build", "frontendDist": "../dist"},
+  "app": {
+    "windows": [{"title":"PrivacyLens","width":1440,"height":920,"minWidth":820,"minHeight":640,"decorations":false}],
+    "security": {"csp": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src ipc: http://ipc.localhost"}
+  },
+  "bundle": {"active": true, "targets": ["deb", "nsis"], "icon": ["icons/icon.png", "icons/icon.ico"],
+    "resources": {
+      "../engine/*.py": "engine/",
+      "../config/*.json": "config/",
+      "../docs/licenses/*.txt": "licenses/",
+      "../models/*.onnx": "models/",
+      "../models/PP-OCRv5_mobile_det/inference.*": "models/PP-OCRv5_mobile_det/",
+      "../models/cyrillic_PP-OCRv5_mobile_rec/inference.*": "models/cyrillic_PP-OCRv5_mobile_rec/",
+      "../dataset/*.png": "dataset/",
+      "../dataset/manifest.json": "dataset/manifest.json"
+    }}
+}
