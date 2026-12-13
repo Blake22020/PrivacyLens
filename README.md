@@ -114,3 +114,7 @@ PYTHON="$PWD/artifacts/android-python/bin/python" bash scripts/build-android.sh
 .venv/bin/python -m engine.bench --count 400 --split all --scenario conference --threshold 16 \
   --output benchmark-current.json --checkpoint benchmark-current.partial.json
 ```
+
+## Проверки версии 1.0.0
+
+На независимой синтетической выборке из 40 изображений настольный детектор достиг полноты 95,24% и точности 86,42%. Разметка не содержит лиц, результат не переносится автоматически на реальные фотографии и Android. На Linux прошли 42 теста Python, включая повторную проверку экспорта. Подробные данные и ограничения приведены в [результатах](docs/results.md).
