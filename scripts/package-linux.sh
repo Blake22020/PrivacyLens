@@ -15,6 +15,8 @@ mkdir -p "$stage"/{engine,config,licenses,models}
 cp engine/*.py "$stage/engine/"
 cp config/risk.json "$stage/config/"
 cp docs/licenses/*.txt "$stage/licenses/"
+mkdir -p "$stage/docs/media"
+cp docs/media/sample-before.png "$stage/docs/media/"
 cp models/yunet.onnx "$stage/models/"
 for model in PP-OCRv5_mobile_det cyrillic_PP-OCRv5_mobile_rec; do
     mkdir "$stage/models/$model"

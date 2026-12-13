@@ -108,7 +108,7 @@ def test_adaptive_pixelation_and_manual_style_override(tmp_path, monkeypatch):
 
 
 @pytest.mark.skipif(not (MODELS / "yunet.onnx").is_file() or
-                    not (ROOT / "dataset/sample-001.png").is_file(), reason="Run model and corpus setup first")
+                    not (ROOT / "docs/media/sample-before.png").is_file(), reason="Run model setup first")
 def test_actual_detectors_and_export_use_verified_bytes(tmp_path, monkeypatch):
     analyze = service.analyze
     scans = []
@@ -120,7 +120,7 @@ def test_actual_detectors_and_export_use_verified_bytes(tmp_path, monkeypatch):
     monkeypatch.setattr(service, "analyze", count_scan)
     monkeypatch.setattr("engine.verify.analyze", count_scan)
     workspace = service.Workspace(tmp_path)
-    picture = workspace.execute("load", {"path": str(ROOT / "dataset/sample-001.png")})
+    picture = workspace.execute("load", {"path": str(ROOT / "docs/media/sample-before.png")})
     assert picture["ready"]
     assert {"name", "school", "qr", "metadata"} <= {feature["kind"] for feature in picture["features"]}
     assert not any(feature["kind"] == "plate" for feature in picture["features"])
@@ -134,16 +134,22 @@ def test_actual_detectors_and_export_use_verified_bytes(tmp_path, monkeypatch):
     options.update(selected=cut["selected"], threshold=16)
     first = workspace.execute("prepare", options)
     changed = workspace.execute("prepare", {**options, "manual": [[50, 45, 300, 110]]})
-    assert first["exportable"] and changed["exportable"]
+    assert not first["exportable"] and not changed["exportable"]
     assert first["verification"]["sha256"] != changed["verification"]["sha256"]
-    assert scans == ["sample-001.png"]
-    workspace.execute("export", {"path": str(png)})
-    assert hashlib.sha256(png.read_bytes()).hexdigest() == changed["verification"]["sha256"]
+    assert scans == ["sample-before.png"]
+    with pytest.raises(ValueError):
+        workspace.execute("export", {"path": str(png), "sha256": changed["verification"]["sha256"]})
+    assert not png.exists()
     checked = workspace.execute("verify", options)
     assert checked["exportable"], checked["verification"]
-    assert scans == ["sample-001.png", "redacted.png"]
+    assert scans == ["sample-before.png", "redacted.png"]
+    with pytest.raises(ValueError, match="изменился"):
+        workspace.execute("export", {"path": str(png), "sha256": changed["verification"]["sha256"]})
+    digest = checked["verification"]["sha256"]
+    with pytest.raises(ValueError, match="отдельный"):
+        workspace.execute("export", {"path": str(workspace.source), "sha256": digest})
     for path in (png, archive_path):
-        workspace.execute("export", {"path": str(path)})
+        workspace.execute("export", {"path": str(path), "sha256": digest})
     with zipfile.ZipFile(archive_path) as archive:
         raw = archive.read("image.png")
         report = json.loads(archive.read("report.json"))
@@ -155,3 +161,39 @@ def test_actual_detectors_and_export_use_verified_bytes(tmp_path, monkeypatch):
     workspace.execute("evaluate", options)
     with pytest.raises(ValueError):
         workspace.execute("export", {"path": str(png)})
+
+
+def test_invalid_files_and_pixel_limit_have_actionable_errors(tmp_path, monkeypatch):
+    path = tmp_path / "фото.png"
+    path.write_bytes(b"broken")
+    with pytest.raises(ValueError, match="формат"):
+        open_image(path)
+    monkeypatch.setattr(Image, "MAX_IMAGE_PIXELS", 20)
+    Image.new("RGB", (6, 6)).save(path)
+    with pytest.raises(ValueError, match="32 Мп"):
+        open_image(path)
+
+
+def test_common_sensitive_labels():
+    from engine.detect import text_kinds
+    for label in ["Дата рождения: 01.02.2000", "Логин: example", "Домофон: 1234", "1234567890123456"]:
+        assert "secret" in text_kinds(label)
+    assert "phone" in text_kinds("+79991234567")
+    assert "address" in text_kinds("Адрес: Тестовая, 7")
+    assert "name" in text_kinds("Фамилия: Иванова")
+
+
+def test_failed_rescan_revokes_export(tmp_path, monkeypatch):
+    source = Image.new("RGB", (42, 42), "white")
+    monkeypatch.setattr(service, "analyze", lambda _: (source, [], [], True, []))
+    monkeypatch.setattr("engine.verify.exiftool", lambda: None)
+    workspace = service.Workspace(tmp_path)
+    workspace.execute("load", {"path": str(tmp_path / "input.png")})
+    options = dict(scenario="conference", threshold=0, selected=[])
+    monkeypatch.setattr("engine.verify.analyze", lambda _: (source, [], [], True, []))
+    verified = workspace.execute("verify", options)
+    assert verified["exportable"]
+    monkeypatch.setattr("engine.verify.analyze", lambda _: (source, [], [], False, []))
+    assert not workspace.execute("verify", options)["exportable"]
+    with pytest.raises(ValueError, match="проверку"):
+        workspace.execute("export", dict(path=str(tmp_path / "copy.png"), sha256=verified["verification"]["sha256"]))

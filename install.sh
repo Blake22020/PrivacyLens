@@ -52,6 +52,8 @@ cleanup() {
 trap cleanup EXIT
 
 cp -R -- engine config docs/licenses "$stage/"
+mkdir -p "$stage/docs/media"
+cp docs/media/sample-before.png "$stage/docs/media/"
 mkdir -- "$stage/models"
 cp -- requirements.txt src-tauri/icons/icon.png "$stage/"
 mkdir -- "$stage/scripts"

@@ -13,7 +13,7 @@ from functools import lru_cache
 
 import cv2
 import numpy as np
-from PIL import Image, ImageOps
+from PIL import Image, ImageOps, UnidentifiedImageError
 
 from .graph import ROOT
 
@@ -23,14 +23,14 @@ Image.MAX_IMAGE_PIXELS = 32_000_000
 WARN = "Распознавание может пропустить данные. Проверьте изображение вручную."
 
 PATTERNS = {
-    "phone": r"(?<!\d)(?:\+?[178][ .-]?)?\(?\d{3}\)?[ .-]\d{3}[ .-]\d{2}[ .-]?\d{2}(?!\d)",
-    "address": r"\b(?:ул\.|улица |проспект |street |address\s*:)|\b\d{1,5}\s+\w+\s+(?:St|Rd|Ave|Street)\b",
+    "phone": r"\b(?:телефон|phone)\s*[:：]|(?<!\d)\+?\d{10,15}(?!\d)|(?<!\d)(?:\+?[178][ .-]?)?\(?\d{3}\)?[ .-]\d{3}[ .-]\d{2}[ .-]?\d{2}(?!\d)",
+    "address": r"\b(?:ул\.|улица |проспект |street |(?:address|адрес)\s*[:：]|кв\.|квартира |дом\s*\d)|\b\d{1,5}\s+\w+\s+(?:St|Rd|Ave|Street)\b",
     "plate": r"\b[АВЕКМНОРСТУХABEKMHOPCTYX]\s?\d{3}\s?[АВЕКМНОРСТУХABEKMHOPCTYX]{2}\s?\d{2,3}\b|\b[A-Z]{2}\d{2}\s?[A-Z]{3}\b",
     "school": r"\b(?:школа|лицей|гимназия|school|academy)\b",
     "city": r"\b(?:город |г\.\s*|city\s*:)",
-    "name": r"\b(?:имя|фио|name|student)\s*:",
+    "name": r"\b(?:имя|фио|name|student|фамилия)\s*[:：.]",
     "document": r"\b(?:паспорт|удостоверение личности|водительское удостоверение|passport|identity card|driver.s licen[cs]e)\b",
-    "secret": r"\b(?:пароль|секретно|ключ доступа|password|confidential|api[ _-]?key|token|снилс|инн)\b|\b\d{4}(?:[ -]\d{4}){3}\b",
+    "secret": r"\b(?:пароль|логин|уч[её]тная запись|дата рождения|домофон|username|date of birth|секретно|ключ доступа|password|confidential|api[ _-]?key|token|снилс|инн)\b|\b\d{4}(?:[ -]?\d{4}){3}\b",
 }
 CYRILLIC = re.compile("[А-Яа-яЁё]")
 OCR_WORD = re.compile("[A-Za-zА-Яа-яЁё]+")
@@ -39,6 +39,15 @@ EVENT_LABEL = re.compile(r"(?:семинар|вебинар|лекция|кон�
 
 
 def open_image(path):
+    try:
+        return _decode_image(path)
+    except (Image.DecompressionBombWarning, Image.DecompressionBombError) as error:
+        raise ValueError("Слишком большое изображение. Уменьшите его до 32 Мп.") from error
+    except (UnidentifiedImageError, OSError, SyntaxError) as error:
+        raise ValueError("Не удалось прочитать изображение. Проверьте формат файла и доступ к нему.") from error
+
+
+def _decode_image(path):
     with warnings.catch_warnings():
         warnings.simplefilter("error", Image.DecompressionBombWarning)
         with Image.open(path) as original:

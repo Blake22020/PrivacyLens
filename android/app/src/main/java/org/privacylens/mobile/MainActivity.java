@@ -44,6 +44,9 @@ public final class MainActivity extends Activity {
     private LinearLayout screen;
     private MaskCanvas editor;
     private TextView hint;
+    private LinearLayout workspace, tools;
+    private ScrollView toolScroll;
+    private FrameLayout stage;
     private Button undo, redo, save, preview, fit;
     private boolean busy, lesson, example;
     private Uri source;
@@ -56,7 +59,7 @@ public final class MainActivity extends Activity {
         detector = new Detector(getAssets());
         settings.scenario = prefs.getString("scenario", "conference");
         settings.limit = prefs.getInt("limit", risk.threshold(settings.scenario));
-        settings.effect = prefs.getString("effect", "adaptive");
+        settings.effect = prefs.getString("effect", "solid");
         settings.method = prefs.getString("method", "all");
         lesson = !prefs.getBoolean("introduced", false);
         prefs.edit().putBoolean("introduced", true).apply();
@@ -128,6 +131,12 @@ public final class MainActivity extends Activity {
 
     private void home() {
         editor = null;
+        // The detached controls keep their entire view tree (and bitmap) alive.
+        undo = redo = save = preview = fit = findings = quick = null;
+        hint = null;
+        workspace = tools = null;
+        toolScroll = null;
+        stage = null;
         source = null;
         doc = null;
         startScreen();
@@ -200,11 +209,27 @@ public final class MainActivity extends Activity {
         super.onConfigurationChanged(config);
         if (editor == null)
             home();
-        else
+        else {
+            layoutEditor();
             updateHint();
+        }
+    }
+
+    private void layoutEditor() {
+        boolean landscape = wide();
+        workspace.setOrientation(landscape ? HORIZONTAL : VERTICAL);
+        LayoutParams area = landscape ? new LayoutParams(0, MATCH_PARENT, 1)
+                                      : new LayoutParams(MATCH_PARENT, 0, 1);
+        area.setMargins(ui.dp(12), ui.dp(6), landscape ? 0 : ui.dp(12), landscape ? ui.dp(12) : 0);
+        stage.setLayoutParams(area);
+        toolScroll.setLayoutParams(landscape
+                ? new LayoutParams(ui.dp(Math.min(354, getResources().getConfiguration().screenWidthDp / 2)), MATCH_PARENT)
+                : new LayoutParams(MATCH_PARENT, WRAP_CONTENT));
+        toolScroll.setFillViewport(landscape);
     }
 
     private void edit(Document loaded, Uri uri) {
+        demo = null;
         doc = loaded;
         lesson = false;
         example = uri == null;
@@ -218,15 +243,20 @@ public final class MainActivity extends Activity {
         addControl(row, redo);
         addControl(row, ui.control("Настройки", TUNE, this::options));
 
-        FrameLayout stage = new FrameLayout(this);
-        LayoutParams area = new LayoutParams(MATCH_PARENT, 0, 1);
-        area.setMargins(ui.dp(12), ui.dp(6), ui.dp(12), 0);
-        screen.addView(stage, area);
+        workspace = ui.group(VERTICAL);
+        screen.addView(workspace, new LayoutParams(MATCH_PARENT, 0, 1));
+        stage = new FrameLayout(this);
+        workspace.addView(stage);
+        tools = ui.group(VERTICAL);
+        toolScroll = new ScrollView(this);
+        toolScroll.addView(tools, MATCH_PARENT, WRAP_CONTENT);
+        workspace.addView(toolScroll);
+        layoutEditor();
         stage.addView(editor, MATCH_PARENT, MATCH_PARENT);
         hint = ui.label("", 14, ui.muted, false);
         hint.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
         hint.setPadding(ui.dp(12), ui.dp(7), ui.dp(12), ui.dp(7));
-        screen.addView(hint, MATCH_PARENT, WRAP_CONTENT);
+        tools.addView(hint, MATCH_PARENT, WRAP_CONTENT);
 
         LinearLayout summary = ui.group(HORIZONTAL);
         summary.setPadding(ui.dp(12), 0, ui.dp(12), ui.dp(8));
@@ -241,11 +271,17 @@ public final class MainActivity extends Activity {
                 params.leftMargin = ui.dp(8);
             summary.addView(b, params);
         }
-        screen.addView(summary, MATCH_PARENT, WRAP_CONTENT);
+        tools.addView(summary, MATCH_PARENT, WRAP_CONTENT);
         LinearLayout actions = ui.group(HORIZONTAL);
         actions.setPadding(ui.dp(12), 0, ui.dp(12), ui.dp(12));
         preview = ui.control("Показать оригинал", EYE, () -> editor.showOriginal(!editor.original()));
         actions.addView(preview, ui.dp(48), ui.dp(48));
+        addControl(actions, ui.control("Сравнить до и после", SPLIT, () -> {
+            if (editor.compare)
+                editor.showOriginal(false);
+            else
+                editor.compare();
+        }));
         fit = ui.control("Показать целиком", FIT, () -> editor.fit());
         addControl(actions, fit);
         preview.setOnLongClickListener(v -> {
@@ -260,10 +296,11 @@ public final class MainActivity extends Activity {
             else
                 exportMenu();
         });
+        save.setPadding(ui.dp(6), ui.dp(8), ui.dp(6), ui.dp(8));
         LayoutParams fill = new LayoutParams(0, WRAP_CONTENT, 1);
         fill.leftMargin = ui.dp(12);
         actions.addView(save, fill);
-        screen.addView(actions, MATCH_PARENT, WRAP_CONTENT);
+        tools.addView(actions, MATCH_PARENT, WRAP_CONTENT);
         refresh();
         enter(stage);
     }
@@ -275,7 +312,9 @@ public final class MainActivity extends Activity {
                 : doc.saved           ? "Копия сохранена"
                 : !doc.current.feasible ? "Закройте обязательные области и снизьте риск"
                 : doc.checked != null && !doc.checked.ready ? "Проверка PNG не завершена · повторите её"
-                : doc.checked != null ? (doc.canSave() ? "Проверка PNG пройдена" : "Проверьте повторные находки")
+                : doc.checked != null && !doc.canSave() ? "Проверьте повторные находки"
+                : doc.checked != null && doc.hits.isEmpty() ? "Ничего не найдено · проверьте вручную"
+                : doc.checked != null ? "Скрыто " + doc.current.hidden + " из " + doc.hits.size() + " · PNG проверен"
                 : !doc.scan.ready       ? "При сохранении проверим PNG ещё раз"
                 : doc.hits.isEmpty()    ? "Ничего не найдено · проверьте вручную"
                                         : "Скрыто " + doc.current.hidden + " из " + doc.hits.size()
@@ -292,10 +331,15 @@ public final class MainActivity extends Activity {
         preview.setEnabled(!busy);
         String label = editor.original() ? "Показать маски" : "Показать оригинал";
         preview.setContentDescription(label);
+        preview.setTooltipText(label);
+        fit.setVisibility(editor.zoomed() ? View.VISIBLE : View.GONE);
         fit.setEnabled(!busy && editor.zoomed());
         save.setEnabled(!busy);
         save.setText(editor.original() ? "К маскам" : doc.saved ? "Готово" : "Сохранить");
-        ui.mark(save, editor.original() ? BACK : doc.saved ? CHECK : SAVE, 22, ui.onAccent);
+        if (editor.zoomed() && (wide() || getResources().getConfiguration().screenWidthDp < 370))
+            save.setCompoundDrawables(null, null, null, null);
+        else
+            ui.mark(save, editor.original() ? BACK : doc.saved ? CHECK : SAVE, 22, ui.onAccent);
         findings.setText("Находки · " + doc.hits.size());
         quick.setText("Проверить");
         ui.mark(quick, CHECK, 18, ui.ink);
@@ -397,7 +441,15 @@ public final class MainActivity extends Activity {
                 progress("Подбираем маски…");
                 Document target = doc;
                 worker.execute(() -> {
-                    target.apply(draft);
+                    try {
+                        target.apply(draft);
+                    } catch (RuntimeException | OutOfMemoryError error) {
+                        finishWork(() -> {
+                            home();
+                            message("Не удалось пересчитать маски. Откройте фото меньшего размера.");
+                        });
+                        return;
+                    }
                     finishWork(() -> {
                         editor.showOriginal(false);
                         if (target.status.contains("FALLBACK") || target.status.equals("FEASIBLE"))
@@ -565,44 +617,41 @@ public final class MainActivity extends Activity {
             verify();
             return;
         }
-        Sheet s = new Sheet(ui, doc.checked == null ? "Сохранить копию" : "Проверка PNG");
+        Sheet s = new Sheet(ui, "Проверка PNG");
         s.note(doc.image.getWidth() + " × " + doc.image.getHeight() + " · Метаданные будут удалены");
         if (!doc.current.feasible)
             s.note("Закройте обязательные области и снизьте риск до порога.");
-        if (doc.checked != null) {
-            if (!doc.checked.ready) {
-                s.section("Проверка PNG не завершена");
-                s.note("Чтобы сохранить копию, повторите проверку.");
-            } else {
-                s.section("Остаточный риск · " + Risk.format(doc.remaining.risk));
-                if (!doc.checked.tags.isEmpty())
-                    s.note("В PNG остались метаданные. Сохранение недоступно.");
-                else if (doc.canSave())
-                    s.note(doc.scan.ready ? "Проверка пройдена."
-                                          : "Первый анализ был неполным. Повторная проверка PNG пройдена.");
-                else if (!doc.remaining.feasible)
-                    s.note("Не удалось автоматически закрыть все данные. Проверьте находки и повторите проверку.");
-                if (!doc.checked.hits.isEmpty())
-                    s.note("Повторные находки · " + doc.checked.hits.size());
-            }
-            for (String note : doc.checked.notes) s.note(note);
-            for (Hit f : doc.checked.hits)
-                if (f.box != null)
-                    s.action(f.label(), FIT, () -> editor.focus(f.box));
+        if (!doc.checked.ready) {
+            s.section("Проверка PNG не завершена");
+            s.note("Чтобы сохранить копию, повторите проверку.");
+        } else {
+            s.section("Остаточный риск · " + Risk.format(doc.remaining.risk));
+            if (!doc.checked.tags.isEmpty())
+                s.note("В PNG остались метаданные. Сохранение недоступно.");
+            else if (doc.canSave())
+                s.note(doc.scan.ready ? "Проверка пройдена."
+                                      : "Первый анализ был неполным. Повторная проверка PNG пройдена.");
+            else if (!doc.remaining.feasible)
+                s.note("Не удалось автоматически закрыть все данные. Проверьте находки и повторите проверку.");
             if (!doc.checked.hits.isEmpty())
-                s.action("Закрыть повторные находки", LOCK, () -> {
-                    for (Hit f : doc.checked.hits)
-                        if (f.box != null)
-                            doc.manual.add(f.box);
-                    editor.redo.clear();
-                    editor.edited();
-                    editor.showOriginal(false);
-                    if (!settings.effect.equals("adaptive") && !settings.effect.equals("solid"))
-                        message("Для непрозрачной заливки выберите сплошную маску.");
-                });
+                s.note("Повторные находки · " + doc.checked.hits.size());
         }
-        s.note("Проверьте результат глазами. Распознавание может пропустить личные данные.");
-        if (doc.checked != null && !doc.checked.ready && doc.current.feasible) {
+        for (String note : doc.checked.notes) s.note(note);
+        for (Hit f : doc.checked.hits)
+            if (f.box != null)
+                s.action(f.label(), FIT, () -> editor.focus(f.box));
+        if (doc.checked.hits.stream().anyMatch(f -> f.box != null))
+            s.action("Закрыть повторные находки", LOCK, () -> {
+                for (Hit f : doc.checked.hits)
+                    if (f.box != null && !doc.automatic.contains(f.box))
+                        doc.automatic.add(new Rect(f.box));
+                editor.redo.clear();
+                editor.edited();
+                editor.showOriginal(false);
+            });
+        s.note("Осмотрите фото перед отправкой. Распознавание может пропустить личные данные.");
+        if (!doc.checked.ready && doc.current.feasible) {
+            s.action("Уточнить маски вручную", FIT, () -> editor.showOriginal(false));
             s.primary("Проверить ещё раз", CHECK, this::verify);
         } else {
             s.action("Проверить ещё раз", CHECK, this::verify);
@@ -700,6 +749,7 @@ public final class MainActivity extends Activity {
         LinearLayout overlay = ui.group(VERTICAL);
         overlay.setBackgroundColor(ui.light ? 0xf0f3f7f6 : 0xf0111315);
         overlay.setClickable(true);
+        screen.clearFocus();
         screen.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS);
         screen.setDescendantFocusability(ViewGroup.FOCUS_BLOCK_DESCENDANTS);
         ProgressBar spinner = new ProgressBar(this);
@@ -746,31 +796,16 @@ public final class MainActivity extends Activity {
                     progressText.setText(progressLabel);
                 });
                 loaded.prepare(detector);
-                if (!loaded.canSave()) {
-                    image.recycle();
-                    finishWork(() -> importFailed(loaded, uri));
-                    return;
-                }
                 loaded.dirty = false;
-                finishWork(() -> edit(loaded, uri));
+                finishWork(() -> {
+                    edit(loaded, uri);
+                    if (!loaded.canSave())
+                        exportMenu();
+                });
             } catch (Exception | OutOfMemoryError error) {
                 finishWork(() -> message("Не удалось обработать фото. Попробуйте другое изображение."));
             }
         });
-    }
-
-    private void importFailed(Document loaded, Uri uri) {
-        Sheet sheet = new Sheet(ui, "Проверка фото не пройдена");
-        if (!loaded.checked.ready) {
-            sheet.note("Не удалось проверить все данные на фото.");
-            for (String note : loaded.checked.notes) sheet.note(note);
-        } else if (!loaded.checked.tags.isEmpty()) {
-            sheet.note("В PNG остались метаданные.");
-        } else {
-            sheet.note("Остаточный риск превышает допустимый порог или остались обязательные области.");
-        }
-        sheet.primary("Проверить ещё раз", CHECK, () -> load(uri));
-        sheet.show();
     }
 
     private void finishWork(Runnable update) {

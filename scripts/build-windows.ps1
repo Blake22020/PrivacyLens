@@ -32,7 +32,7 @@ try {
 
     Invoke-BuildStep uv @('pip', 'install', '--python', $python, '-r', 'requirements.txt')
     Invoke-BuildStep $python @('scripts/models.py')
-    Invoke-BuildStep $python @('-m', 'engine.bench', '--generate-only')
+    Invoke-BuildStep $python @('-X', 'utf8', '-m', 'pytest', '-q', 'tests')
     Invoke-BuildStep npm.cmd @('ci')
     Invoke-BuildStep rustup @('target', 'add', 'x86_64-pc-windows-msvc')
 

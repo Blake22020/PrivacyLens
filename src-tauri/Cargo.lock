@@ -2227,7 +2227,7 @@ dependencies = [
 
 [[package]]
 name = "privacy-lens"
-version = "0.1.0"
+version = "0.3.3"
 dependencies = [
  "serde_json",
  "tauri",

@@ -340,3 +340,32 @@ th { color:var(--muted) }
   .prints:hover .print { translate:none }
   .prints:hover .seal,button:enabled:hover,button:enabled:active { transform:none!important }
 }
+
+.edit-tools,.zoom-tools { display:flex; align-items:center; gap:6px }
+.zoom-tools { gap:0; border-radius:10px; background:var(--page) }
+.zoom-tools button { min-width:36px; min-height:40px; font-variant-numeric:tabular-nums }
+.zoom-tools button:enabled:hover { color:var(--accent) }
+.canvas.zoomed { display:block; height:clamp(340px,60vh,780px); overflow:auto; overscroll-behavior:contain }
+.zoomed .image-frame { margin:auto }
+.zoomed .canvas-loading { padding-top:15vh }
+@media(max-width:620px) {
+  .edit-tools .secondary { flex:1 }
+  .zoom-tools button { min-width:44px; min-height:44px }
+}
+.unsaved { color:var(--warning); white-space:nowrap }
+.coverage .jump-findings { color:var(--ink); gap:4px }
+.coverage .jump-findings:hover { color:var(--accent) }
+.findings { scroll-margin-block:16px }
+.feature-name { min-width:0; overflow-wrap:anywhere }
+.feature-name b { font-weight:600 }
+.advanced-toggle { min-height:40px }
+.advanced-toggle svg { color:var(--muted) }
+@media(min-width:800px) {
+  main:not(.welcome) { padding-top:18px }
+  .heading { margin-bottom:16px }
+  .canvas-toolbar,.canvas-footer { padding-block:10px }
+  .side { gap:10px }
+  .settings,.output { gap:10px }
+  .settings,.risk,.output { padding:14px 16px }
+  .metrics { margin:10px 0 }
+}

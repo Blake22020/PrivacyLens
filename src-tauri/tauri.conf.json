@@ -1,6 +1,6 @@
 {
   "productName": "PrivacyLens",
-  "version": "0.1.0",
+  "version": "0.3.3",
   "identifier": "org.privacylens.desktop",
   "build": {"beforeDevCommand": "npm run dev", "devUrl": "http://127.0.0.1:1438", "beforeBuildCommand": "npm run build", "frontendDist": "../dist"},
   "app": {
@@ -15,7 +15,6 @@
       "../models/*.onnx": "models/",
       "../models/PP-OCRv5_mobile_det/inference.*": "models/PP-OCRv5_mobile_det/",
       "../models/cyrillic_PP-OCRv5_mobile_rec/inference.*": "models/cyrillic_PP-OCRv5_mobile_rec/",
-      "../dataset/*.png": "dataset/",
-      "../dataset/manifest.json": "dataset/manifest.json"
+      "../docs/media/sample-before.png": "docs/media/sample-before.png"
     }}
 }

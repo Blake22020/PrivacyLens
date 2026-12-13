@@ -32,7 +32,7 @@ final class Risk {
         return scenarios.optJSONObject(key).optInt("threshold");
     }
     static class Settings {
-        String scenario = "conference", method = "all", effect = "adaptive";
+        String scenario = "conference", method = "all", effect = "solid";
         int limit = 16;
         Settings copy() {
             Settings s = new Settings();
@@ -120,11 +120,15 @@ final class Risk {
         return String.format(Locale.ROOT, "%.1f", value).replace('.', ',');
     }
 
+    private static boolean fixed(Hit hit) {
+        return hit.kind.equals("manual") || hit.kind.equals("automatic");
+    }
+
     // Exact subset search for small pages. Bound runtime on dense scans and retain
     // the best feasible solution, starting from the greedy upper bound.
     String optimize(List<Hit> hits, Settings s, int order) {
         boolean all = s.method.equals("all");
-        for (Hit f : hits) f.selected = all || critical.contains(f.kind) || f.kind.equals("manual");
+        for (Hit f : hits) f.selected = all || critical.contains(f.kind) || fixed(f);
         if (all)
             return "ALL";
         if (hits.size() > 70) {
@@ -155,7 +159,7 @@ final class Risk {
             return "GREEDY";
         List<Hit> choices = new ArrayList<>();
         for (Hit f : hits)
-            if (f.box != null && !f.kind.equals("manual"))
+            if (f.box != null && !fixed(f))
                 choices.add(f);
         if (choices.size() > 16)
             return "GREEDY_FALLBACK";

@@ -36,8 +36,12 @@ public class Integration {
             assertTrue(document.checked.ready);
             assertTrue(document.canSave());
             assertNotNull(document.verified);
-            document.changed();
+            Risk.Settings tuned = document.settings.copy();
+            tuned.method = "exact";
+            document.apply(tuned);
+            assertTrue(document.hits.stream().filter(f -> f.kind.equals("automatic")).allMatch(f -> f.selected));
             assertNull(document.verified);
+            assertFalse(document.canSave());
         } finally {
             detector.close();
             image.recycle();
@@ -72,6 +76,9 @@ public class Integration {
         ev.recycle();
     }
     void pinch(MaskCanvas m) {
+        move(m, 0, 120, 280);
+        move(m, 3, 135, 305);
+        assertTrue(m.masks.isEmpty());
         move(m, 0, 120, 280);
         move(m, 2, 130, 300);
         two(m, 261, 130, 210);
@@ -181,7 +188,8 @@ public class Integration {
         tick(300);
         find(dialog().getWindow().getDecorView(), Button.class, "Риск и гиперграф").performClick();
         panel("graph");
-        m.compare();
+        tap("Сравнить до и после");
+        assertTrue(m.compare);
         snap("split", 390, 790);
         tap("К маскам");
         tap("Находки · 5");
@@ -270,6 +278,9 @@ public class Integration {
             }
         }
         move(m, 0, 120, 280);
+        move(m, 3, 135, 305);
+        assertTrue(m.masks.isEmpty());
+        move(m, 0, 120, 280);
         move(m, 2, 190, 300);
         move(m, 1, 200, 310);
         assertEquals(1, m.masks.size());
@@ -300,6 +311,23 @@ public class Integration {
             assertTrue(scanned.hits.stream().anyMatch(x -> x.kind.equals("document")));
         }
         detector.close();
+    }
+
+    @Test
+    @Config(qualifiers = "w800dp-h360dp-land-mdpi")
+    public void landscape() throws Exception {
+        start();
+        snap("landscape-home", 800, 360);
+        tap("Попробовать пример");
+        await();
+        snap("landscape-editor", 800, 360);
+        MaskCanvas canvas = find(root, MaskCanvas.class, null);
+        assertTrue(canvas.getHeight() >= 260);
+        tap("Сравнить до и после");
+        assertTrue(canvas.compare);
+        tap("К маскам");
+        assertFalse(canvas.original());
+        assertTrue(canvas.doc.canSave());
     }
 
     @Test

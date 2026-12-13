@@ -74,15 +74,16 @@ class Workspace:
                 raise ValueError("Выберите расширение .json или .csv")
             return True
         if action == "load":
-            source = Path(args["path"]).resolve() if args.get("path") else ROOT / "dataset/sample-001.png"
+            source = Path(args["path"]).resolve() if args.get("path") else ROOT / "docs/media/sample-before.png"
             if not args.get("path") and not source.is_file():
                 bench.generate(self.temporary, 1)
                 source = self.temporary / "sample-001.png"
             image, features, tags, ready, notes = analyze(source)
+            thumbnail = preview(image)
             self.image, self.features, self.source = image, features, source
             self.detectors_ready = ready
             self.checked = None
-            return dict(preview=preview(image), width=image.width, height=image.height, name=source.name,
+            return dict(preview=thumbnail, width=image.width, height=image.height, name=source.name,
                         features=features, tags=tags, ready=ready, notes=notes, critical=CONFIG["critical"])
         if self.image is None:
             raise ValueError("Сначала откройте изображение")
@@ -90,8 +91,10 @@ class Workspace:
             if self.checked is None:
                 raise ValueError("Сначала выполните проверку результата")
             png, report = self.checked
+            if args.get("sha256") != report["verification"]["sha256"]:
+                raise ValueError("Результат изменился. Повторите проверку перед сохранением.")
             path = Path(args["path"]).resolve()
-            if path == self.source or (path.exists() and path.samefile(self.source)):
+            if path == self.source or (path.exists() and self.source.exists() and path.samefile(self.source)):
                 raise ValueError("Выберите отдельный файл для результата")
             if path.suffix.lower() == ".zip":
                 def write_zip(target):
@@ -104,6 +107,7 @@ class Workspace:
             else:
                 raise ValueError("Выберите расширение .zip или .png")
             return True
+        self.checked = None
         scenario, threshold = args["scenario"], float(args["threshold"])
         if not math.isfinite(threshold) or threshold < 0:
             raise ValueError("Порог должен быть конечным неотрицательным числом")
@@ -119,7 +123,6 @@ class Workspace:
         if not selected <= {f["id"] for f in features}:
             raise ValueError("Неизвестный идентификатор маски")
         selected |= {f["id"] for f in features if f["kind"] == "metadata"}
-        self.checked = None
         if action == "optimize":
             return optimize(features, scenario, threshold, args["method"], utility)
         result = evaluate(features, selected, scenario, threshold, utility)
@@ -136,14 +139,14 @@ class Workspace:
         else:
             clean = png_clean(png)
             verification = dict(
-                mode="cached_findings", passed=clean and self.detectors_ready and result["feasible"],
+                mode="cached_findings", passed=False,
                 residual=result["residual"], findings=None, clean_metadata=clean,
                 detectors_ready=self.detectors_ready, sha256=sha256(png).hexdigest(),
                 areas=[], notes=[WARN],
             )
         if not result["feasible"]:
             verification["notes"].insert(0, "Проверьте порог риска и полное покрытие обязательных областей.")
-        if result["feasible"] and verification["passed"]:
+        if action == "verify" and result["feasible"] and verification["passed"]:
             report = dict(scenario=scenario, threshold=threshold, risk_before=result["initial"],
                           modeled_residual=result["residual"], masked_pixels=result["area"],
                           verification={k: v for k, v in verification.items() if k != "areas"},

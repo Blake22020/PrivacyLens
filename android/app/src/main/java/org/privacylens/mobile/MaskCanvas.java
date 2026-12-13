@@ -327,7 +327,7 @@ final class MaskCanvas extends View {
             draft.set((int) Math.floor(Math.min(startX, x)), (int) Math.floor(Math.min(startY, y)),
                     (int) Math.ceil(Math.max(startX, x)), (int) Math.ceil(Math.max(startY, y)));
             if (action == MotionEvent.ACTION_UP) {
-                if (draft.width() * scale >= ui.dp(2) && draft.height() * scale >= ui.dp(2)) {
+                if (Math.abs(x - startX) * scale >= ui.dp(2) && Math.abs(y - startY) * scale >= ui.dp(2)) {
                     masks.add(new Rect(draft));
                     redo.clear();
                     confirmMask();

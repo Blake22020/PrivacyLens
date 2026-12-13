@@ -8,6 +8,11 @@ install_privacylens() (
     local url="https://github.com/Blake22020/PrivacyLens/releases/download/$tag"
     local data_home=${XDG_DATA_HOME:-"$HOME/.local/share"}
     local base="$data_home/privacylens" apps="$data_home/applications"
+    local archive=""
+    if [[ -n ${1:-} ]]; then
+        [[ -f $1 ]] || { echo "Архив не найден: $1" >&2; exit 1; }
+        archive=$(realpath -- "$1")
+    fi
     local stage='' tmp='' entry='' installed=false
 
     if [[ $(uname -sm) != "Linux x86_64" ]] || ! getconf GNU_LIBC_VERSION >/dev/null 2>&1; then
@@ -32,8 +37,12 @@ install_privacylens() (
     tmp=$(mktemp -d "$base/.download.XXXXXXXX")
     stage=$(mktemp -d "$base/install.XXXXXXXX")
     cd "$tmp"
-    echo "Загружаем PrivacyLens $tag…"
-    curl -fsSL --retry 3 "$url/$file" -o "$file"
+    if [[ -n $archive ]]; then
+        cp -- "$archive" "$file"
+    else
+        echo "Загружаем PrivacyLens $tag…"
+        curl -fsSL --retry 3 "$url/$file" -o "$file"
+    fi
     printf '%s  %s\n' "$digest" "$file" | sha256sum --check
     tar -xzf "$file" -C "$stage" --no-same-owner
     chmod 755 "$stage/privacy-lens"
@@ -81,4 +90,4 @@ DESKTOP
 )
 
 # Keep the invocation last so a truncated download cannot start installation.
-install_privacylens
+install_privacylens "$@"

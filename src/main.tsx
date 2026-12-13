@@ -5,7 +5,7 @@ import { PhotoStack } from './PhotoStack';
 import { openBrowserImage, renderBrowserImage } from './browser';
 import { isTauri, invoke } from '@tauri-apps/api/core';
 import { listen } from '@tauri-apps/api/event';
-import { open, save } from '@tauri-apps/plugin-dialog';
+import { confirm, open, save } from '@tauri-apps/plugin-dialog';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import type { DragDropEvent } from '@tauri-apps/api/window';
 import evaIcons from 'eva-icons/outline-icons.json';
@@ -23,7 +23,7 @@ type Feature = {id:string; kind:string; box:Box|null; confidence:number; source:
 type Edge = {ids:string[]; score:number; label:string};
 type Result = {selected:string[]; hidden:string[]; initial:number; residual:number; area:number; cost:number; feasible:boolean; edges:Edge[]; status?:string};
 type Picture = {name:string; preview:string; width:number; height:number; features:Feature[]; ready:boolean; tags:string[]; notes:string[]; critical:string[]};
-type Verified = {preview:string; exportable:boolean; result:Result; verification:{mode:'cached_findings'|'rescan'; passed:boolean; residual:number; findings:number|null; clean_metadata:boolean; sha256:string; notes:string[]; areas:{kind:string;box:Box}[]}};
+type Verified = {preview:string; exportable:boolean; result:Result; verification:{mode:'cached_findings'|'rescan'; passed:boolean; residual:number; findings:number|null; clean_metadata:boolean; detectors_ready:boolean; sha256:string; notes:string[]; areas:{kind:string;box:Box}[]}};
 type Bench = {count:number; scenario:string; threshold:number; split:string; precision:number; recall:number; f1:number; summary:Record<string,Record<string,number>>};
 type Policy = Record<string,{label:string; threshold:number}>;
 type Choice = {value:string;label:string};
@@ -47,7 +47,7 @@ function Graph({features,result,active,onSelect}:{features:Feature[];result:Resu
     const nodes=[...features.map(f=>f.id),...edges.map((_,i)=>'edge-'+i)];
     const points=Object.fromEntries(nodes.map((id,i)=>[id,{x:400+160*Math.cos(i*2.4),y:200+130*Math.sin(i*2.4),vx:0,vy:0}]));
     let frame=0,steps=0;
-    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced=nodes.length>100||matchMedia('(prefers-reduced-motion: reduce)').matches;
     function tick(){
       if(!reduced) {
       for(const id of nodes){const p=points[id]; if(drag.current===id) continue; p.vx+=(400-p.x)*.0008;p.vy+=(200-p.y)*.0008;
@@ -131,8 +131,8 @@ function App() {
   const [policy,setPolicy] = useState(initialPolicy);
   const [scenario,setScenario] = useState('conference');
   const [threshold,setThreshold] = useState(16);
-  const [method,setMethod] = useState('exact');
-  const [maskStyle,setMaskStyle] = useState('adaptive');
+  const [method,setMethod] = useState('all');
+  const [maskStyle,setMaskStyle] = useState('solid');
   const upload = useRef<HTMLInputElement>(null);
   const [manualPreview,setManualPreview] = useState('');
   const [image,setImage] = useState<Picture>();
@@ -141,6 +141,10 @@ function App() {
   const preview = checked?.preview ?? manualPreview;
   const [selected,setSelected] = useState<string[]>([]);
   const [manual,setManual] = useState<Box[]>([]);
+  const [past,setPast] = useState<Edit[]>([]);
+  const [future,setFuture] = useState<Edit[]>([]);
+  const [savedEdit,setSavedEdit] = useState('');
+  const [zoom,setZoom] = useState(1);
   const [active,setActive] = useState('');
   const [view,setView] = useState<'before'|'after'|'compare'>('before');
   const [inspector,setInspector] = useState<'features'|'graph'>('features');
@@ -148,6 +152,7 @@ function App() {
   const [draft,setDraft] = useState<Box>();
   const [split,setSplit] = useState(50);
   const [busy,setBusy] = useState('');
+  const [retry,setRetry] = useState(0);
   const [calculating,setCalculating] = useState(false);
   const [draggingFile,setDraggingFile] = useState(false);
   const jobRunning = useRef(false);
@@ -163,6 +168,9 @@ function App() {
   const options = {scenario,threshold,method,mask_style:maskStyle,manual,selected};
   const [benchScenario,setBenchScenario] = useState('conference');
   const [benchThreshold,setBenchThreshold] = useState(16);
+  const edit = {manual,selected,maskStyle,scenario,threshold};
+  type Edit = typeof edit;
+  const dirty = !!image && savedEdit !== JSON.stringify(edit);
   const hiddenCount = image?.features.filter(f=>checked?.result.hidden.includes(f.id)).length ?? 0;
 
   useEffect(()=>{ document.documentElement.dataset.theme=dark?'dark':'light'; localStorage.setItem('privacy-theme',dark?'dark':'light'); },[dark]);
@@ -221,17 +229,67 @@ function App() {
       }).catch(e=>{if(valid) setError(String(e))});
     },180);
     return ()=>{valid=false; window.clearTimeout(timer)};
-  },[image,scenario,threshold,selected,manual,maskStyle,calculating]);
+  },[image,scenario,threshold,selected,manual,maskStyle,calculating,retry]);
 
   function invalidate() {
+    setResult(undefined);
     setError('');
     setChecked(undefined);
     setManualPreview('');
     setMessage('');
   }
+  function remember() {
+    setPast([...past.slice(-49),edit]);
+    setFuture([]);
+    invalidate();
+  }
+  function step(redo:boolean) {
+    const stack = redo ? future : past;
+    const target = stack.at(-1);
+    if (!target || busy) return;
+    pointer.current=null;
+    setDraft(undefined);
+    setPast(redo ? [...past,edit] : past.slice(0,-1));
+    setFuture(redo ? future.slice(0,-1) : [...future,edit]);
+    setManual(target.manual);
+    setSelected(target.selected);
+    setMaskStyle(target.maskStyle);
+    setScenario(target.scenario);
+    setThreshold(target.threshold);
+    setActive('');
+    invalidate();
+  }
+  async function discard() {
+    if (!dirty) return true;
+    const text='Несохранённые изменения масок будут потеряны. Продолжить?';
+    return desktop ? confirm(text,{title:'PrivacyLens',okLabel:'Продолжить',cancelLabel:'Остаться'}) : window.confirm(text);
+  }
+  const closing = useRef(false);
+  const requestClose = useEffectEvent(async (event:{preventDefault:()=>void})=>{
+    if (!dirty) return;
+    event.preventDefault();
+    if (closing.current) return;
+    closing.current=true;
+    try {
+      if (await discard()) await getCurrentWindow().destroy();
+    } catch (e) {setError(String(e))}
+    finally {closing.current=false}
+  });
+  useEffect(()=>{
+    if (desktop) {
+      const stop=getCurrentWindow().onCloseRequested(event=>requestClose(event));
+      return ()=>{void stop.then(unlisten=>unlisten()).catch(()=>{})};
+    }
+    if (!dirty) return;
+    const warn=(e:BeforeUnloadEvent)=>{e.preventDefault();e.returnValue=true};
+    window.addEventListener('beforeunload',warn);
+    return ()=>window.removeEventListener('beforeunload',warn);
+  },[desktop ? false : dirty]);
   async function job(label:string, action:()=>Promise<void>) {
     if (jobRunning.current) return;
     jobRunning.current=true;
+    pointer.current=null;
+    setDraft(undefined);
     setError(''); setMessage(''); setBusy(label);
     try { await action(); } catch(e) { setError(String(e)); } finally {
       jobRunning.current=false;
@@ -243,12 +301,14 @@ function App() {
     if (!cut.feasible || ['UNKNOWN','INFEASIBLE','MODEL_INVALID'].includes(cut.status ?? '')) {
       throw new Error('Не удалось подобрать маски. Измените настройки или добавьте маски вручную.');
     }
-    setSelected(cut.selected.filter(id=>!/^m[0-9]+$/.test(id)));
+    const ids=cut.selected.filter(id=>!/^m[0-9]+$/.test(id));
     if (cut.status==='FEASIBLE') setMessage('Подобран допустимый набор масок. Проверьте результат.');
+    return ids;
   }
 
   function load(path?:string, file?:File) {
     return job(imageAnalysisLabel,async()=>{
+      if (!await discard()) return;
       const {picture,boxes}:{picture:Picture;boxes:Box[]} = desktop
         ? {picture:await call<Picture>('load',{path}),boxes:[]}
         : await openBrowserImage(file);
@@ -256,6 +316,7 @@ function App() {
       pointer.current=null;
       setDraft(undefined);
       setImage(picture);
+      setPast([]);setFuture([]);setZoom(1);
       setActive('');
       setResult(undefined);
       setInspector('features');
@@ -264,13 +325,16 @@ function App() {
       setSplit(50);
       setDraw(!desktop && !!file);
       setView(!desktop && file?'before':'after');
-      setSelected(picture.features.filter(f=>picture.critical.includes(f.kind)).map(f=>f.id));
+      let ids=picture.features.map(f=>f.id);
       window.scrollTo(0,0);
-      if (desktop) {
+      if (desktop && method!=='all') {
         setCalculating(true);
-        try { await suggest([]); }
+        try { ids=await suggest([]); }
+        catch {setError('Не удалось подобрать маски. Скрыты все найденные области.')}
         finally { setCalculating(false); }
       }
+      setSelected(ids);
+      setSavedEdit(JSON.stringify({...edit,manual:boxes,selected:ids}));
     });
   }
   async function choose() {
@@ -282,19 +346,34 @@ function App() {
   }
   function optimize() {
     void job('Подбор масок…',async()=>{
-      invalidate();
       setCalculating(true);
-      try { await suggest(manual); }
+      try {
+        const ids=await suggest(manual);
+        remember();
+        setSelected(ids);
+      }
       finally { setCalculating(false); }
       setDraw(false);
       setView('after');
     });
   }
+  async function rescan() {
+    let value:Verified;
+    try { value=await call<Verified>('verify',options); }
+    catch (error) {
+      setChecked(undefined);
+      setRetry(n=>n+1);
+      throw error;
+    }
+    setResult(value.result);
+    setChecked(value); setView('after'); setDraw(false);
+    if (!value.exportable) setError(!value.verification.detectors_ready
+      ? 'Не все модели завершили проверку. Повторите сканирование.'
+      : 'Проверка PNG не пройдена. Уточните маски на изображении.');
+    return value;
+  }
   function verify() {
-    void job('Повторное распознавание PNG…',async()=>{
-      const value = await call<Verified>('verify',options);
-      setChecked(value); setView('after'); setDraw(false);
-    });
+    void job('Повторное распознавание PNG…',async()=>{await rescan()});
   }
   async function exportFile(bench=false,report=false) {
     if (!desktop) {
@@ -303,14 +382,19 @@ function App() {
       link.href=manualPreview;
       link.download='privacylens.png';
       link.click();
+      setSavedEdit(JSON.stringify(edit));
       return;
     }
-    await job('Экспорт…',async()=>{
+    await job(!bench&&!checked?.exportable?'Проверяем PNG перед сохранением…':'Экспорт…',async()=>{
+      const verified=bench ? undefined : checked?.exportable ? checked : await rescan();
+      if (!bench && !verified?.exportable) return;
+      setBusy('Экспорт…');
       const path = await save({defaultPath:bench?'privacybench.json':report?'privacylens.zip':'privacylens.png',filters:bench?
         [{name:'JSON',extensions:['json']},{name:'CSV',extensions:['csv']}]:
         report?[{name:'Изображение и отчёт',extensions:['zip']}]:[{name:'Изображение',extensions:['png']}]});
       if (!path) return;
-      await call(bench?'save_bench':'export',{path});
+      await call(bench?'save_bench':'export',{path,sha256:verified?.verification.sha256});
+      if (!bench) setSavedEdit(JSON.stringify(edit));
       setMessage('Файл сохранён.');
     });
   }
@@ -318,29 +402,40 @@ function App() {
   function coordinates(event:PointerEvent<HTMLDivElement>):[number,number] {
     const rect=event.currentTarget.getBoundingClientRect();
     const relative=(value:number)=>Math.max(0,Math.min(1,value));
-    return [Math.round(image!.width*relative((event.clientX-rect.left)/rect.width)),Math.round(image!.height*relative((event.clientY-rect.top)/rect.height))];
+    return [image!.width*relative((event.clientX-rect.left)/rect.width),image!.height*relative((event.clientY-rect.top)/rect.height)];
   }
   function pointerBox(event:PointerEvent<HTMLDivElement>):Box|undefined {
     if (!pointer.current) return;
     const [x,y]=coordinates(event), [a,b]=pointer.current;
-    return [Math.min(x,a),Math.min(y,b),Math.max(x,a),Math.max(y,b)];
+    return [Math.floor(Math.min(x,a)),Math.floor(Math.min(y,b)),Math.ceil(Math.max(x,a)),Math.ceil(Math.max(y,b))];
   }
 
-  const canSave = !busy && (desktop ? checked?.exportable : !!manualPreview && manual.length>0);
+  const canSave = !busy && !draft && (desktop ? !!checked && (checked.exportable || (checked.verification.mode==='cached_findings' && checked.result.feasible && checked.verification.clean_metadata)) : !!manualPreview && manual.length>0);
   const shortcut=useEffectEvent((event:globalThis.KeyboardEvent)=>{
     if (tab!=='studio' || busy) return;
     if (event.key==='Escape' && draw) {
-      if (preview) setView('after');
+      setView('after');
       pointer.current=null;
       setDraw(false);
       setDraft(undefined);
     }
     if (!event.ctrlKey && !event.metaKey) return;
+    if ((event.code==='KeyZ'||event.code==='KeyY') && image && !(event.target instanceof HTMLInputElement)) {
+      event.preventDefault();
+      step(event.shiftKey||event.code==='KeyY');
+      return;
+    }
     if (event.code==='KeyO' || event.code==='KeyS') {
       event.preventDefault();
       if (event.repeat) return;
+      if (event.code==='KeyS' && event.target instanceof HTMLInputElement && event.target.type==='number' && event.target.value!==event.target.defaultValue) {
+        event.target.blur();
+        setMessage('Дождитесь обновления маски и нажмите Ctrl+S ещё раз.');
+        return;
+      }
       if (event.code==='KeyO') void choose();
       else if (canSave) void exportFile();
+      else if (image) setError(checked?.result.feasible?'Дождитесь подготовки PNG или повторите проверку.':'Проверьте маски и допустимый риск перед сохранением.');
     }
   });
   useEffect(()=>{
@@ -366,7 +461,7 @@ function App() {
       return;
     }
     setError('');
-    invalidate();
+    remember();
     setManual(manual.map((mask,i)=>i===index?box:mask));
   }
   const loading = <div className="canvas-loading" role="status">
@@ -374,8 +469,19 @@ function App() {
     <strong>{busy || 'Обновляем предпросмотр…'}</strong>
     {desktop && busy===imageAnalysisLabel && <p>Ищем лица, текст, QR-коды и метаданные.</p>}
   </div>;
+  function showFeature(feature:Feature) {
+    setActive(feature.id);
+    setDraw(false);
+    if (!feature.box) {
+      setMetadataOpen(true);
+      requestAnimationFrame(()=>document.querySelector('.metadata')?.scrollIntoView({block:'nearest'}));
+      return;
+    }
+    setView('before');
+    requestAnimationFrame(()=>document.querySelector('.bbox.active')?.scrollIntoView({block:'center',inline:'center'}));
+  }
   const maskIndex=manual.findIndex((_,index)=>'m'+index===active);
-  const maskKeys=new Set(features.filter(f=>f.box&&(f.kind==='manual'||selected.includes(f.id))).map(f=>String(f.box)));
+  const maskKeys=new Set<string>();
   const residualMasks=checked && !checked.exportable
     ? checked.verification.areas.map(area=>area.box).filter(box=>{
       const key=String(box);
@@ -458,7 +564,7 @@ function App() {
         <div className="heading">
           <div className="file-label"><Icon name="image" size={24}/><div>
             <h1 title={image.name}>{image.name}</h1>
-            <small>{image.width} × {image.height} px</small>
+            <small>{image.width} × {image.height} px{dirty&&<span className="unsaved"> · Не сохранено</span>}</small>
           </div></div>
           <div className="actions">
             <button className="secondary" disabled={!!busy} onClick={choose} title="Открыть изображение (Ctrl+O)"><Icon name="folder"/>Открыть</button>
@@ -469,20 +575,25 @@ function App() {
         <div className="workspace">
           <section className="canvas-card">
             <div className="canvas-toolbar">
-              <button className="secondary" disabled={!!busy} aria-pressed={draw} onClick={()=>{setDraw(!draw);setView(draw&&preview?'after':'before')}}><Icon name="crop"/>{draw?'Завершить':'Ручная маска'}</button>
+              <div className="edit-tools">
+              <button className="secondary" disabled={!!busy} aria-pressed={draw} onClick={()=>{setDraw(!draw);setView(draw?'after':'before')}}><Icon name="crop"/>{draw?'Завершить':'Ручная маска'}</button>
+              <button className="icon-btn" disabled={!!busy||!past.length} aria-label="Отменить правку" title="Отменить (Ctrl+Z)" onClick={()=>step(false)}><Icon name="corner-up-left"/></button>
+              <button className="icon-btn" disabled={!!busy||!future.length} aria-label="Вернуть правку" title="Вернуть (Ctrl+Shift+Z)" onClick={()=>step(true)}><Icon name="corner-up-right"/></button>
+              </div>
               <div className="segmented" role="group" aria-label="Вид изображения">
                 {(['before','after','compare'] as const).map(mode=><button key={mode} aria-pressed={view===mode}
                   disabled={!!busy || (mode!=='before'&&!preview)} onClick={()=>{setView(mode);setDraw(false)}}>
                   {{before:'До',after:'После',compare:'Сравнить'}[mode]}</button>)}
               </div>
             </div>
-            <div className="canvas">
+            <div className={zoom>1?"canvas zoomed":"canvas"}>
               {busy || (view!=='before'&&!preview) ? (error&&!busy ? <button className="secondary" onClick={()=>setView('before')}>Показать оригинал</button> : loading) :
-              <div className={'image-frame '+(draw?'drawing':'')} style={{width:`min(100%, calc(${image.width/image.height} * 56vh))`}}
-                onPointerDown={e=>{if(draw&&!busy&&e.button===0){pointer.current=coordinates(e);e.currentTarget.setPointerCapture(e.pointerId)}}}
-                onPointerMove={e=>{if(draw) followPointer(e);if(pointer.current)setDraft(pointerBox(e))}}
-                onPointerUp={e=>{const box=pointerBox(e);pointer.current=null;setDraft(undefined);if(box&&box[2]-box[0]>=3&&box[3]-box[1]>=3){invalidate();setManual([...manual,box]);setActive('m'+manual.length)}}}
-                onPointerCancel={()=>{pointer.current=null;setDraft(undefined)}}>
+              <div className={'image-frame '+(draw?'drawing':'')} style={{width:`min(${zoom*100}%, calc(${image.width/image.height*zoom} * 56vh))`}}
+                onPointerDown={e=>{if(draw&&!busy&&e.button===0&&e.isPrimary){pointer.current=coordinates(e);e.currentTarget.setPointerCapture(e.pointerId)}}}
+                onPointerMove={e=>{if(draw) followPointer(e);if(e.isPrimary&&pointer.current)setDraft(pointerBox(e))}}
+                onPointerUp={e=>{if(!e.isPrimary)return;const box=pointerBox(e);pointer.current=null;setDraft(undefined);if(box&&box[2]-box[0]>=3&&box[3]-box[1]>=3){remember();setManual([...manual,box]);setActive('m'+manual.length)}}}
+                onPointerCancel={()=>{pointer.current=null;setDraft(undefined)}}
+                onLostPointerCapture={()=>{pointer.current=null;setDraft(undefined)}}>
                 <img draggable={false} src={view==='after'?preview:image.preview} alt={view==='after'?'Обезличенное изображение':'Исходное изображение'}/>
                 {view==='before'&&features.filter(f=>f.box).map(f=><button key={f.id} title={labels[f.kind]} aria-label={labels[f.kind]+' '+f.id} className={'bbox '+(active===f.id?'active ':'')+(f.kind==='manual'||result?.hidden.includes(f.id)?'masked':'')} disabled={draw} style={styleBox(f.box!,image)} onClick={()=>setActive(f.id)}>{f.id}</button>)}
                 {view==='after'&&checked?.verification.areas.map(({kind,box},index)=><span
@@ -499,21 +610,28 @@ function App() {
               </div>}
             </div>
             <div className="canvas-footer">
+              <div className="zoom-tools" role="group" aria-label="Масштаб">
+                <button aria-label="Уменьшить" disabled={zoom===1} onClick={()=>setZoom(zoom/2)}><Icon name="minus"/></button>
+                <button title="Показать целиком" onClick={()=>setZoom(1)}>{zoom}×</button>
+                <button aria-label="Увеличить" disabled={zoom===8} onClick={()=>setZoom(zoom*2)}><Icon name="plus"/></button>
+              </div>
               {desktop && checked && !!image.features.length && <div className="coverage">
-                <strong>Скрыто {hiddenCount} из {image.features.length}</strong>
+                <button className="jump-findings" onClick={()=>{setInspector('features');document.getElementById('findings')?.focus()}} title="Перейти к находкам">
+                    Скрыто {hiddenCount} из {image.features.length}<Icon name="arrow-downward" size={15}/>
+                  </button>
                 {hiddenCount<image.features.length && <button disabled={!!busy} onClick={()=>{
-                  invalidate();
+                  remember();
                   setSelected(image.features.map(f=>f.id));
                   setDraw(false);
                   setView('after');
                 }}>Скрыть всё</button>}
               </div>}
               <small>{draw?'Обведите область мышью. Esc завершит рисование.':view==='compare'?'Слева оригинал, справа результат. Двигайте разделитель.':view==='after'?'Проверьте, все ли личные данные скрыты.':'Выберите рамку на изображении или добавьте ручную маску.'}</small>
-              {maskIndex>=0&&<button className="icon-btn" title="Удалить ручную маску" aria-label="Удалить ручную маску" disabled={!!busy} onClick={()=>{invalidate();setManual(manual.filter((_,i)=>i!==maskIndex));setActive('')}}><Icon name="trash-2"/></button>}
+              {maskIndex>=0&&<button className="icon-btn" title="Удалить ручную маску" aria-label="Удалить ручную маску" disabled={!!busy} onClick={()=>{remember();setManual(manual.filter((_,i)=>i!==maskIndex));setActive('')}}><Icon name="trash-2"/></button>}
             </div>
             {draw&&<button className="by-coordinate" disabled={!!busy} onClick={()=>{
                 const w=image.width,h=image.height;
-                invalidate();
+                remember();
                 setManual([...manual,[Math.floor(w*.25),Math.floor(h*.4),Math.ceil(w*.75),Math.ceil(h*.6)]]);
                 setActive('m'+manual.length);setView('before');setDraw(false);
               }}><Icon name="plus"/>Добавить по координатам</button>}
@@ -531,12 +649,12 @@ function App() {
               <p>В браузере обведите данные прямоугольником. Автоматический поиск доступен в настольной версии.</p>
             </section> : <>
             <section className="panel settings"><h2><Icon name="options-2" size={19}/> Публикация</h2>
-              <SelectMenu id="scenario-select" label="Сценарий" value={scenario} options={Object.entries(policy).map(([value,p])=>({value,label:p.label}))} disabled={!!busy} onChange={value=>{invalidate();setScenario(value);setThreshold(policy[value].threshold)}}/>
-              <SelectMenu id="mask-style-select" label="Как скрыть" value={maskStyle} options={maskChoices} disabled={!!busy} onChange={value=>{invalidate();setMaskStyle(value)}}/><small className="mask-hint">{maskStyle==='adaptive'?'Эффект подбирается для каждой области.':maskStyle==='solid'?'Цвет заливки подбирается для каждой маски по её окружению.':'Эффект на всех масках. Проверьте, остались ли читаемые детали.'}</small>
-              <button className="advanced-toggle" aria-expanded={advanced} onClick={()=>setAdvanced(!advanced)}>{advanced?'Скрыть настройки':'Порог риска и алгоритм'} <span>{advanced?'−':'+'}</span></button>{advanced&&<div className="advanced-fields">
+              <SelectMenu id="scenario-select" label="Сценарий" value={scenario} options={Object.entries(policy).map(([value,p])=>({value,label:p.label}))} disabled={!!busy} onChange={value=>{remember();setScenario(value);setThreshold(policy[value].threshold)}}/>
+              <SelectMenu id="mask-style-select" label="Как скрыть" value={maskStyle} options={maskChoices} disabled={!!busy} onChange={value=>{remember();setMaskStyle(value)}}/><small className="mask-hint">{maskStyle==='adaptive'?'Эффект подбирается для каждой области.':maskStyle==='solid'?'Цвет заливки подбирается для каждой маски по её окружению.':'Эффект на всех масках. Проверьте, остались ли читаемые детали.'}</small>
+              <button className="advanced-toggle" aria-expanded={advanced} onClick={()=>setAdvanced(!advanced)}>{advanced?'Скрыть настройки':'Порог риска и алгоритм'} <Icon name={advanced?'minus':'plus'} size={16}/></button>{advanced&&<div className="advanced-fields">
 
-              <div className="risk-range"><div className="range-head"><label htmlFor="threshold">Допустимый риск</label><strong>{number(threshold)} баллов</strong></div><input id="threshold" type="range" min="0" max="40" step="1" value={Math.min(40,threshold)} disabled={!!busy} onChange={e=>{invalidate();setThreshold(Number(e.target.value))}}/><div className="range-ends"><span>Строже</span><span>Мягче</span></div></div>
-                <SelectMenu id="method-select" label="Алгоритм расчёта" value={method} options={[{value:'exact',label:'Точный · CP-SAT'},{value:'greedy',label:'Быстрый · жадный'}]} disabled={!!busy} onChange={setMethod}/>
+              <div className="risk-range"><div className="range-head"><label htmlFor="threshold">Допустимый риск</label><strong>{number(threshold)} баллов</strong></div><input id="threshold" type="range" min="0" max="40" step="1" value={Math.min(40,threshold)} disabled={!!busy} onChange={e=>{remember();setThreshold(Number(e.target.value))}}/><div className="range-ends"><span>Строже</span><span>Мягче</span></div></div>
+                <SelectMenu id="method-select" label="Алгоритм расчёта" value={method} options={[{value:'all',label:'Скрыть всё'},{value:'exact',label:'Точный · CP-SAT'},{value:'greedy',label:'Быстрый · жадный'}]} disabled={!!busy} onChange={setMethod}/>
               </div>}
               <button className="secondary full" disabled={!image||!!busy} onClick={optimize}><Icon name="flash" size={16}/> Подобрать маски заново</button>
             </section>
@@ -546,17 +664,21 @@ function App() {
               <small>{result?(result.feasible?'Порог соблюдён по модели':'Требуется скрыть дополнительные данные'):'Оценка появится после анализа'}</small>
             </section>}
             <section className="panel output">
-          <p role="status">{error&&!checked?'Предпросмотр недоступен. Измените настройки.':!checked?'Подготавливаем результат…':checked.verification.mode==='rescan'
+          {!checked&&error&&!busy&&<button className="secondary" onClick={()=>{setError('');setRetry(n=>n+1)}}>Повторить подготовку</button>}
+          <p role="status">{error&&!checked?'Не удалось подготовить PNG.':!checked?'Готовим результат…':checked.verification.mode==='rescan'
             ? checked.exportable?'Повторное сканирование пройдено.':'Результат не прошёл повторное сканирование. Уточните маски.'
-            : checked.exportable?'PNG готов. Риск рассчитан по первому сканированию.'
-            : !image.ready?'Для экспорта нужны все модели распознавания.':!checked.verification.clean_metadata?'Не удалось проверить структуру PNG.':'Закройте обязательные области и снизьте риск до допустимого.'}</p>
-          {checked?.verification.mode==='rescan'&&<p>Остаточный риск: {number(checked.verification.residual)} · находок: {checked.verification.findings}</p>}
+            : !checked.verification.clean_metadata?'Не удалось проверить структуру PNG.':!checked.result.feasible?'Закройте обязательные области и снизьте риск до допустимого.'
+            : !image.ready?'Первый анализ неполный. Перед сохранением повторим проверку.':'Перед сохранением повторно проверим готовый PNG.'}</p>
+          {checked?.verification.mode==='rescan'&&!checked.verification.detectors_ready&&<p>{checked.verification.notes.join(' ')}</p>}
+          {checked?.verification.mode==='rescan'&&checked.verification.detectors_ready&&<p>Остаточный риск: {number(checked.verification.residual)} · находок: {checked.verification.findings}</p>}
           <div className="output-actions">
             {!!residualMasks.length&&<button className="secondary" disabled={!!busy} onClick={()=>{
-              invalidate();
-              setManual([...manual,...residualMasks]);
-              setActive('m'+manual.length);
-            }}><Icon name="crop" size={17}/> Закрыть повторные находки</button>}
+              remember();
+              setMaskStyle('solid');
+              setManual([...manual,...residualMasks.filter(box=>!manual.some(m=>String(m)===String(box)))]);
+              setView('after');setDraw(false);
+              setActive('');
+            }}><Icon name="crop" size={17}/> Сплошная заливка всех масок и повторных находок</button>}
             <button className="secondary" disabled={!checked||!!busy} onClick={verify}><Icon name="search" size={17}/> Проверить ещё раз</button>
 
               </div>
@@ -564,14 +686,14 @@ function App() {
             </>}
           </aside>
         </div>
-        {image&&<section className="panel findings"><div className="find-head"><h2>{desktop?'Результаты анализа':'Области'} <span className="count">{features.length}</span></h2>
+        {image&&<section className="panel findings" tabIndex={-1} id="findings"><div className="find-head"><h2>{desktop?'Находки':'Области'} <span className="count">{features.length}</span></h2>
           {desktop&&<div className="segmented"><button className={inspector==='features'?'chosen':''} onClick={()=>setInspector('features')}>Признаки</button><button className={inspector==='graph'?'chosen':''} onClick={()=>setInspector('graph')}><Icon name="share" size={15}/> Гиперграф</button></div>}</div>
-          {inspector==='graph'&&result?<Graph features={features} result={result} active={active} onSelect={id=>{setActive(id);setView('before')}}/>:<div className="feature-grid">{features.map(f=><div key={f.id} className={'feature '+(active===f.id?'active':'')}>
-            <button className="feature-name" onClick={()=>{setActive(f.id);setView('before');setDraw(false);document.querySelector('.canvas-card')?.scrollIntoView({block:'nearest'})}}><span><b>{labels[f.kind]}</b><small>{f.id} · Показать</small></span></button>
-            <label className="mask-toggle"><input type="checkbox" aria-label={'Скрыть '+labels[f.kind]+' '+f.id} checked={f.kind==='manual'||f.kind==='metadata'||selected.includes(f.id)} disabled={!!busy||f.kind==='manual'||f.kind==='metadata'} onChange={e=>{invalidate();setSelected(e.target.checked?[...selected,f.id]:selected.filter(id=>id!==f.id))}}/><span>{f.kind==='manual'||f.kind==='metadata'||selected.includes(f.id)?'Скрыто':'Видно'}</span></label>
+          {inspector==='graph'&&result&&result.edges.length>350?<p>Для графа слишком много связей. Откройте список признаков.</p>:inspector==='graph'&&result?<Graph features={features} result={result} active={active} onSelect={id=>{const f=features.find(item=>item.id===id);if(f)showFeature(f)}}/>:<div className="feature-grid">{features.map(f=><div key={f.id} className={'feature '+(active===f.id?'active':'')}>
+            <button className="feature-name" onClick={()=>showFeature(f)}><span><b>{labels[f.kind]}</b><small>{f.id} · Показать</small></span></button>
+            <label className="mask-toggle"><input type="checkbox" aria-label={'Скрыть '+labels[f.kind]+' '+f.id} checked={f.kind==='manual'||f.kind==='metadata'||selected.includes(f.id)} disabled={!!busy||f.kind==='manual'||f.kind==='metadata'} onChange={e=>{remember();setSelected(e.target.checked?[...selected,f.id]:selected.filter(id=>id!==f.id))}}/><span>{f.kind==='manual'||f.kind==='metadata'||selected.includes(f.id)?'Скрыто':result?.hidden.includes(f.id)?'Перекрыто':'Видно'}</span></label>
             {image.critical.includes(f.kind)&&<small className="required">Скрытие обязательно</small>}
           </div>)}{!features.length&&<p>{desktop?'Признаки не обнаружены. Проверьте изображение вручную.':'Пока нет масок.'}</p>}</div>}
-          {!!image.tags.length&&<div className="metadata"><button className="advanced-toggle" aria-expanded={metadataOpen} onClick={()=>setMetadataOpen(!metadataOpen)}>Метаданные <span>{metadataOpen?'−':'+'}</span></button>{metadataOpen&&<p>{image.tags.join(', ')}</p>}</div>}
+          {!!image.tags.length&&<div className="metadata"><button className="advanced-toggle" aria-expanded={metadataOpen} onClick={()=>setMetadataOpen(!metadataOpen)}>Метаданные <Icon name={metadataOpen?'minus':'plus'} size={16}/></button>{metadataOpen&&<p>{image.tags.join(', ')}</p>}</div>}
           {!!image.notes.length&&<p className="muted">{image.notes.join(' ')}</p>}
         </section>}
 

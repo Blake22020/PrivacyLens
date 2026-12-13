@@ -48,6 +48,10 @@ final class Document {
         dirty = true;
     }
     void verify(Detector detector) throws Exception {
+        // A failed retry must not leave the previous PNG available for export.
+        checked = null;
+        remaining = null;
+        verified = null;
         byte[] bytes = layers.png();
         Bitmap decoded = BitmapFactory.decodeByteArray(bytes, 0, bytes.length);
         if (decoded == null)
@@ -69,9 +73,10 @@ final class Document {
         }
         // Every retry adds previously uncovered pixels to the solid masks.
         // If a pass cannot extend them, rendering again would produce the same PNG.
-        while (true) {
+        // Bound retries even when OCR moves a box one pixel at a time.
+        for (int pass = 0; ; pass++) {
             verify(detector);
-            if (!checked.tags.isEmpty() || remaining.feasible)
+            if (pass >= 3 || !checked.tags.isEmpty() || remaining.feasible)
                 return;
             // A finding can survive a blur or pixelation. Only count the solid
             // masks added by verification when deciding whether it has been retried.
