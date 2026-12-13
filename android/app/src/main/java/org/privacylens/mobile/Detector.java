@@ -261,7 +261,7 @@ final class Detector {
 
     private static final String[][] RULES = {
             {"secret",
-                    "[\\w.%+-]+@[\\w.-]+\\.[a-z]{2,}|пароль|секретно|ключ доступа|password|confidential|api[ "
+                    "[\\w.%+-]+@[\\w.-]+\\.[a-z]{2,}|пароль|логин|учётная запись|учетная запись|дата рождения|домофон|password|username|date of birth|секретно|ключ доступа|confidential|api[ "
                     + "_-]?key|token|снилс|\\bинн\\b|(?:\\d[ -]?){16}"},
             {"phone", "(?:\\+?\\d[() .-]*){10,15}|телефон|phone\\s*:"},
             {"document",
@@ -269,7 +269,7 @@ final class Detector {
                     + "card|driver.s licen[cs]e"},
             {"address",
                     "\\b(?:ул\\.|улица |проспект |street "
-                    + "|address\\s*:|адрес\\s*:)|\\d{1,5}\\s+\\w+\\s+(?:St|Rd|Ave|Street)\\b"},
+                    + "|address\\s*:|адрес\\s*:|кв\\.|квартира |дом\\s*\\d)|\\d{1,5}\\s+\\w+\\s+(?:St|Rd|Ave|Street)\\b"},
             {"plate",
                     "\\b[АВЕКМНОРСТУХABEKMHOPCTYX]\\s?\\d{3}\\s?[АВЕКМНОРСТУХABEKMHOPCTYX]{2}\\s?\\d{2,3}\\b|"
                     + "\\b[a-z]{2}\\d{2}\\s?[a-z]{3}\\b"},
@@ -348,8 +348,8 @@ final class Detector {
             scan.notes.add("Много текста. Проверены первые 160 строк.");
             scan.ready = false;
         }
-        Rect previous = null;
-        String previousWord = null;
+        List<Rect> priorBoxes = new ArrayList<>();
+        List<String> priorWords = new ArrayList<>();
         for (int i = 0; i < Math.min(lines.size(), 160); i++) {
             Rect line = lines.get(i);
             int width = Math.max(24, Math.min(1536, (int) Math.ceil(line.width() * 48.0 / line.height())));
@@ -380,17 +380,22 @@ final class Detector {
             String value = word.toString().trim();
             String kind = kind(value);
             Rect box = new Rect(line);
-            if (kind == null && value.matches("[А-ЯЁA-Z][а-яёa-z-]+")) {
-                if (previous != null && line.top - previous.bottom < line.height()
-                        && previous.right > line.left && line.right > previous.left
-                        && "name".equals(kind(previousWord + " " + value))) {
-                    kind = "name";
-                    box.union(previous);
+            if (value.matches("[А-ЯЁA-Z][а-яёa-z-]+")) {
+                for (int j = priorBoxes.size() - 1; j >= 0; j--) {
+                    Rect prior = priorBoxes.get(j);
+                    int gap = line.top - prior.bottom;
+                    int overlap = Math.min(prior.right, line.right) - Math.max(prior.left, line.left);
+                    if (gap >= -line.height() / 2 && gap < line.height()
+                            && overlap >= Math.min(prior.width(), line.width()) * .5
+                            && "name".equals(kind(priorWords.get(j) + " " + value))) {
+                        kind = "name";
+                        box.union(prior);
+                        break;
+                    }
                 }
-                previous = line;
-                previousWord = value;
-            } else
-                previous = null;
+                priorBoxes.add(new Rect(line));
+                priorWords.add(value);
+            }
             if (kind == null)
                 continue;
             if (kind.equals("document")) {

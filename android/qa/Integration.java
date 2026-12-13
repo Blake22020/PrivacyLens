@@ -19,6 +19,13 @@ import org.robolectric.annotation.*;
 @Config(sdk = 35, qualifiers = "w390dp-h844dp-mdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 public class Integration {
+    @Test
+    public void sensitiveLabels() {
+        assertEquals("secret", Detector.kind("Дата рождения: 01.02.2000"));
+        assertEquals("secret", Detector.kind("Логин: example"));
+        assertEquals("secret", Detector.kind("Домофон: 1234"));
+        assertEquals("name", Detector.kind("Иванова Анна"));
+    }
     MainActivity app;
     private org.robolectric.android.controller.ActivityController<MainActivity> controller;
 
