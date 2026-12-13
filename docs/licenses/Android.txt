@@ -1,0 +1,5 @@
+ONNX Runtime 1.22.0 (Microsoft) – ONNXRuntime-MIT.txt, ONNXRuntime-Notices.txt
+ZXing Core 3.5.3 (ZXing authors), Apache 2.0 – see PaddleOCR-Apache-2.0.txt
+PaddleOCR PP-OCRv5 mobile detector and Cyrillic recognizer (converted to ONNX)
+Apache 2.0 – PaddleOCR-Apache-2.0.txt
+YuNet 2023mar – YuNet-MIT.txt

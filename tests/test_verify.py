@@ -7,8 +7,30 @@ import pytest
 from PIL import Image, ImageDraw, PngImagePlugin
 
 from engine import service
-from engine.detect import MODELS, ROOT, open_image
+from engine.detect import MODELS, ROOT, open_image, text_regions
 from engine.verify import mask_parameters, png_clean, render
+
+
+def test_ocr_groups_split_name_without_masking_workshop_heading():
+    lines = [
+        ("Пракпический", (320, 227, 477, 265)),
+        ("seminar", (343, 262, 447, 297)),
+        ("Mаpинa", (809, 713, 916, 757)),
+        ("Соколова", (795, 742, 930, 784)),
+        ("Лицей «Маяк»", (785, 789, 931, 829)),
+        ("Марина Соколова", (57, 1172, 277, 1223)),
+    ]
+    page = {
+        "rec_texts": [text for text, _ in lines],
+        "rec_scores": [.98, .70, .47, .98, .95, .83],
+        "rec_polys": [[(l, t), (r, t), (r, b), (l, b)] for _, (l, t, r, b) in lines],
+    }
+    regions = {(kind, box) for kind, box, _ in text_regions(page)}
+    assert regions == {
+        ("name", (795, 713, 930, 784)),
+        ("name", (57, 1172, 277, 1223)),
+        ("school", (785, 789, 931, 829)),
+    }
 
 
 def test_render_overwrites_pixels_and_discards_metadata(tmp_path, monkeypatch):

@@ -2,8 +2,8 @@
   <img src="src/assets/privacylens-mark.png" width="72" height="72" alt="">
   <h1>PrivacyLens</h1>
   <p><strong>Скрывайте личные данные на изображениях перед публикацией.</strong></p>
-  <p>Обработка на компьютере · Linux и Windows · PNG или ZIP с отчётом</p>
-  <p><a href="#быстрый-запуск">Быстрый запуск</a> · <a href="#как-это-работает">Как это работает</a> · <a href="#privacybench">Результаты PrivacyBench</a></p>
+  <p>Локальная обработка · Linux, Windows и Android</p>
+  <p><a href="#установка">Установка</a> · <a href="#как-это-работает">Как это работает</a> · <a href="#privacybench">Результаты PrivacyBench</a></p>
 </div>
 
 | Исходник | После обработки |
@@ -14,51 +14,88 @@
 
 ## Как это работает
 
-1. **Откройте изображение.** PrivacyLens ищет лица, личные данные в тексте, QR-коды и метаданные.
-2. **Выберите сценарий публикации и рассчитайте маски.** Проверьте предложение, измените область или добавьте ручную маску. Правки сразу обновляют предпросмотр.
-3. **Сравните «До» и «После».** При необходимости запустите «Сканировать результат», затем сохраните PNG или ZIP с JSON-отчётом.
+1. **Откройте изображение.** На компьютере можно перетащить файл из файлового менеджера прямо в окно PrivacyLens. Программа ищет лица, личные данные в тексте, QR-коды и метаданные.
+2. **Проверьте маски.** При открытии PrivacyLens подбирает маски для текущего сценария. Счётчик под изображением покажет, сколько находок закрыто. Нажмите «Скрыть всё», чтобы закрыть все найденные области, или обведите пропущенные детали вручную. После смены сценария нажмите «Подобрать маски заново», чтобы заменить автоматический выбор. Ручные маски сохранятся.
+3. **Сравните «До» и «После».** При необходимости запустите «Проверить ещё раз», затем сохраните PNG или ZIP с JSON-отчётом.
+
+На компьютере `Ctrl+O` открывает файл, `Esc` завершает рисование, `Ctrl+S` сохраняет PNG. В браузерном предпросмотре (`npm run dev`) доступны только ручные маски и сохранение PNG. Распознавание, проверка и PrivacyBench доступны в установленных приложениях.
 
 Распознавание и обработка работают локально на CPU. Доступны заливка в цвет фона, пикселизация, размытие и автоматический выбор эффекта. Распознавание может пропустить детали, поэтому осмотрите результат перед публикацией.
 
-## Быстрый запуск
+## Установка
 
-Сборка из исходников требует Node.js 22+, Rust stable и 64-битного Python 3.12. Интернет нужен для установки зависимостей и загрузки моделей.
+| Платформа | Как установить |
+| --- | --- |
+| **Android 9+** | В [последнем релизе](https://github.com/Blake22020/PrivacyLens/releases/latest) откройте **Assets**, скачайте [PrivacyLens-android.apk](https://github.com/Blake22020/PrivacyLens/releases/latest/download/PrivacyLens-android.apk) и запустите файл на телефоне. |
+| **Windows 10/11 x64** | В [последнем релизе](https://github.com/Blake22020/PrivacyLens/releases/latest) откройте **Assets**, скачайте файл с окончанием `x64-setup.exe` и запустите установщик. |
+| **Linux x86_64** | Выполните команду ниже. Готовая сборка установится для текущего пользователя без клонирования репозитория. |
 
-**Arch Linux**
+### Linux одной командой
 
 ```bash
-git clone https://github.com/Blake22020/PrivacyLens.git
-cd PrivacyLens
-sudo pacman -S --needed base-devel pkgconf webkit2gtk-4.1 libappindicator-gtk3 perl-image-exiftool ttf-dejavu
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python scripts/models.py
-.venv/bin/python -m engine.bench --generate-only
-npm ci
-npm run desktop
-./src-tauri/target/release/privacy-lens
+curl -fsSL https://github.com/Blake22020/PrivacyLens/releases/latest/download/install-linux.sh | bash
 ```
 
-Если Python 3.12 установлен через uv, создайте окружение командой `uv venv --python 3.12 .venv`.
+Запускайте команду от обычного пользователя. Она скачивает с GitHub и запускает [скрипт установки](https://github.com/Blake22020/PrivacyLens/releases/latest/download/install-linux.sh). Скрипт проверяет SHA-256 архива, устанавливает Python 3.12 и библиотеки через uv, затем добавляет **PrivacyLens** в меню приложений. Если uv отсутствует, скрипт скачает временную копию и проверит её контрольную сумму.
+
+Готовая сборка рассчитана на Linux x86_64 с glibc 2.39 или новее. Нужны Bash, curl, tar, sha256sum, WebKitGTK 4.1, GTK 3, libGL, libgomp и доступ в интернет при установке. На Ubuntu 24.04 и Linux Mint 22 недостающие системные пакеты можно установить так
+
+```bash
+sudo apt install curl libwebkit2gtk-4.1-0 libgl1 libgomp1 fonts-dejavu-core
+```
+
+Для обновления повторите команду установки. Приложение хранится в `~/.local/share/privacylens/`, а ярлык в `~/.local/share/applications/org.privacylens.desktop.desktop`. Если задана переменная `XDG_DATA_HOME`, используется её значение вместо `~/.local/share`. Ярлык переключается на новую сборку после успешной установки.
 
 <details>
-<summary><strong>Windows x64 · PowerShell</strong></summary>
+<summary>Сборка Linux из исходников, в том числе для более старых версий glibc</summary>
 
-Установите Python 3.12, Rust с целью MSVC, Visual Studio Build Tools с компонентом «Разработка классических приложений на C++», Node.js, WebView2 и ExifTool. Добавьте ExifTool в `PATH` или укажите полный путь в `PRIVACYLENS_EXIFTOOL`.
+Скачайте архив **Source code (tar.gz)** из [релиза](https://github.com/Blake22020/PrivacyLens/releases/latest) и распакуйте. Установите Node.js 22+, Rust stable и Python 3.12 с модулем venv или uv. В терминале из распакованной папки выполните
 
-```powershell
-git clone https://github.com/Blake22020/PrivacyLens.git
-cd PrivacyLens
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe scripts\models.py
-.\.venv\Scripts\python.exe -m engine.bench --generate-only
-npm ci
-npm run desktop
-.\src-tauri\target\release\privacy-lens.exe
+```bash
+bash install.sh --system-deps
+bash install.sh
 ```
 
 </details>
+
+### Windows 10 и 11 x64
+
+В [GitHub Releases](https://github.com/Blake22020/PrivacyLens/releases/latest) скачайте и запустите `PrivacyLens_*_x64-setup.exe`. Установщик добавит PrivacyLens в меню «Пуск» текущего пользователя. Python, зависимости и модели входят в установщик. Windows может запросить установку WebView2, если его ещё нет. Для расширенной проверки метаданных можно установить ExifTool и добавить его в `PATH` или задать `PRIVACYLENS_EXIFTOOL`.
+
+Для сборки нужны PowerShell, Node.js 22+, Rust stable через rustup, uv и Visual Studio Build Tools с компонентами «Разработка классических приложений на C++» и Visual C++ Redistributable x64. Из корня проекта выполните:
+
+```powershell
+.\scripts\build-windows.ps1
+```
+
+Путь к готовому установщику — `src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/`.
+
+### Android 9 и новее
+
+Скачайте [APK из GitHub Releases](https://github.com/Blake22020/PrivacyLens/releases/latest/download/PrivacyLens-android.apk) и откройте его на телефоне. Если Android запросит разрешение на установку приложений из этого источника, подтвердите его для приложения, из которого открыли APK. Значок **PrivacyLens** появится в списке приложений.
+
+Нажмите **Открыть фото**, отправьте изображение из галереи через **Поделиться → PrivacyLens** или откройте встроенный пример. Приложение автоматически ищет лица, личные данные в тексте, QR-коды и метаданные. По умолчанию выбран режим **Скрыть всё**. В разделе **Находки** можно посмотреть каждую область и изменить выбор. Пропущенные детали закройте одним пальцем. Два пальца меняют масштаб и положение.
+
+Кнопка с ползунками открывает семь сценариев, порог от 0 до 40, выбор эффекта и алгоритм подбора. Настройки сохраняются на устройстве. Точный и быстрый подбор могут оставлять видимыми данные с допустимым суммарным риском. Обязательные области должны быть закрыты перед сохранением. Ручные маски сохраняются при пересчёте.
+
+Кнопка с глазом показывает оригинал. Для сравнения передвиньте разделитель в режиме **Сравнить до и после**. Нажмите **Проверить**, чтобы заново просканировать готовый PNG. При изменении масок результат проверки сбрасывается. **Сохранить** позволяет записать отдельный PNG или ZIP с изображением и отчётом JSON без распознанного текста. Для чувствительных данных выбирайте сплошную маску и просматривайте результат перед отправкой.
+
+**PrivacyBench** доступен в настройках начального экрана. Выберите встроенные 400 синтетических изображений или папку с `manifest.json` и снимками, выборку и лимит. Метрики четырёх методов экспортируются в CSV и JSON.
+
+Обработка выполняется без сети. Версия Android использует те же веса YuNet и PaddleOCR, что и Linux, через ONNX Runtime. На телефоне QR-коды ищет ZXing, текст проверяют локальные правила, метаданные определяются по структуре PNG, JPEG и WebP. Изображения уменьшаются до 4096 пикселей по длинной стороне и примерно 8 Мп. Точный поиск перебирает наборы до 16 областей, при ограничении времени сохраняет лучший допустимый вариант. Для более сложных кадров предусмотрены жадный подбор и полное скрытие. Качество распознавания, время и метрики могут отличаться от Linux.
+
+Для сборки нужны JDK 17, Android SDK Platform 35, Build Tools 35.0.0, Python 3.12, `curl`, `zip`, `unzip` и шрифт DejaVu Sans. На этапе первой сборки скачиваются проверяемые модели и библиотеки, создаётся отдельный тестовый корпус. Задайте `ANDROID_HOME` и выполните в корне проекта
+
+```bash
+mkdir -p artifacts
+python3.12 -m venv artifacts/android-python
+artifacts/android-python/bin/python -m pip install -r android/requirements-build.txt
+PYTHON="$PWD/artifacts/android-python/bin/python" bash scripts/build-android.sh
+```
+
+Скрипт сохраняет APK в `artifacts/PrivacyLens-android.apk` и подписывает его отладочным ключом из `artifacts/android-debug.jks`. Для сборок со своим ключом задайте `PRIVACYLENS_ANDROID_KEYSTORE`, `PRIVACYLENS_ANDROID_KEY_ALIAS` и `PRIVACYLENS_ANDROID_KEY_PASSWORD`. Для обновления уже установленного приложения используйте тот же ключ подписи.
+
+После сборки запустите `bash scripts/test-android.sh` для интеграционных тестов Robolectric. При первом запуске нужен Gradle для загрузки тестовых библиотек. Тесты используют модели и изображения из APK, запускают ONNX Runtime на компьютере и сохраняют результаты в `artifacts/android-qa/`.
 
 ## PrivacyBench
 
@@ -67,7 +104,7 @@ npm run desktop
 [Полные результаты](docs/results.md) · [Модель риска и методика](docs/methodology.md) · [Исходные измерения](benchmark-400.json)
 
 ```bash
-.venv/bin/python -m pytest -q
+.venv/bin/python -m pytest -q tests
 .venv/bin/python -m engine.bench --count 400 --split all --scenario conference --threshold 16 \
   --output benchmark-400.json --checkpoint benchmark-400.partial.json
 ```

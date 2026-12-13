@@ -22,8 +22,10 @@ impl Engine {
         let python = std::env::var_os("PRIVACYLENS_PYTHON")
             .map(PathBuf::from)
             .unwrap_or_else(|| {
-                [root.join(venv), data.join(venv)]
+                cfg!(windows)
+                    .then(|| root.join("python/python.exe"))
                     .into_iter()
+                    .chain([root.join(venv), data.join(venv)])
                     .find(|path| path.is_file())
                     .unwrap_or_else(|| {
                         PathBuf::from(if cfg!(windows) { "python" } else { "python3" })
@@ -31,7 +33,7 @@ impl Engine {
             });
         let mut command = Command::new(python);
         command
-            .args(["-u", "-m", "engine.service"])
+            .args(["-X", "utf8", "-u", "-m", "engine.service"])
             .current_dir(root)
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())

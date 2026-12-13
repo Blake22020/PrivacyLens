@@ -32,6 +32,10 @@ PATTERNS = {
     "document": r"\b(?:паспорт|удостоверение личности|водительское удостоверение|passport|identity card|driver.s licen[cs]e)\b",
     "secret": r"\b(?:пароль|секретно|ключ доступа|password|confidential|api[ _-]?key|token|снилс|инн)\b|\b\d{4}(?:[ -]\d{4}){3}\b",
 }
+CYRILLIC = re.compile("[А-Яа-яЁё]")
+OCR_WORD = re.compile("[A-Za-zА-Яа-яЁё]+")
+LATIN_LOOKALIKES = str.maketrans("ABCEHKMOPTXYaceopxy", "АВСЕНКМОРТХУасеорху")
+EVENT_LABEL = re.compile(r"(?:семинар|вебинар|лекция|конференция|практикум|seminar|webinar|lecture|conference|workshop)", re.I)
 
 
 def open_image(path):
@@ -158,22 +162,84 @@ def document_region(box, candidates):
     return min(inside, key=lambda b: (b[2]-b[0]) * (b[3]-b[1]), default=None)
 
 
+def normalize_name_text(line):
+    return OCR_WORD.sub(
+        lambda match: match[0].translate(LATIN_LOOKALIKES) if CYRILLIC.search(match[0]) else match[0],
+        line,
+    )
+
+
+def person_spans(line):
+    doc_type, segmenter, ner, _ = text_engines()
+    doc = doc_type(line)
+    doc.segment(segmenter)
+    doc.tag_ner(ner)
+    return [span for span in doc.spans if span.type == "PER"]
+
+
 def text_kinds(line):
     found = {kind: .94 for kind, pattern in PATTERNS.items() if re.search(pattern, line, re.I)}
-    doc_type, segmenter, ner, recognizers = text_engines()
+    _, _, _, recognizers = text_engines()
     for kind, recognizer in recognizers:
         hits = recognizer.analyze(line, entities=recognizer.supported_entities)
         if hits:
             found[kind] = max(found.get(kind, 0), max(hit.score for hit in hits))
-    if re.search("[А-Яа-яЁё]", line):
-        doc = doc_type(line)
-        doc.segment(segmenter)
-        doc.tag_ner(ner)
-        if any(span.type == "PER" for span in doc.spans):
+    if CYRILLIC.search(line):
+        if person_spans(normalize_name_text(line)):
             found.setdefault("name", .8)
     elif re.fullmatch(r"[A-Z][a-z]+(?: [A-Z][a-z]+){1,2}", line):
         found.setdefault("name", .62)
     return found
+
+
+def text_regions(page):
+    lines = []
+    for text, score, polygon in zip(page["rec_texts"], page["rec_scores"], page["rec_polys"]):
+        if not (text := text.strip()):
+            continue
+        left, top = np.min(polygon, axis=0)
+        right, bottom = np.max(polygon, axis=0)
+        box = tuple(map(int, (left, top, right, bottom)))
+        kinds = {kind: float(score) * strength for kind, strength in text_kinds(text).items()}
+        lines.append((normalize_name_text(text), box, kinds))
+
+    # OCR reads vertically stacked badge fields as separate lines.
+    ordered = sorted(lines, key=lambda line: line[1][1] + line[1][3])
+    combined = []
+    merged = set()
+    for index, (text, box, kinds) in enumerate(ordered):
+        if index in merged or not OCR_WORD.fullmatch(text) or not CYRILLIC.search(text):
+            continue
+        left, top, right, bottom = box
+        height = bottom - top
+        for following_index in range(index + 1, len(ordered)):
+            following, other_box, other_kinds = ordered[following_index]
+            other_left, other_top, other_right, other_bottom = other_box
+            center_gap = (other_top + other_bottom - top - bottom) / 2
+            if center_gap > 1.65 * height:
+                break
+            overlap = min(right, other_right) - max(left, other_left)
+            if center_gap < .45 * height or overlap < .6 * min(right - left, other_right - other_left):
+                continue
+            if "name" in kinds and EVENT_LABEL.fullmatch(following):
+                context = f"{text} {following}"
+                if not any(span.start < len(text) for span in person_spans(context)):
+                    del kinds["name"]
+                break
+            if not (OCR_WORD.fullmatch(following) and CYRILLIC.search(following)):
+                break
+            if "name" in kinds or "name" in other_kinds:
+                full_name = f"{text} {following}"
+                if any(span.start == 0 and span.stop == len(full_name) for span in person_spans(full_name)):
+                    confidence = max(kinds.pop("name", 0), other_kinds.pop("name", 0))
+                    combined.append(("name", (min(left, other_left), min(top, other_top),
+                                              max(right, other_right), max(bottom, other_bottom)), confidence))
+                    merged.add(following_index)
+            break
+    for _, box, kinds in lines:
+        for kind, confidence in kinds.items():
+            yield kind, box, confidence
+    yield from combined
 
 
 def analyze(path):
@@ -214,17 +280,14 @@ def analyze(path):
     pipeline = ocr()
     if pipeline is not None:
         for page in pipeline.predict(bgr):
-            for line, score, polygon in zip(page["rec_texts"], page["rec_scores"], page["rec_polys"]):
-                l, t = np.min(polygon, axis=0)
-                r, b = np.max(polygon, axis=0)
-                for kind, strength in text_kinds(line).items():
-                    if kind == "document":
-                        region = document_region((l, t, r, b), documents)
-                        if region:
-                            add(kind, region, float(score) * strength, "PaddleOCR · контур OpenCV", padding=8)
-                            continue
-                        notes.append("Найден заголовок документа. Проверьте границы и остальные поля документа.")
-                    add(kind, (l, t, r, b), float(score) * strength, "PaddleOCR · Presidio · Natasha")
+            for kind, box, confidence in text_regions(page):
+                if kind == "document":
+                    region = document_region(box, documents)
+                    if region:
+                        add(kind, region, confidence, "PaddleOCR · контур OpenCV", padding=8)
+                        continue
+                    notes.append("Найден заголовок документа. Проверьте границы и остальные поля документа.")
+                add(kind, box, confidence, "PaddleOCR · Presidio · Natasha")
     else:
         ready = False
         notes.append("Модели PaddleOCR не установлены.")
