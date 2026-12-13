@@ -60,8 +60,13 @@ final class Document {
         }
     }
     boolean canSave() {
-        return scan.ready && current.feasible
-                && (checked == null || (checked.ready && checked.tags.isEmpty() && remaining.feasible));
+        if (!current.feasible)
+            return false;
+        // A full scan of the exact bytes being saved supersedes a partial import scan.
+        // Any edit clears both the scan and those bytes in changed().
+        if (checked == null)
+            return scan.ready;
+        return verified != null && checked.ready && checked.tags.isEmpty() && remaining.feasible;
     }
     JSONObject report(byte[] png) throws Exception {
         JSONObject summary = new JSONObject();
@@ -72,8 +77,9 @@ final class Document {
                         .put("passed", canSave())
                         .put("residual", checked == null ? current.risk : remaining.risk)
                         .put("findings", checked == null ? JSONObject.NULL : checked.hits.size())
-                        .put("clean_metadata", true)
-                        .put("detectors_ready", scan.ready && (checked == null || checked.ready))
+                        .put("clean_metadata", checked == null || checked.tags.isEmpty())
+                        .put("initial_detectors_ready", scan.ready)
+                        .put("detectors_ready", checked == null ? scan.ready : checked.ready)
                         .put("sha256", Redaction.hex(MessageDigest.getInstance("SHA-256").digest(png)))
                         .put("notes",
                                 new JSONArray(checked == null ? scan.notes : checked.notes)

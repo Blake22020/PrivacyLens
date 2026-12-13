@@ -278,9 +278,10 @@ public final class MainActivity extends Activity {
         String msg = editor.compare   ? "До   ·   Передвиньте разделитель   ·   После"
                 : editor.original()   ? "Оригинал  ·  Зелёные области выбраны"
                 : doc.saved           ? "Копия сохранена"
-                : !doc.scan.ready     ? "Анализ неполный · откройте находки"
-                : doc.checked != null ? (doc.canSave() ? "Проверка пройдена" : "Проверьте повторные находки")
                 : !doc.current.feasible ? "Закройте обязательные области и снизьте риск"
+                : doc.checked != null && !doc.checked.ready ? "Проверка PNG не завершена · повторите её"
+                : doc.checked != null ? (doc.canSave() ? "Проверка PNG пройдена" : "Проверьте повторные находки")
+                : !doc.scan.ready       ? "При сохранении проверим PNG ещё раз"
                 : doc.hits.isEmpty()    ? "Ничего не найдено · проверьте вручную"
                                         : "Скрыто " + doc.current.hidden + " из " + doc.hits.size()
                         + "  ·  Риск " + Risk.format(doc.current.risk) + " из " + settings.limit;
@@ -563,16 +564,30 @@ public final class MainActivity extends Activity {
         });
     }
     private void exportMenu() {
+        if (!doc.scan.ready && doc.checked == null && doc.current.feasible) {
+            verify();
+            return;
+        }
         Sheet s = new Sheet(ui, doc.checked == null ? "Сохранить копию" : "Проверка PNG");
         s.note(doc.image.getWidth() + " × " + doc.image.getHeight() + " · Метаданные будут удалены");
-        if (!doc.scan.ready)
-            s.note("Не все детекторы завершили анализ. Экспорт недоступен.");
         if (!doc.current.feasible)
             s.note("Закройте обязательные области и снизьте риск до порога.");
         if (doc.checked != null) {
-            s.section("Остаточный риск · " + Risk.format(doc.remaining.risk));
-            s.note((doc.canSave() ? "Проверка пройдена. " : "Уточните маски. ") + "Находок · "
-                    + doc.checked.hits.size());
+            if (!doc.checked.ready) {
+                s.section("Проверка PNG не завершена");
+                s.note("Чтобы сохранить копию, повторите проверку.");
+            } else {
+                s.section("Остаточный риск · " + Risk.format(doc.remaining.risk));
+                if (!doc.checked.tags.isEmpty())
+                    s.note("В PNG остались метаданные. Сохранение недоступно.");
+                else if (doc.canSave())
+                    s.note(doc.scan.ready ? "Проверка пройдена."
+                                          : "Первый анализ был неполным. Повторная проверка PNG пройдена.");
+                else if (!doc.remaining.feasible)
+                    s.note("Закройте оставшиеся данные и повторите проверку.");
+                if (!doc.checked.hits.isEmpty())
+                    s.note("Повторные находки · " + doc.checked.hits.size());
+            }
             for (String note : doc.checked.notes) s.note(note);
             for (Hit f : doc.checked.hits)
                 if (f.box != null)
@@ -590,12 +605,16 @@ public final class MainActivity extends Activity {
                 });
         }
         s.note("Проверьте результат глазами. Распознавание может пропустить личные данные.");
-        s.action("Проверить ещё раз", CHECK, this::verify);
-        if (doc.canSave()) {
-            s.action("ZIP с JSON-отчётом", LIST, () -> picker(ZIP));
-            s.primary("Сохранить PNG", SAVE, () -> picker(SAVE_FILE));
-        } else
-            s.primary("Открыть находки", LIST, this::inspect);
+        if (doc.checked != null && !doc.checked.ready && doc.current.feasible) {
+            s.primary("Проверить ещё раз", CHECK, this::verify);
+        } else {
+            s.action("Проверить ещё раз", CHECK, this::verify);
+            if (doc.canSave()) {
+                s.action("ZIP с JSON-отчётом", LIST, () -> picker(ZIP));
+                s.primary("Сохранить PNG", SAVE, () -> picker(SAVE_FILE));
+            } else
+                s.primary("Открыть находки", LIST, this::inspect);
+        }
         s.show();
     }
     private void picker(int request) {

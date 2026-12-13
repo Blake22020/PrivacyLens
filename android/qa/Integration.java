@@ -157,6 +157,44 @@ public class Integration {
         assertEquals(0, doc.checked.hits.size());
         assertTrue(doc.canSave());
         assertNotNull(doc.verified);
+
+        // Simulate a partial import followed by a successful rescan of the masked PNG.
+        doc.scan.ready = false;
+        doc.changed();
+        assertFalse(doc.canSave());
+        tap("Сохранить");
+        await();
+        assertTrue(doc.canSave());
+        assertTrue(doc.checked.ready);
+        assertNotNull(find(dialog().getWindow().getDecorView(), Button.class, "Сохранить PNG"));
+        assertNotNull(find(dialog().getWindow().getDecorView(), Button.class, "ZIP с JSON-отчётом"));
+        panel("recovered");
+
+        doc.checked.ready = false;
+        doc.checked.notes.add("Не удалось проверить текст.");
+        assertFalse(doc.canSave());
+        tap("Сохранить");
+        View sheet = dialog().getWindow().getDecorView();
+        assertNull(find(sheet, Button.class, "Сохранить PNG"));
+        assertNull(find(sheet, Button.class, "ZIP с JSON-отчётом"));
+        assertNotNull(find(sheet, TextView.class, "Не удалось проверить текст."));
+        assertNull(find(sheet, TextView.class, "Остаточный риск · " + Risk.format(0)));
+        assertNotNull(find(sheet, Button.class, "Проверить ещё раз"));
+        panel("incomplete");
+        tap("Проверить");
+        await();
+        panel("retried");
+        assertTrue(doc.canSave());
+        doc.checked.tags.add("EXIF");
+        assertFalse(doc.canSave());
+        doc.checked.tags.clear();
+        doc.current.feasible = false;
+        assertFalse(doc.canSave());
+        doc.current.feasible = true;
+        doc.remaining.feasible = false;
+        assertFalse(doc.canSave());
+        doc.remaining.feasible = true;
+        assertTrue(doc.canSave());
         File out = new File("export.zip").getAbsoluteFile();
         app.onActivityResult(3, Activity.RESULT_OK, new Intent().setData(Uri.fromFile(out)));
         await();
@@ -168,9 +206,17 @@ public class Integration {
             String report = new String(
                     Detector.read(zip.getInputStream(zip.getEntry("report.json")), 1 << 20), "UTF-8");
             assertFalse(report.contains("Ветрова"));
+            org.json.JSONObject verification = new org.json.JSONObject(report).getJSONObject("verification");
+            assertFalse(verification.getBoolean("initial_detectors_ready"));
+            assertTrue(verification.getBoolean("detectors_ready"));
+            assertTrue(verification.getBoolean("passed"));
             assertEquals(Redaction.hex(java.security.MessageDigest.getInstance("SHA-256").digest(png)),
-                    new org.json.JSONObject(report).getJSONObject("verification").getString("sha256"));
+                    verification.getString("sha256"));
         }
+        doc.changed();
+        assertFalse(doc.canSave());
+        assertNull(doc.verified);
+        doc.scan.ready = true;
         for (String method : new String[] {"exact", "greedy", "all"}) {
             Risk.Settings s = new Risk.Settings();
             s.method = method;
