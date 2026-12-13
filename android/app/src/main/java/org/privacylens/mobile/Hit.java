@@ -5,9 +5,10 @@ import java.util.*;
 
 final class Hit {
     static final String[] KEYS = {"face", "document", "name", "address", "phone", "plate", "qr", "secret",
-            "metadata", "school", "city", "manual"};
+            "metadata", "school", "city", "manual", "automatic"};
     static final String[] LABELS = {"Лицо", "Документ", "Имя", "Адрес", "Телефон", "Номер авто", "QR-код",
-            "Конфиденциальные данные", "Метаданные", "Учебное заведение", "Город", "Ручная маска"};
+            "Конфиденциальные данные", "Метаданные", "Учебное заведение", "Город", "Ручная маска",
+            "Автоматическая маска"};
     final String kind;
     final Rect box;
     final double confidence;
@@ -16,7 +17,7 @@ final class Hit {
         this.kind = kind;
         this.box = box;
         this.confidence = confidence;
-        selected = box == null || kind.equals("manual");
+        selected = box == null || kind.equals("manual") || kind.equals("automatic");
     }
     String label() {
         int i = Arrays.asList(KEYS).indexOf(kind);

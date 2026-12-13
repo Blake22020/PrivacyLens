@@ -231,12 +231,7 @@ public final class MainActivity extends Activity {
         LinearLayout summary = ui.group(HORIZONTAL);
         summary.setPadding(ui.dp(12), 0, ui.dp(12), ui.dp(8));
         findings = ui.button("Находки", LIST, ui.tone, ui.accent, this::inspect);
-        quick = ui.button("Проверить", CHECK, ui.surface, ui.ink, () -> {
-            if (doc.current.hidden < doc.hits.size())
-                hideAll();
-            else
-                verify();
-        });
+        quick = ui.button("Проверить", CHECK, ui.surface, ui.ink, this::verify);
         for (Button b : new Button[] {findings, quick}) {
             b.setTextSize(14);
             b.setMinHeight(ui.dp(48));
@@ -302,9 +297,8 @@ public final class MainActivity extends Activity {
         save.setText(editor.original() ? "К маскам" : doc.saved ? "Готово" : "Сохранить");
         ui.mark(save, editor.original() ? BACK : doc.saved ? CHECK : SAVE, 22, ui.onAccent);
         findings.setText("Находки · " + doc.hits.size());
-        boolean hide = doc.current.hidden < doc.hits.size();
-        quick.setText(hide ? "Скрыть всё" : "Проверить");
-        ui.mark(quick, hide ? LOCK : CHECK, 18, ui.ink);
+        quick.setText("Проверить");
+        ui.mark(quick, CHECK, 18, ui.ink);
         updateHint();
     }
     private void leave() {
@@ -470,7 +464,7 @@ public final class MainActivity extends Activity {
         for (Hit f : doc.hits) {
             LinearLayout row = ui.group(HORIZONTAL);
             row.setBackground(ui.shape(ui.page, 18));
-            boolean manual = f.kind.equals("manual");
+            boolean manual = f.kind.equals("manual") || f.kind.equals("automatic");
             String info = f.box == null ? TextUtils.join(", ", doc.scan.tags)
                     : manual            ? f.box.toShortString()
                                         : Math.round(100 * f.confidence) + "%"
@@ -488,9 +482,12 @@ public final class MainActivity extends Activity {
             }
             row.addView(label, new LayoutParams(0, WRAP_CONTENT, 1));
             if (manual) {
-                Button remove = ui.control("Удалить ручную маску", UNDO, () -> {
+                Button remove = ui.control("Удалить маску", UNDO, () -> {
                     s.dialog.dismiss();
-                    doc.manual.remove(f.box);
+                    if (f.kind.equals("automatic"))
+                        doc.automatic.remove(f.box);
+                    else
+                        doc.manual.remove(f.box);
                     editor.redo.clear();
                     editor.edited();
                     inspect();
@@ -552,11 +549,11 @@ public final class MainActivity extends Activity {
         s.show();
     }
     private void verify() {
-        progress("Проверяем готовый PNG…");
+        progress("Проверяем и скрываем данные…");
         Document target = doc;
         worker.execute(() -> {
             try {
-                target.verify(detector);
+                target.prepare(detector);
                 finishWork(this::exportMenu);
             } catch (Exception | OutOfMemoryError error) {
                 finishWork(() -> message("Проверка не завершена. Попробуйте ещё раз."));
@@ -564,7 +561,7 @@ public final class MainActivity extends Activity {
         });
     }
     private void exportMenu() {
-        if (!doc.scan.ready && doc.checked == null && doc.current.feasible) {
+        if (doc.checked == null) {
             verify();
             return;
         }
@@ -584,7 +581,7 @@ public final class MainActivity extends Activity {
                     s.note(doc.scan.ready ? "Проверка пройдена."
                                           : "Первый анализ был неполным. Повторная проверка PNG пройдена.");
                 else if (!doc.remaining.feasible)
-                    s.note("Закройте оставшиеся данные и повторите проверку.");
+                    s.note("Не удалось автоматически закрыть все данные. Проверьте находки и повторите проверку.");
                 if (!doc.checked.hits.isEmpty())
                     s.note("Повторные находки · " + doc.checked.hits.size());
             }
@@ -661,7 +658,7 @@ public final class MainActivity extends Activity {
             progress("Сохраняем копию…");
             worker.execute(() -> {
                 try {
-                    byte[] png = target.verified == null ? target.layers.png() : target.verified;
+                    byte[] png = target.verified;
                     try (OutputStream stream = getContentResolver().openOutputStream(uri, "wt")) {
                         if (stream == null)
                             throw new IOException();
@@ -742,12 +739,40 @@ public final class MainActivity extends Activity {
                 if (metadata == null)
                     scan.notes.add("Не удалось прочитать метаданные.");
                 Document loaded = new Document(risk, settings, image, scan);
+                runOnUiThread(() -> {
+                    if (isDestroyed() || isFinishing())
+                        return;
+                    progressLabel = "Проверяем и скрываем данные…";
+                    progressText.setText(progressLabel);
+                });
+                loaded.prepare(detector);
+                if (!loaded.canSave()) {
+                    image.recycle();
+                    finishWork(() -> importFailed(loaded, uri));
+                    return;
+                }
+                loaded.dirty = false;
                 finishWork(() -> edit(loaded, uri));
             } catch (Exception | OutOfMemoryError error) {
                 finishWork(() -> message("Не удалось обработать фото. Попробуйте другое изображение."));
             }
         });
     }
+
+    private void importFailed(Document loaded, Uri uri) {
+        Sheet sheet = new Sheet(ui, "Проверка фото не пройдена");
+        if (!loaded.checked.ready) {
+            sheet.note("Не удалось проверить все данные на фото.");
+            for (String note : loaded.checked.notes) sheet.note(note);
+        } else if (!loaded.checked.tags.isEmpty()) {
+            sheet.note("В PNG остались метаданные.");
+        } else {
+            sheet.note("Остаточный риск превышает допустимый порог или остались обязательные области.");
+        }
+        sheet.primary("Проверить ещё раз", CHECK, () -> load(uri));
+        sheet.show();
+    }
+
     private void finishWork(Runnable update) {
         runOnUiThread(() -> {
             if (isDestroyed() || isFinishing())

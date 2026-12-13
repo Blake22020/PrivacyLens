@@ -20,6 +20,30 @@ import org.robolectric.annotation.*;
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 public class Integration {
     @Test
+    public void automaticallyMasksFindingsFromRescan() throws Exception {
+        start();
+        Context context = RuntimeEnvironment.getApplication();
+        Bitmap image;
+        try (InputStream input = context.getAssets().open("bench/sample-002.png")) {
+            image = BitmapFactory.decodeStream(input);
+        }
+        Detector detector = new Detector(context.getAssets());
+        try {
+            Document document = new Document(new Risk(context.getAssets()), new Risk.Settings(),
+                    image, new Detector.Scan());
+            document.prepare(detector);
+            assertFalse(document.automatic.isEmpty());
+            assertTrue(document.checked.ready);
+            assertTrue(document.canSave());
+            assertNotNull(document.verified);
+            document.changed();
+            assertNull(document.verified);
+        } finally {
+            detector.close();
+            image.recycle();
+        }
+    }
+    @Test
     public void sensitiveLabels() {
         assertEquals("secret", Detector.kind("Дата рождения: 01.02.2000"));
         assertEquals("secret", Detector.kind("Логин: example"));
@@ -134,6 +158,8 @@ public class Integration {
         start();
         snap("start-auto", 390, 790);
         tap("Попробовать пример");
+        assertNull(find(root, MaskCanvas.class, null));
+        assertNotNull(find(root, ProgressBar.class, null));
         await();
         snap("auto", 390, 790);
         MaskCanvas m = find(root, MaskCanvas.class, null);
@@ -141,6 +167,8 @@ public class Integration {
         Document doc = m.doc;
 
         assertTrue(doc.canSave());
+        assertNotNull(doc.verified);
+        assertTrue(doc.remaining.risk <= doc.settings.limit);
         assertEquals(5, doc.hits.size());
         assertEquals(5, doc.current.hidden);
         pinch(m);
@@ -286,17 +314,22 @@ public class Integration {
         controller = Robolectric.buildActivity(MainActivity.class, intent).setup();
         app = controller.get();
         root = ((ViewGroup) app.findViewById(android.R.id.content)).getChildAt(0);
+        assertNull(find(root, MaskCanvas.class, null));
         await();
         snap("shared", 390, 790);
         MaskCanvas m = find(root, MaskCanvas.class, null);
         assertNotNull(m);
         Document doc = m.doc;
+        assertTrue(doc.canSave());
+        assertNotNull(doc.verified);
         Hit phone = doc.hits.stream().filter(x -> x.kind.equals("phone")).findFirst().get();
         assertTrue(phone.selected);
         phone.selected = false;
         m.edited();
         assertFalse(doc.canSave());
-        tap("Скрыть всё");
+        tap("Проверить");
+        await();
+        panel("gallery-checked");
         assertTrue(doc.canSave());
         doc.manual.add(new Rect(50, 300, 300, 480));
         m.edited();
@@ -306,6 +339,11 @@ public class Integration {
         doc.apply(strict);
         assertTrue(doc.current.feasible);
         assertEquals(1, doc.manual.size());
+        assertFalse(doc.canSave());
+        tap("Сохранить");
+        await();
+        panel("shared-strict");
+        assertTrue(doc.canSave());
         app.onActivityResult(2, Activity.RESULT_OK,
                 new Intent().setData(Uri.fromFile(new File("shared-output.png").getAbsoluteFile())));
         await();

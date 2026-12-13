@@ -10,6 +10,7 @@ final class Document {
     final Bitmap image;
     final Detector.Scan scan;
     final ArrayList<Rect> manual = new ArrayList<>();
+    final ArrayList<Rect> automatic = new ArrayList<>();
     final List<Hit> hits = new ArrayList<>();
     Risk.Settings settings;
     Redaction layers;
@@ -36,6 +37,7 @@ final class Document {
         hits.clear();
         hits.addAll(scan.hits);
         for (Rect r : manual) hits.add(new Hit("manual", r, 1));
+        for (Rect r : automatic) hits.add(new Hit("automatic", r, 1));
         layers = new Redaction(image, hits, risk, settings.effect);
         initial = risk.score(hits, settings, true);
         current = risk.score(hits, settings, false);
@@ -59,14 +61,38 @@ final class Document {
             decoded.recycle();
         }
     }
+    void prepare(Detector detector) throws Exception {
+        // Make the initial selection safe before examining the rendered output.
+        if (!current.feasible) {
+            for (Hit hit : scan.hits) hit.selected = true;
+            changed();
+        }
+        // Every retry adds previously uncovered pixels to the solid masks.
+        // If a pass cannot extend them, rendering again would produce the same PNG.
+        while (true) {
+            verify(detector);
+            if (!checked.tags.isEmpty() || remaining.feasible)
+                return;
+            // A finding can survive a blur or pixelation. Only count the solid
+            // masks added by verification when deciding whether it has been retried.
+            Region covered = new Region();
+            for (Rect box : automatic) covered.union(box);
+            boolean added = false;
+            for (Hit hit : checked.hits) {
+                if (hit.box != null && !hit.box.isEmpty() && !Risk.covered(covered, hit.box)) {
+                    automatic.add(new Rect(hit.box));
+                    covered.union(hit.box);
+                    added = true;
+                }
+            }
+            if (!added)
+                return;
+            changed();
+        }
+    }
     boolean canSave() {
-        if (!current.feasible)
-            return false;
-        // A full scan of the exact bytes being saved supersedes a partial import scan.
-        // Any edit clears both the scan and those bytes in changed().
-        if (checked == null)
-            return scan.ready;
-        return verified != null && checked.ready && checked.tags.isEmpty() && remaining.feasible;
+        return current.feasible && checked != null && verified != null && checked.ready
+                && checked.tags.isEmpty() && remaining.feasible;
     }
     JSONObject report(byte[] png) throws Exception {
         JSONObject summary = new JSONObject();

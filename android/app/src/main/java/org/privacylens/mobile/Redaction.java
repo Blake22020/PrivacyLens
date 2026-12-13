@@ -16,6 +16,8 @@ final class Redaction {
         Bitmap patch;
         Layer(Bitmap b, Hit f, String effect, double weight) {
             box = f.box;
+            if (f.kind.equals("automatic"))
+                effect = "solid";
             int side = Math.min(box.width(), box.height());
             if (effect.equals("adaptive")) {
                 if (side < 8)
