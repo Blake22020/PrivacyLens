@@ -1,0 +1,415 @@
+{
+  "python": "3.12.15",
+  "exiftool": null,
+  "packages": {
+    "opencv-contrib-python": "4.10.0.84",
+    "paddleocr": "3.8.0",
+    "paddlepaddle": "3.3.1",
+    "paddlex": "3.8.0",
+    "pillow": "13.0.0",
+    "onnxruntime": "1.32.0",
+    "presidio-analyzer": "2.2.362",
+    "natasha": "1.6.0",
+    "qrcode": "8.2",
+    "tldextract": "5.4.0",
+    "numpy": "2.3.5",
+    "ortools": "9.15.6755"
+  },
+  "detector_before_sha256": "1278cf2445be1384844c9a9c51729161dde8a044d47fed144d8c7030494ba381",
+  "detector_after_sha256": "581dcb77bd915310ff4297c9fbe3259deb34de4eaa91a85771853f63074b4540",
+  "generator_sha256": "5d6610045bec29e54eda3016e110fc3dcb821f22766a2f136c961a5b9a513604",
+  "fonts": [
+    "baccc64becc3eb7d104b7c84d99f5314a0a1f896e2b3ea6c2f22fc08d2003bee",
+    "c53aceea2dcf5b4098099c0c4d0a061d17e178a049317b42a422b1a9f7f8eb59",
+    "4a413711684a9dd564ef0f1c10cb62b5d9f7eb6df2cff962f5341a6ecd5f64ae"
+  ],
+  "calibration_reuses_ocr_and_faces": true,
+  "calibration": {
+    "split": "calibration",
+    "seed": 753,
+    "count": 80,
+    "negative_images": 8,
+    "manifest_sha256": "f96a075a05dec0a80b69583540af7f9cad3a1597cf16500b885f08064210ac6d",
+    "corpus_sha256": "0e811d542faf27b8f56bdae683d6fc16a0d24eb790b6ad12f457280997500556",
+    "before": {
+      "matched": 248,
+      "detected": 337,
+      "annotated": 296,
+      "precision": 0.7359050445103857,
+      "recall": 0.8378378378378378,
+      "f1": 0.7835703001579779,
+      "covered_m1": 267,
+      "negative_images_with_fp": 0,
+      "by_kind": {
+        "address": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0
+        },
+        "city": {
+          "tp": 37,
+          "fp": 0,
+          "fn": 19
+        },
+        "document": {
+          "tp": 0,
+          "fp": 8,
+          "fn": 8
+        },
+        "metadata": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0
+        },
+        "name": {
+          "tp": 71,
+          "fp": 56,
+          "fn": 1
+        },
+        "phone": {
+          "tp": 24,
+          "fp": 0,
+          "fn": 0
+        },
+        "plate": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0
+        },
+        "qr": {
+          "tp": 16,
+          "fp": 5,
+          "fn": 0
+        },
+        "school": {
+          "tp": 54,
+          "fp": 18,
+          "fn": 18
+        },
+        "secret": {
+          "tp": 6,
+          "fp": 2,
+          "fn": 2
+        }
+      }
+    },
+    "after": {
+      "matched": 296,
+      "detected": 296,
+      "annotated": 296,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "covered_m1": 296,
+      "negative_images_with_fp": 0,
+      "by_kind": {
+        "address": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0
+        },
+        "city": {
+          "tp": 56,
+          "fp": 0,
+          "fn": 0
+        },
+        "document": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0
+        },
+        "metadata": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0
+        },
+        "name": {
+          "tp": 72,
+          "fp": 0,
+          "fn": 0
+        },
+        "phone": {
+          "tp": 24,
+          "fp": 0,
+          "fn": 0
+        },
+        "plate": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0
+        },
+        "qr": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0
+        },
+        "school": {
+          "tp": 72,
+          "fp": 0,
+          "fn": 0
+        },
+        "secret": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0
+        }
+      }
+    }
+  },
+  "independent": {
+    "split": "test",
+    "seed": 916270,
+    "count": 40,
+    "negative_images": 8,
+    "manifest_sha256": "e3c7b93554cd443984f2f998f961718f80b5e12f5b430f0ce669852c96ba09cd",
+    "corpus_sha256": "f0da3596a1d856355d8edf5b98583fe457b0c291b074eaa49e62624d9c06d272",
+    "before": {
+      "matched": 136,
+      "detected": 175,
+      "annotated": 147,
+      "precision": 0.7771428571428571,
+      "recall": 0.9251700680272109,
+      "f1": 0.84472049689441,
+      "covered_m1": 143,
+      "negative_images_with_fp": 4,
+      "by_kind": {
+        "address": {
+          "tp": 14,
+          "fp": 0,
+          "fn": 2
+        },
+        "city": {
+          "tp": 13,
+          "fp": 1,
+          "fn": 3
+        },
+        "document": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0
+        },
+        "metadata": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0
+        },
+        "name": {
+          "tp": 15,
+          "fp": 31,
+          "fn": 1
+        },
+        "phone": {
+          "tp": 16,
+          "fp": 1,
+          "fn": 0
+        },
+        "plate": {
+          "tp": 14,
+          "fp": 2,
+          "fn": 2
+        },
+        "qr": {
+          "tp": 11,
+          "fp": 1,
+          "fn": 0
+        },
+        "school": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0
+        },
+        "secret": {
+          "tp": 13,
+          "fp": 3,
+          "fn": 3
+        }
+      }
+    },
+    "after": {
+      "matched": 140,
+      "detected": 162,
+      "annotated": 147,
+      "precision": 0.8641975308641975,
+      "recall": 0.9523809523809523,
+      "f1": 0.9061488673139159,
+      "covered_m1": 147,
+      "negative_images_with_fp": 3,
+      "by_kind": {
+        "address": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0
+        },
+        "city": {
+          "tp": 15,
+          "fp": 1,
+          "fn": 1
+        },
+        "document": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0
+        },
+        "metadata": {
+          "tp": 8,
+          "fp": 0,
+          "fn": 0
+        },
+        "name": {
+          "tp": 15,
+          "fp": 16,
+          "fn": 1
+        },
+        "phone": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0
+        },
+        "plate": {
+          "tp": 14,
+          "fp": 2,
+          "fn": 2
+        },
+        "qr": {
+          "tp": 11,
+          "fp": 0,
+          "fn": 0
+        },
+        "school": {
+          "tp": 16,
+          "fp": 0,
+          "fn": 0
+        },
+        "secret": {
+          "tp": 13,
+          "fp": 3,
+          "fn": 3
+        }
+      }
+    }
+  },
+  "calibration_rows": [
+    {"image":"sample-001.png","truth":[{"kind":"name","box":[60,143,305,169]},{"kind":"school","box":[56,185,433,214]},{"kind":"city","box":[68,227,358,256]},{"kind":"qr","box":[723,257,810,344]},{"kind":"metadata","box":null}],"before":[{"kind":"qr","box":[715,249,817,351]},{"kind":"name","box":[51,130,315,177]},{"kind":"school","box":[48,170,439,222]},{"kind":"city","box":[58,215,366,266]},{"kind":"metadata","box":null}],"after":[{"kind":"qr","box":[715,249,817,351]},{"kind":"name","box":[51,130,315,177]},{"kind":"school","box":[48,170,439,222]},{"kind":"city","box":[58,215,366,266]},{"kind":"metadata","box":null}]},
+    {"image":"sample-002.png","truth":[{"kind":"name","box":[53,155,271,177]},{"kind":"school","box":[57,197,354,226]},{"kind":"city","box":[52,240,239,266]},{"kind":"phone","box":[66,280,453,311]}],"before":[{"kind":"qr","box":[90,153,325,315]},{"kind":"name","box":[44,143,280,188]},{"kind":"school","box":[47,186,359,231]},{"kind":"city","box":[46,229,248,270]},{"kind":"phone","box":[60,268,460,315]}],"after":[{"kind":"name","box":[44,143,280,188]},{"kind":"school","box":[47,186,359,231]},{"kind":"city","box":[46,229,248,270]},{"kind":"phone","box":[60,268,460,315]}]},
+    {"image":"sample-003.png","truth":[{"kind":"name","box":[67,135,338,164]},{"kind":"school","box":[65,178,414,204]},{"kind":"city","box":[66,219,356,248]},{"kind":"address","box":[80,260,384,289]},{"kind":"metadata","box":null}],"before":[{"kind":"name","box":[60,125,143,166]},{"kind":"name","box":[208,125,345,170]},{"kind":"school","box":[57,166,165,209]},{"kind":"name","box":[54,205,167,257]},{"kind":"name","box":[151,209,365,254]},{"kind":"address","box":[69,247,393,296]},{"kind":"metadata","box":null}],"after":[{"kind":"name","box":[60,124,345,172]},{"kind":"school","box":[57,166,423,211]},{"kind":"city","box":[54,205,365,257]},{"kind":"address","box":[69,247,393,296]},{"kind":"metadata","box":null}]},
+    {"image":"sample-004.png","truth":[{"kind":"name","box":[67,146,271,166]},{"kind":"school","box":[59,188,339,214]},{"kind":"city","box":[69,230,256,256]},{"kind":"plate","box":[69,271,202,293]}],"before":[{"kind":"name","box":[59,135,281,176]},{"kind":"school","box":[51,176,346,220]},{"kind":"city","box":[60,217,266,262]},{"kind":"plate","box":[61,258,212,303]}],"after":[{"kind":"name","box":[59,135,281,176]},{"kind":"school","box":[51,176,346,220]},{"kind":"city","box":[60,217,266,262]},{"kind":"plate","box":[61,258,212,303]}]},
+    {"image":"sample-005.png","truth":[{"kind":"name","box":[89,140,351,169]},{"kind":"school","box":[92,183,467,212]},{"kind":"city","box":[88,226,360,252]},{"kind":"phone","box":[91,265,483,296]}],"before":[{"kind":"name","box":[77,126,362,176]},{"kind":"school","box":[81,168,476,221]},{"kind":"name","box":[78,212,182,259]},{"kind":"name","box":[163,215,368,259]},{"kind":"phone","box":[83,254,490,301]}],"after":[{"kind":"name","box":[77,126,362,176]},{"kind":"school","box":[81,168,476,221]},{"kind":"city","box":[78,212,368,259]},{"kind":"phone","box":[83,254,490,301]}]},
+    {"image":"sample-006.png","truth":[{"kind":"name","box":[65,137,269,157]},{"kind":"school","box":[65,179,346,205]},{"kind":"city","box":[72,220,272,249]},{"kind":"address","box":[59,263,308,285]},{"kind":"qr","box":[723,257,810,344]}],"before":[{"kind":"qr","box":[715,249,817,351]},{"kind":"name","box":[57,125,275,163]},{"kind":"school","box":[57,167,353,210]},{"kind":"city","box":[65,210,279,252]},{"kind":"address","box":[52,250,317,296]}],"after":[{"kind":"qr","box":[715,249,817,351]},{"kind":"name","box":[57,125,275,163]},{"kind":"school","box":[57,167,353,210]},{"kind":"city","box":[65,210,279,252]},{"kind":"address","box":[52,250,317,296]}]},
+    {"image":"sample-007.png","truth":[{"kind":"name","box":[81,152,343,181]},{"kind":"school","box":[90,194,440,222]},{"kind":"city","box":[82,237,372,266]},{"kind":"secret","box":[79,273,422,305]}],"before":[{"kind":"name","box":[70,140,158,186]},{"kind":"school","box":[80,183,189,227]},{"kind":"name","box":[69,224,182,274]},{"kind":"name","box":[168,229,381,270]},{"kind":"secret","box":[72,267,198,310]},{"kind":"name","box":[176,144,351,228]}],"after":[{"kind":"name","box":[70,140,351,189]},{"kind":"school","box":[80,183,446,228]},{"kind":"city","box":[69,224,381,274]},{"kind":"secret","box":[72,265,429,310]}]},
+    {"image":"sample-008.png","truth":[{"kind":"name","box":[59,152,263,172]},{"kind":"school","box":[52,195,342,221]},{"kind":"phone","box":[57,233,434,264]}],"before":[{"kind":"qr","box":[80,145,252,453]},{"kind":"name","box":[51,140,271,181]},{"kind":"school","box":[43,183,350,227]},{"kind":"phone","box":[50,224,439,267]}],"after":[{"kind":"name","box":[51,140,271,181]},{"kind":"school","box":[43,183,350,227]},{"kind":"phone","box":[50,224,439,267]}]},
+    {"image":"sample-009.png","truth":[{"kind":"name","box":[102,152,347,178]},{"kind":"school","box":[88,194,426,220]},{"kind":"document","box":[95,237,382,262]}],"before":[{"kind":"name","box":[91,139,357,187]},{"kind":"school","box":[79,181,186,225]},{"kind":"document","box":[55,111,856,538]}],"after":[{"kind":"name","box":[91,139,357,187]},{"kind":"school","box":[79,181,434,229]},{"kind":"document","box":[85,221,391,269]}]},
+    {"image":"sample-010.png","truth":[],"before":[],"after":[]},
+    {"image":"sample-011.png","truth":[{"kind":"name","box":[94,154,312,176]},{"kind":"school","box":[93,198,399,224]},{"kind":"city","box":[82,240,275,266]},{"kind":"qr","box":[723,257,810,344]},{"kind":"metadata","box":null}],"before":[{"kind":"qr","box":[715,249,817,351]},{"kind":"name","box":[85,142,319,187]},{"kind":"school","box":[83,186,405,230]},{"kind":"city","box":[76,228,282,270]},{"kind":"metadata","box":null}],"after":[{"kind":"qr","box":[715,249,817,351]},{"kind":"name","box":[85,142,319,187]},{"kind":"school","box":[83,186,405,230]},{"kind":"city","box":[76,228,282,270]},{"kind":"metadata","box":null}]},
+    {"image":"sample-012.png","truth":[{"kind":"name","box":[77,143,330,169]},{"kind":"school","box":[79,183,450,212]},{"kind":"city","box":[77,225,358,254]},{"kind":"phone","box":[80,265,424,294]}],"before":[{"kind":"name","box":[68,131,341,175]},{"kind":"school","box":[68,167,458,221]},{"kind":"name","box":[69,215,174,259]},{"kind":"name","box":[153,217,365,258]},{"kind":"phone","box":[72,256,431,300]}],"after":[{"kind":"name","box":[68,131,341,175]},{"kind":"school","box":[68,167,458,221]},{"kind":"city","box":[69,215,365,259]},{"kind":"phone","box":[72,256,431,300]}]},
+    {"image":"sample-013.png","truth":[{"kind":"name","box":[55,134,259,154]},{"kind":"school","box":[57,176,380,205]},{"kind":"city","box":[66,218,273,247]},{"kind":"address","box":[61,260,286,280]},{"kind":"metadata","box":null}],"before":[{"kind":"name","box":[47,122,266,163]},{"kind":"school","box":[48,163,386,210]},{"kind":"city","box":[59,208,279,250]},{"kind":"address","box":[53,248,295,291]},{"kind":"metadata","box":null}],"after":[{"kind":"name","box":[47,122,266,163]},{"kind":"school","box":[48,163,386,210]},{"kind":"city","box":[59,208,279,250]},{"kind":"address","box":[53,248,295,291]},{"kind":"metadata","box":null}]},
+    {"image":"sample-014.png","truth":[{"kind":"name","box":[71,148,333,177]},{"kind":"school","box":[75,191,462,220]},{"kind":"city","box":[64,232,345,261]},{"kind":"plate","box":[64,274,207,297]}],"before":[{"kind":"name","box":[61,136,342,183]},{"kind":"school","box":[64,176,471,227]},{"kind":"city","box":[54,218,355,269]},{"kind":"plate","box":[55,260,216,306]}],"after":[{"kind":"name","box":[61,136,342,183]},{"kind":"school","box":[64,176,471,227]},{"kind":"city","box":[54,218,355,269]},{"kind":"plate","box":[55,260,216,306]}]},
+    {"image":"sample-015.png","truth":[{"kind":"name","box":[86,143,290,163]},{"kind":"school","box":[96,185,390,211]},{"kind":"city","box":[87,227,294,256]},{"kind":"phone","box":[85,267,470,298]}],"before":[{"kind":"name","box":[78,132,299,173]},{"kind":"school","box":[86,172,396,216]},{"kind":"city","box":[79,216,302,261]},{"kind":"phone","box":[78,258,477,301]}],"after":[{"kind":"name","box":[78,132,299,173]},{"kind":"school","box":[86,172,396,216]},{"kind":"city","box":[79,216,302,261]},{"kind":"phone","box":[78,258,477,301]}]},
+    {"image":"sample-016.png","truth":[{"kind":"name","box":[55,143,317,172]},{"kind":"school","box":[67,187,430,213]},{"kind":"city","box":[66,227,347,256]},{"kind":"address","box":[65,270,379,299]},{"kind":"qr","box":[723,257,810,344]}],"before":[{"kind":"qr","box":[715,249,817,351]},{"kind":"name","box":[47,132,208,177]},{"kind":"name","box":[188,135,325,177]},{"kind":"school","box":[59,175,173,216]},{"kind":"name","box":[57,216,162,263]},{"kind":"name","box":[148,219,353,261]},{"kind":"address","box":[54,254,387,308]}],"after":[{"kind":"qr","box":[715,249,817,351]},{"kind":"name","box":[47,132,325,177]},{"kind":"school","box":[59,175,437,219]},{"kind":"city","box":[57,216,353,263]},{"kind":"address","box":[54,254,387,308]}]},
+    {"image":"sample-017.png","truth":[{"kind":"name","box":[59,142,277,164]},{"kind":"school","box":[61,184,385,214]},{"kind":"city","box":[64,227,271,256]},{"kind":"secret","box":[65,268,362,290]}],"before":[{"kind":"name","box":[52,131,285,173]},{"kind":"school","box":[52,171,392,221]},{"kind":"city","box":[57,216,280,261]},{"kind":"secret","box":[57,256,367,300]}],"after":[{"kind":"name","box":[52,131,285,173]},{"kind":"school","box":[52,171,392,221]},{"kind":"city","box":[57,216,280,261]},{"kind":"secret","box":[57,256,367,300]}]},
+    {"image":"sample-018.png","truth":[{"kind":"name","box":[59,142,330,171]},{"kind":"school","box":[69,183,443,212]},{"kind":"phone","box":[58,224,417,253]}],"before":[{"kind":"name","box":[51,130,339,176]},{"kind":"school","box":[61,170,449,218]},{"kind":"phone","box":[50,213,424,260]}],"after":[{"kind":"name","box":[51,130,339,176]},{"kind":"school","box":[61,170,449,218]},{"kind":"phone","box":[50,213,424,260]}]},
+    {"image":"sample-019.png","truth":[{"kind":"name","box":[96,140,322,162]},{"kind":"school","box":[95,182,419,211]},{"kind":"document","box":[93,224,415,246]}],"before":[{"kind":"name","box":[87,128,330,172]},{"kind":"school","box":[86,169,426,216]},{"kind":"document","box":[55,99,856,538]}],"after":[{"kind":"name","box":[87,128,330,172]},{"kind":"school","box":[86,169,426,216]},{"kind":"document","box":[85,212,421,254]}]},
+    {"image":"sample-020.png","truth":[],"before":[],"after":[]},
+    {"image":"sample-101.png","truth":[{"kind":"name","box":[93,151,355,180]},{"kind":"school","box":[80,193,455,222]},{"kind":"city","box":[93,237,365,263]},{"kind":"qr","box":[723,257,810,344]},{"kind":"metadata","box":null}],"before":[{"kind":"qr","box":[715,249,817,351]},{"kind":"name","box":[82,137,364,189]},{"kind":"school","box":[69,179,463,229]},{"kind":"city","box":[83,224,373,272]},{"kind":"metadata","box":null}],"after":[{"kind":"qr","box":[715,249,817,351]},{"kind":"name","box":[82,137,364,189]},{"kind":"school","box":[69,179,463,229]},{"kind":"city","box":[83,224,373,272]},{"kind":"metadata","box":null}]},
+    {"image":"sample-102.png","truth":[{"kind":"name","box":[62,144,273,164]},{"kind":"school","box":[70,185,368,211]},{"kind":"city","box":[73,226,273,255]},{"kind":"phone","box":[68,266,443,297]}],"before":[{"kind":"name","box":[56,134,281,172]},{"kind":"school","box":[59,171,374,218]},{"kind":"city","box":[63,212,284,262]},{"kind":"phone","box":[62,255,448,303]}],"after":[{"kind":"name","box":[56,134,281,172]},{"kind":"school","box":[59,171,374,218]},{"kind":"city","box":[63,212,284,262]},{"kind":"phone","box":[62,255,448,303]}]},
+    {"image":"sample-103.png","truth":[{"kind":"name","box":[77,146,322,172]},{"kind":"school","box":[63,188,449,217]},{"kind":"city","box":[65,231,337,257]},{"kind":"address","box":[71,272,355,298]},{"kind":"metadata","box":null}],"before":[{"kind":"name","box":[67,134,222,178]},{"kind":"name","box":[197,138,328,177]},{"kind":"school","box":[53,174,457,224]},{"kind":"name","box":[56,218,159,265]},{"kind":"name","box":[140,219,344,264]},{"kind":"address","box":[60,259,363,306]},{"kind":"metadata","box":null}],"after":[{"kind":"name","box":[67,134,328,178]},{"kind":"school","box":[53,174,457,224]},{"kind":"city","box":[56,218,344,265]},{"kind":"address","box":[60,259,363,306]},{"kind":"metadata","box":null}]},
+    {"image":"sample-104.png","truth":[{"kind":"name","box":[75,146,279,166]},{"kind":"school","box":[72,189,377,215]},{"kind":"city","box":[70,229,270,258]},{"kind":"plate","box":[75,272,199,292]}],"before":[{"kind":"name","box":[66,133,286,175]},{"kind":"school","box":[62,175,384,222]},{"kind":"city","box":[63,218,279,263]},{"kind":"plate","box":[65,258,209,302]}],"after":[{"kind":"name","box":[66,133,286,175]},{"kind":"school","box":[62,175,384,222]},{"kind":"city","box":[63,218,279,263]},{"kind":"plate","box":[65,258,209,302]}]},
+    {"image":"sample-105.png","truth":[{"kind":"name","box":[89,135,360,164]},{"kind":"school","box":[84,177,436,203]},{"kind":"city","box":[90,220,362,246]},{"kind":"phone","box":[83,258,437,287]}],"before":[{"kind":"name","box":[78,122,167,169]},{"kind":"name","box":[229,126,367,168]},{"kind":"school","box":[75,165,181,207]},{"kind":"name","box":[78,207,184,253]},{"kind":"name","box":[166,210,369,252]},{"kind":"phone","box":[75,249,446,293]}],"after":[{"kind":"name","box":[78,122,367,172]},{"kind":"school","box":[75,165,444,210]},{"kind":"city","box":[78,207,369,253]},{"kind":"phone","box":[75,249,446,293]}]},
+    {"image":"sample-106.png","truth":[{"kind":"name","box":[76,149,287,169]},{"kind":"school","box":[69,189,386,218]},{"kind":"city","box":[77,232,264,258]},{"kind":"address","box":[70,273,311,295]},{"kind":"qr","box":[723,257,810,344]}],"before":[{"kind":"qr","box":[715,249,817,351]},{"kind":"name","box":[66,136,297,179]},{"kind":"school","box":[61,176,392,222]},{"kind":"city","box":[67,217,272,265]},{"kind":"address","box":[61,259,319,307]}],"after":[{"kind":"qr","box":[715,249,817,351]},{"kind":"name","box":[66,136,297,179]},{"kind":"school","box":[61,176,392,222]},{"kind":"city","box":[67,217,272,265]},{"kind":"address","box":[61,259,319,307]}]},
+    {"image":"sample-107.png","truth":[{"kind":"name","box":[60,146,313,172]},{"kind":"school","box":[66,188,431,214]},{"kind":"city","box":[71,229,333,255]},{"kind":"secret","box":[70,266,426,298]}],"before":[{"kind":"name","box":[51,134,206,178]},{"kind":"name","box":[188,138,321,177]},{"kind":"school","box":[57,175,171,218]},{"kind":"name","box":[63,218,163,261]},{"kind":"name","box":[141,219,342,262]},{"kind":"secret","box":[60,257,431,305]}],"after":[{"kind":"name","box":[51,134,321,178]},{"kind":"school","box":[57,175,439,220]},{"kind":"city","box":[63,218,342,262]},{"kind":"secret","box":[60,257,431,305]}]},
+    {"image":"sample-108.png","truth":[{"kind":"name","box":[66,139,277,159]},{"kind":"school","box":[69,178,364,206]},{"kind":"phone","box":[66,219,418,248]}],"before":[{"kind":"name","box":[58,127,286,169]},{"kind":"school","box":[62,169,372,210]},{"kind":"phone","box":[59,209,422,252]}],"after":[{"kind":"name","box":[58,127,286,169]},{"kind":"school","box":[62,169,372,210]},{"kind":"phone","box":[59,209,422,252]}]},
+    {"image":"sample-109.png","truth":[{"kind":"name","box":[70,136,341,165]},{"kind":"school","box":[74,179,426,205]},{"kind":"document","box":[77,221,364,246]}],"before":[{"kind":"name","box":[61,125,150,168]},{"kind":"name","box":[208,124,349,172]},{"kind":"school","box":[65,167,174,208]},{"kind":"document","box":[30,95,856,538]}],"after":[{"kind":"name","box":[61,124,349,172]},{"kind":"school","box":[65,167,433,209]},{"kind":"document","box":[69,210,371,251]}]},
+    {"image":"sample-110.png","truth":[],"before":[],"after":[]},
+    {"image":"sample-111.png","truth":[{"kind":"name","box":[74,146,285,166]},{"kind":"school","box":[75,187,385,216]},{"kind":"city","box":[66,228,266,257]},{"kind":"qr","box":[723,257,810,344]},{"kind":"metadata","box":null}],"before":[{"kind":"qr","box":[715,249,817,351]},{"kind":"name","box":[66,135,294,176]},{"kind":"school","box":[66,173,392,221]},{"kind":"city","box":[60,217,274,262]},{"kind":"metadata","box":null}],"after":[{"kind":"qr","box":[715,249,817,351]},{"kind":"name","box":[66,135,294,176]},{"kind":"school","box":[66,173,392,221]},{"kind":"city","box":[60,217,274,262]},{"kind":"metadata","box":null}]},
+    {"image":"sample-112.png","truth":[{"kind":"name","box":[96,142,358,171]},{"kind":"school","box":[94,184,455,213]},{"kind":"city","box":[94,226,375,255]},{"kind":"phone","box":[91,267,447,296]}],"before":[{"kind":"name","box":[85,128,367,178]},{"kind":"school","box":[84,169,464,221]},{"kind":"name","box":[85,214,192,261]},{"kind":"name","box":[170,218,382,260]},{"kind":"phone","box":[81,256,456,302]}],"after":[{"kind":"name","box":[85,128,367,178]},{"kind":"school","box":[84,169,464,221]},{"kind":"city","box":[85,214,382,261]},{"kind":"phone","box":[81,256,456,302]}]},
+    {"image":"sample-113.png","truth":[{"kind":"name","box":[72,143,290,165]},{"kind":"school","box":[72,186,354,212]},{"kind":"city","box":[62,229,255,255]},{"kind":"address","box":[70,270,319,292]},{"kind":"metadata","box":null}],"before":[{"kind":"name","box":[64,132,299,175]},{"kind":"school","box":[61,172,361,219]},{"kind":"city","box":[56,218,262,260]},{"kind":"address","box":[61,256,329,303]},{"kind":"metadata","box":null}],"after":[{"kind":"name","box":[64,132,299,175]},{"kind":"school","box":[61,172,361,219]},{"kind":"city","box":[56,218,262,260]},{"kind":"address","box":[61,256,329,303]},{"kind":"metadata","box":null}]},
+    {"image":"sample-114.png","truth":[{"kind":"name","box":[71,142,342,171]},{"kind":"school","box":[84,185,434,211]},{"kind":"city","box":[77,227,349,253]},{"kind":"plate","box":[79,268,227,291]}],"before":[{"kind":"name","box":[62,129,231,176]},{"kind":"name","box":[210,134,349,173]},{"kind":"school","box":[72,171,348,218]},{"kind":"name","box":[68,216,171,259]},{"kind":"name","box":[153,218,356,259]},{"kind":"plate","box":[70,255,235,300]}],"after":[{"kind":"name","box":[62,129,349,176]},{"kind":"school","box":[72,171,441,218]},{"kind":"city","box":[68,216,356,259]},{"kind":"plate","box":[70,255,235,300]}]},
+    {"image":"sample-115.png","truth":[{"kind":"name","box":[70,143,296,165]},{"kind":"school","box":[82,183,363,211]},{"kind":"city","box":[80,227,267,253]},{"kind":"phone","box":[82,267,443,296]}],"before":[{"kind":"name","box":[62,131,306,175]},{"kind":"school","box":[71,171,370,218]},{"kind":"city","box":[74,216,275,258]},{"kind":"phone","box":[75,258,451,302]}],"after":[{"kind":"name","box":[62,131,306,175]},{"kind":"school","box":[71,171,370,218]},{"kind":"city","box":[74,216,275,258]},{"kind":"phone","box":[75,258,451,302]}]},
+    {"image":"sample-116.png","truth":[{"kind":"name","box":[83,152,354,181]},{"kind":"school","box":[76,194,449,223]},{"kind":"city","box":[87,235,368,264]},{"kind":"address","box":[90,279,384,305]},{"kind":"qr","box":[723,257,810,344]}],"before":[{"kind":"qr","box":[715,249,817,351]},{"kind":"name","box":[72,139,239,188]},{"kind":"name","box":[224,144,361,186]},{"kind":"school","box":[68,182,182,225]},{"kind":"city","box":[76,221,377,275]},{"kind":"address","box":[79,266,392,312]}],"after":[{"kind":"qr","box":[715,249,817,351]},{"kind":"name","box":[72,139,361,188]},{"kind":"school","box":[68,182,457,229]},{"kind":"city","box":[76,221,377,275]},{"kind":"address","box":[79,266,392,312]}]},
+    {"image":"sample-117.png","truth":[{"kind":"name","box":[84,143,288,163]},{"kind":"school","box":[83,185,364,211]},{"kind":"city","box":[85,227,272,253]},{"kind":"secret","box":[87,269,394,291]}],"before":[{"kind":"name","box":[77,133,295,171]},{"kind":"school","box":[74,171,372,217]},{"kind":"city","box":[78,216,279,258]},{"kind":"secret","box":[79,256,399,301]}],"after":[{"kind":"name","box":[77,133,295,171]},{"kind":"school","box":[74,171,372,217]},{"kind":"city","box":[78,216,279,258]},{"kind":"secret","box":[79,256,399,301]}]},
+    {"image":"sample-118.png","truth":[{"kind":"name","box":[91,150,344,176]},{"kind":"school","box":[87,190,449,219]},{"kind":"phone","box":[86,231,470,262]}],"before":[{"kind":"name","box":[80,137,354,185]},{"kind":"school","box":[77,176,460,226]},{"kind":"phone","box":[78,218,477,269]}],"after":[{"kind":"name","box":[80,137,354,185]},{"kind":"school","box":[77,176,460,226]},{"kind":"phone","box":[78,218,477,269]}]},
+    {"image":"sample-119.png","truth":[{"kind":"name","box":[61,145,272,165]},{"kind":"school","box":[69,185,385,214]},{"kind":"document","box":[62,229,363,249]}],"before":[{"kind":"name","box":[54,133,282,174]},{"kind":"school","box":[60,174,392,218]},{"kind":"document","box":[26,103,856,538]}],"after":[{"kind":"name","box":[54,133,282,174]},{"kind":"school","box":[60,174,392,218]},{"kind":"document","box":[56,219,368,257]}]},
+    {"image":"sample-120.png","truth":[],"before":[],"after":[]},
+    {"image":"sample-201.png","truth":[{"kind":"name","box":[71,140,316,166]},{"kind":"school","box":[73,181,444,210]},{"kind":"city","box":[84,224,346,250]},{"kind":"qr","box":[723,257,810,344]},{"kind":"metadata","box":null}],"before":[{"kind":"qr","box":[715,249,817,351]},{"kind":"name","box":[62,125,325,174]},{"kind":"school","box":[64,167,451,217]},{"kind":"city","box":[72,211,355,261]},{"kind":"metadata","box":null}],"after":[{"kind":"qr","box":[715,249,817,351]},{"kind":"name","box":[62,125,325,174]},{"kind":"school","box":[64,167,451,217]},{"kind":"city","box":[72,211,355,261]},{"kind":"metadata","box":null}]},
+    {"image":"sample-202.png","truth":[{"kind":"name","box":[61,149,287,171]},{"kind":"school","box":[59,191,382,220]},{"kind":"city","box":[58,232,258,261]},{"kind":"phone","box":[67,273,454,304]}],"before":[{"kind":"qr","box":[91,147,308,453]},{"kind":"name","box":[53,137,296,181]},{"kind":"school","box":[51,180,389,224]},{"kind":"city","box":[50,219,267,266]},{"kind":"phone","box":[60,262,462,309]}],"after":[{"kind":"name","box":[53,137,296,181]},{"kind":"school","box":[51,180,389,224]},{"kind":"city","box":[50,219,267,266]},{"kind":"phone","box":[60,262,462,309]}]},
+    {"image":"sample-203.png","truth":[{"kind":"name","box":[67,149,320,175]},{"kind":"school","box":[78,189,452,218]},{"kind":"city","box":[64,233,336,259]},{"kind":"address","box":[67,274,351,300]},{"kind":"metadata","box":null}],"before":[{"kind":"name","box":[57,136,330,184]},{"kind":"school","box":[65,175,460,225]},{"kind":"city","box":[55,221,345,266]},{"kind":"address","box":[58,262,358,306]},{"kind":"metadata","box":null}],"after":[{"kind":"name","box":[57,136,330,184]},{"kind":"school","box":[65,175,460,225]},{"kind":"city","box":[55,221,345,266]},{"kind":"address","box":[58,262,358,306]},{"kind":"metadata","box":null}]},
+    {"image":"sample-204.png","truth":[{"kind":"name","box":[83,148,287,168]},{"kind":"school","box":[85,189,400,218]},{"kind":"city","box":[76,233,269,259]},{"kind":"plate","box":[71,274,195,294]}],"before":[{"kind":"name","box":[75,136,297,178]},{"kind":"school","box":[74,176,407,223]},{"kind":"city","box":[69,220,279,265]},{"kind":"plate","box":[62,259,206,304]}],"after":[{"kind":"name","box":[75,136,297,178]},{"kind":"school","box":[74,176,407,223]},{"kind":"city","box":[69,220,279,265]},{"kind":"plate","box":[62,259,206,304]}]},
+    {"image":"sample-205.png","truth":[{"kind":"name","box":[78,134,323,160]},{"kind":"school","box":[82,177,445,203]},{"kind":"city","box":[73,217,354,246]},{"kind":"phone","box":[75,258,442,287]}],"before":[{"kind":"name","box":[69,121,221,166]},{"kind":"name","box":[201,124,330,166]},{"kind":"school","box":[72,165,184,208]},{"kind":"name","box":[151,205,363,252]},{"kind":"phone","box":[68,250,449,291]}],"after":[{"kind":"name","box":[69,121,330,166]},{"kind":"school","box":[72,165,452,209]},{"kind":"city","box":[65,205,363,252]},{"kind":"phone","box":[68,250,449,291]}]},
+    {"image":"sample-206.png","truth":[{"kind":"name","box":[66,156,277,176]},{"kind":"school","box":[72,196,396,226]},{"kind":"city","box":[59,239,246,265]},{"kind":"address","box":[71,281,296,301]},{"kind":"qr","box":[723,257,810,344]}],"before":[{"kind":"qr","box":[715,249,817,351]},{"kind":"name","box":[56,143,285,187]},{"kind":"school","box":[62,186,402,231]},{"kind":"city","box":[53,227,254,269]},{"kind":"address","box":[64,269,305,310]}],"after":[{"kind":"qr","box":[715,249,817,351]},{"kind":"name","box":[56,143,285,187]},{"kind":"school","box":[62,186,402,231]},{"kind":"city","box":[53,227,254,269]},{"kind":"address","box":[64,269,305,310]}]},
+    {"image":"sample-207.png","truth":[{"kind":"name","box":[82,144,353,173]},{"kind":"school","box":[80,186,429,212]},{"kind":"city","box":[80,229,352,255]},{"kind":"secret","box":[80,265,436,297]}],"before":[{"kind":"name","box":[71,132,161,177]},{"kind":"name","box":[218,136,361,178]},{"kind":"school","box":[69,172,179,216]},{"kind":"name","box":[70,216,173,262]},{"kind":"name","box":[156,220,360,261]},{"kind":"secret","box":[70,255,442,304]}],"after":[{"kind":"name","box":[71,132,361,178]},{"kind":"school","box":[69,172,435,218]},{"kind":"city","box":[70,216,360,262]},{"kind":"secret","box":[70,255,442,304]}]},
+    {"image":"sample-208.png","truth":[{"kind":"name","box":[69,153,295,175]},{"kind":"school","box":[68,195,361,221]},{"kind":"phone","box":[61,235,450,266]}],"before":[{"kind":"name","box":[59,137,305,187]},{"kind":"school","box":[60,184,368,225]},{"kind":"phone","box":[54,223,456,270]}],"after":[{"kind":"name","box":[59,137,305,187]},{"kind":"school","box":[60,184,368,225]},{"kind":"phone","box":[54,223,456,270]}]},
+    {"image":"sample-209.png","truth":[{"kind":"name","box":[74,147,327,173]},{"kind":"school","box":[80,188,467,217]},{"kind":"document","box":[84,230,361,255]}],"before":[{"kind":"name","box":[63,134,338,180]},{"kind":"school","box":[68,174,475,224]},{"kind":"document","box":[42,105,856,538]}],"after":[{"kind":"name","box":[63,134,338,180]},{"kind":"school","box":[68,174,475,224]},{"kind":"document","box":[74,216,367,260]}]},
+    {"image":"sample-210.png","truth":[],"before":[],"after":[]},
+    {"image":"sample-211.png","truth":[{"kind":"name","box":[81,136,307,158]},{"kind":"school","box":[74,177,387,206]},{"kind":"city","box":[74,219,274,248]},{"kind":"qr","box":[723,257,810,344]},{"kind":"metadata","box":null}],"before":[{"kind":"qr","box":[715,249,817,351]},{"kind":"name","box":[72,123,314,167]},{"kind":"school","box":[64,163,393,213]},{"kind":"city","box":[68,209,281,251]},{"kind":"metadata","box":null}],"after":[{"kind":"qr","box":[715,249,817,351]},{"kind":"name","box":[72,123,314,167]},{"kind":"school","box":[64,163,393,213]},{"kind":"city","box":[68,209,281,251]},{"kind":"metadata","box":null}]},
+    {"image":"sample-212.png","truth":[{"kind":"name","box":[82,153,353,182]},{"kind":"school","box":[83,195,472,224]},{"kind":"city","box":[77,238,349,264]},{"kind":"phone","box":[79,277,435,306]}],"before":[{"kind":"name","box":[69,139,242,190]},{"kind":"name","box":[216,144,361,189]},{"kind":"school","box":[74,182,191,227]},{"kind":"name","box":[148,227,357,271]},{"kind":"phone","box":[73,267,329,311]}],"after":[{"kind":"name","box":[69,139,361,190]},{"kind":"school","box":[74,182,477,230]},{"kind":"city","box":[70,227,357,271]},{"kind":"phone","box":[73,267,441,311]}]},
+    {"image":"sample-213.png","truth":[{"kind":"name","box":[54,141,280,163]},{"kind":"school","box":[60,183,386,212]},{"kind":"city","box":[66,226,259,252]},{"kind":"address","box":[51,267,276,287]},{"kind":"metadata","box":null}],"before":[{"kind":"name","box":[46,129,288,173]},{"kind":"school","box":[51,169,393,217]},{"kind":"city","box":[59,215,268,257]},{"kind":"address","box":[44,254,285,298]},{"kind":"metadata","box":null}],"after":[{"kind":"name","box":[46,129,288,173]},{"kind":"school","box":[51,169,393,217]},{"kind":"city","box":[59,215,268,257]},{"kind":"address","box":[44,254,285,298]},{"kind":"metadata","box":null}]},
+    {"image":"sample-214.png","truth":[{"kind":"name","box":[95,152,348,178]},{"kind":"school","box":[87,193,478,222]},{"kind":"city","box":[89,235,379,264]},{"kind":"plate","box":[93,278,231,299]}],"before":[{"kind":"qr","box":[110,149,291,307]},{"kind":"name","box":[85,140,245,184]},{"kind":"name","box":[223,144,356,183]},{"kind":"school","box":[78,180,195,225]},{"kind":"name","box":[78,221,192,272]},{"kind":"name","box":[169,226,386,268]},{"kind":"plate","box":[83,265,239,307]}],"after":[{"kind":"name","box":[85,140,356,184]},{"kind":"school","box":[78,180,484,229]},{"kind":"city","box":[78,221,386,272]},{"kind":"plate","box":[83,265,239,307]}]},
+    {"image":"sample-215.png","truth":[{"kind":"name","box":[72,135,290,157]},{"kind":"school","box":[67,179,373,205]},{"kind":"city","box":[77,221,270,247]},{"kind":"phone","box":[69,259,417,288]}],"before":[{"kind":"name","box":[62,123,299,167]},{"kind":"school","box":[59,167,382,211]},{"kind":"city","box":[68,210,278,252]},{"kind":"phone","box":[62,249,423,292]}],"after":[{"kind":"name","box":[62,123,299,167]},{"kind":"school","box":[59,167,382,211]},{"kind":"city","box":[68,210,278,252]},{"kind":"phone","box":[62,249,423,292]}]},
+    {"image":"sample-216.png","truth":[{"kind":"name","box":[70,132,332,161]},{"kind":"school","box":[64,173,417,201]},{"kind":"city","box":[55,216,336,245]},{"kind":"address","box":[70,259,354,285]},{"kind":"qr","box":[723,257,810,344]}],"before":[{"kind":"qr","box":[715,249,817,351]},{"kind":"name","box":[60,119,341,167]},{"kind":"school","box":[55,161,423,208]},{"kind":"city","box":[49,203,345,251]},{"kind":"address","box":[61,247,361,292]}],"after":[{"kind":"qr","box":[715,249,817,351]},{"kind":"name","box":[60,119,341,167]},{"kind":"school","box":[55,161,423,208]},{"kind":"city","box":[49,203,345,251]},{"kind":"address","box":[61,247,361,292]}]},
+    {"image":"sample-217.png","truth":[{"kind":"name","box":[67,145,293,167]},{"kind":"school","box":[70,187,384,216]},{"kind":"city","box":[71,229,278,258]},{"kind":"secret","box":[74,272,361,292]}],"before":[{"kind":"name","box":[60,133,302,177]},{"kind":"school","box":[61,174,389,221]},{"kind":"city","box":[62,215,288,265]},{"kind":"secret","box":[65,258,367,303]}],"after":[{"kind":"name","box":[60,133,302,177]},{"kind":"school","box":[61,174,389,221]},{"kind":"city","box":[62,215,288,265]},{"kind":"secret","box":[65,258,367,303]}]},
+    {"image":"sample-218.png","truth":[{"kind":"name","box":[64,152,317,178]},{"kind":"school","box":[68,194,414,220]},{"kind":"phone","box":[73,233,457,264]}],"before":[{"kind":"name","box":[54,139,326,187]},{"kind":"school","box":[60,182,170,223]},{"kind":"phone","box":[64,221,465,270]}],"after":[{"kind":"name","box":[54,139,326,187]},{"kind":"school","box":[60,181,424,229]},{"kind":"phone","box":[64,221,465,270]}]},
+    {"image":"sample-219.png","truth":[{"kind":"name","box":[61,154,279,176]},{"kind":"school","box":[62,197,372,226]},{"kind":"document","box":[59,240,360,260]}],"before":[{"kind":"name","box":[53,142,287,187]},{"kind":"school","box":[53,185,380,231]},{"kind":"document","box":[27,114,856,538]}],"after":[{"kind":"name","box":[53,142,287,187]},{"kind":"school","box":[53,185,380,231]},{"kind":"document","box":[54,229,366,267]}]},
+    {"image":"sample-220.png","truth":[],"before":[],"after":[]},
+    {"image":"sample-301.png","truth":[{"kind":"name","box":[70,146,332,175]},{"kind":"school","box":[74,189,411,215]},{"kind":"city","box":[60,230,341,259]},{"kind":"qr","box":[723,257,810,344]},{"kind":"metadata","box":null}],"before":[{"kind":"qr","box":[715,249,817,351]},{"kind":"name","box":[60,134,341,181]},{"kind":"school","box":[64,176,419,221]},{"kind":"city","box":[49,216,351,270]},{"kind":"metadata","box":null}],"after":[{"kind":"qr","box":[715,249,817,351]},{"kind":"name","box":[60,134,341,181]},{"kind":"school","box":[64,176,419,221]},{"kind":"city","box":[49,216,351,270]},{"kind":"metadata","box":null}]},
+    {"image":"sample-302.png","truth":[{"kind":"name","box":[71,150,275,170]},{"kind":"school","box":[78,192,390,221]},{"kind":"city","box":[74,235,267,261]},{"kind":"phone","box":[75,274,437,303]}],"before":[{"kind":"name","box":[62,137,282,179]},{"kind":"school","box":[67,181,398,226]},{"kind":"city","box":[68,224,275,266]},{"kind":"phone","box":[68,264,444,308]}],"after":[{"kind":"name","box":[62,137,282,179]},{"kind":"school","box":[67,181,398,226]},{"kind":"city","box":[68,224,275,266]},{"kind":"phone","box":[68,264,444,308]}]},
+    {"image":"sample-303.png","truth":[{"kind":"name","box":[71,151,324,177]},{"kind":"school","box":[61,192,435,221]},{"kind":"city","box":[74,234,364,263]},{"kind":"address","box":[73,276,357,302]},{"kind":"metadata","box":null}],"before":[{"kind":"name","box":[61,139,222,183]},{"kind":"school","box":[55,181,168,224]},{"kind":"name","box":[63,223,172,269]},{"kind":"name","box":[158,225,372,267]},{"kind":"address","box":[62,263,366,310]},{"kind":"name","box":[155,140,334,226]},{"kind":"metadata","box":null}],"after":[{"kind":"name","box":[61,139,332,184]},{"kind":"school","box":[55,180,442,227]},{"kind":"city","box":[63,223,372,269]},{"kind":"address","box":[62,263,366,310]},{"kind":"metadata","box":null}]},
+    {"image":"sample-304.png","truth":[{"kind":"name","box":[66,141,292,163]},{"kind":"school","box":[65,182,376,212]},{"kind":"city","box":[63,225,250,251]},{"kind":"plate","box":[62,266,195,288]}],"before":[{"kind":"name","box":[57,129,300,173]},{"kind":"school","box":[55,169,384,218]},{"kind":"city","box":[54,211,259,258]},{"kind":"plate","box":[54,253,205,299]}],"after":[{"kind":"name","box":[57,129,300,173]},{"kind":"school","box":[55,169,384,218]},{"kind":"city","box":[54,211,259,258]},{"kind":"plate","box":[54,253,205,299]}]},
+    {"image":"sample-305.png","truth":[{"kind":"name","box":[65,155,327,184]},{"kind":"school","box":[62,198,399,224]},{"kind":"city","box":[68,240,358,269]},{"kind":"phone","box":[70,280,437,309]}],"before":[{"kind":"name","box":[55,144,219,190]},{"kind":"name","box":[195,144,336,189]},{"kind":"school","box":[54,184,163,231]},{"kind":"name","box":[59,228,172,275]},{"kind":"name","box":[149,232,367,273]},{"kind":"phone","box":[63,271,313,315]}],"after":[{"kind":"name","box":[55,144,336,190]},{"kind":"school","box":[54,184,407,233]},{"kind":"city","box":[59,228,367,275]},{"kind":"phone","box":[63,271,443,315]}]},
+    {"image":"sample-306.png","truth":[{"kind":"name","box":[68,137,294,159]},{"kind":"school","box":[63,180,354,206]},{"kind":"city","box":[74,221,261,247]},{"kind":"address","box":[70,263,295,283]},{"kind":"qr","box":[723,257,810,344]}],"before":[{"kind":"qr","box":[715,249,817,351]},{"kind":"name","box":[60,125,302,169]},{"kind":"school","box":[55,168,361,211]},{"kind":"city","box":[67,210,270,252]},{"kind":"address","box":[63,252,304,293]}],"after":[{"kind":"qr","box":[715,249,817,351]},{"kind":"name","box":[60,125,302,169]},{"kind":"school","box":[55,168,361,211]},{"kind":"city","box":[67,210,270,252]},{"kind":"address","box":[63,252,304,293]}]},
+    {"image":"sample-307.png","truth":[{"kind":"name","box":[75,146,346,175]},{"kind":"school","box":[67,188,441,217]},{"kind":"city","box":[72,231,344,257]},{"kind":"secret","box":[68,266,411,298]}],"before":[{"kind":"name","box":[65,134,156,179]},{"kind":"name","box":[215,138,353,180]},{"kind":"school","box":[60,177,179,219]},{"kind":"name","box":[63,219,164,263]},{"kind":"name","box":[152,222,350,263]},{"kind":"secret","box":[59,259,186,302]}],"after":[{"kind":"name","box":[65,134,353,180]},{"kind":"school","box":[60,176,448,223]},{"kind":"city","box":[63,219,350,263]},{"kind":"secret","box":[59,257,419,303]}]},
+    {"image":"sample-308.png","truth":[{"kind":"name","box":[83,144,287,164]},{"kind":"school","box":[87,186,414,215]},{"kind":"phone","box":[97,226,486,257]}],"before":[{"kind":"name","box":[75,133,297,174]},{"kind":"school","box":[78,173,421,221]},{"kind":"phone","box":[88,214,494,264]}],"after":[{"kind":"name","box":[75,133,297,174]},{"kind":"school","box":[78,173,421,221]},{"kind":"phone","box":[88,214,494,264]}]},
+    {"image":"sample-309.png","truth":[{"kind":"name","box":[74,154,327,180]},{"kind":"school","box":[73,194,444,223]},{"kind":"document","box":[71,238,358,263]}],"before":[{"kind":"name","box":[63,142,222,187]},{"kind":"name","box":[204,146,335,185]},{"kind":"school","box":[64,181,176,226]},{"kind":"document","box":[32,112,856,538]}],"after":[{"kind":"name","box":[63,142,335,187]},{"kind":"school","box":[64,181,451,229]},{"kind":"document","box":[63,223,365,269]}]},
+    {"image":"sample-310.png","truth":[],"before":[],"after":[]},
+    {"image":"sample-311.png","truth":[{"kind":"name","box":[87,143,305,165]},{"kind":"school","box":[99,186,422,215]},{"kind":"city","box":[97,228,304,257]},{"kind":"qr","box":[723,257,810,344]},{"kind":"metadata","box":null}],"before":[{"kind":"qr","box":[715,249,817,351]},{"kind":"name","box":[80,132,313,174]},{"kind":"school","box":[89,173,430,220]},{"kind":"city","box":[91,217,311,262]},{"kind":"metadata","box":null}],"after":[{"kind":"qr","box":[715,249,817,351]},{"kind":"name","box":[80,132,313,174]},{"kind":"school","box":[89,173,430,220]},{"kind":"city","box":[91,217,311,262]},{"kind":"metadata","box":null}]},
+    {"image":"sample-312.png","truth":[{"kind":"name","box":[70,141,332,170]},{"kind":"school","box":[76,184,464,213]},{"kind":"city","box":[80,226,370,255]},{"kind":"phone","box":[76,265,444,296]}],"before":[{"kind":"name","box":[62,130,342,175]},{"kind":"school","box":[66,169,473,221]},{"kind":"name","box":[69,212,183,263]},{"kind":"name","box":[161,218,379,259]},{"kind":"phone","box":[70,256,334,300]}],"after":[{"kind":"name","box":[62,130,342,175]},{"kind":"school","box":[66,169,473,221]},{"kind":"city","box":[69,212,379,263]},{"kind":"phone","box":[70,255,452,300]}]},
+    {"image":"sample-313.png","truth":[{"kind":"name","box":[94,134,298,154]},{"kind":"school","box":[92,177,395,203]},{"kind":"city","box":[90,218,297,247]},{"kind":"address","box":[87,260,336,282]},{"kind":"metadata","box":null}],"before":[{"kind":"name","box":[85,122,306,163]},{"kind":"school","box":[82,165,404,209]},{"kind":"city","box":[82,207,305,252]},{"kind":"address","box":[78,246,346,293]},{"kind":"metadata","box":null}],"after":[{"kind":"name","box":[85,122,306,163]},{"kind":"school","box":[82,165,404,209]},{"kind":"city","box":[82,207,305,252]},{"kind":"address","box":[78,246,346,293]},{"kind":"metadata","box":null}]},
+    {"image":"sample-314.png","truth":[{"kind":"name","box":[59,140,304,166]},{"kind":"school","box":[68,181,455,211]},{"kind":"city","box":[71,224,361,253]},{"kind":"plate","box":[65,267,203,288]}],"before":[{"kind":"name","box":[51,129,201,171]},{"kind":"name","box":[184,130,313,171]},{"kind":"school","box":[57,167,464,219]},{"kind":"name","box":[60,209,169,260]},{"kind":"name","box":[155,214,369,258]},{"kind":"plate","box":[57,255,212,297]}],"after":[{"kind":"name","box":[51,129,313,171]},{"kind":"school","box":[57,167,464,219]},{"kind":"city","box":[60,209,369,260]},{"kind":"plate","box":[57,255,212,297]}]},
+    {"image":"sample-315.png","truth":[{"kind":"name","box":[75,149,293,171]},{"kind":"school","box":[72,193,374,219]},{"kind":"city","box":[84,234,291,263]},{"kind":"phone","box":[76,273,449,304]}],"before":[{"kind":"qr","box":[99,147,321,453]},{"kind":"name","box":[67,138,302,181]},{"kind":"school","box":[63,181,381,225]},{"kind":"city","box":[74,219,299,270]},{"kind":"phone","box":[71,263,455,308]}],"after":[{"kind":"name","box":[67,138,302,181]},{"kind":"school","box":[63,181,381,225]},{"kind":"city","box":[74,219,299,270]},{"kind":"phone","box":[71,263,455,308]}]},
+    {"image":"sample-316.png","truth":[{"kind":"name","box":[90,134,352,163]},{"kind":"school","box":[89,177,439,203]},{"kind":"city","box":[83,218,364,247]},{"kind":"address","box":[89,261,373,287]},{"kind":"qr","box":[723,257,810,344]}],"before":[{"kind":"qr","box":[715,249,817,351]},{"kind":"name","box":[79,121,361,170]},{"kind":"school","box":[80,164,445,210]},{"kind":"city","box":[75,206,373,254]},{"kind":"address","box":[79,249,380,293]}],"after":[{"kind":"qr","box":[715,249,817,351]},{"kind":"name","box":[79,121,361,170]},{"kind":"school","box":[80,164,445,210]},{"kind":"city","box":[75,206,373,254]},{"kind":"address","box":[79,249,380,293]}]},
+    {"image":"sample-317.png","truth":[{"kind":"name","box":[58,152,262,172]},{"kind":"school","box":[65,193,379,222]},{"kind":"city","box":[58,236,245,262]},{"kind":"secret","box":[59,279,346,299]}],"before":[{"kind":"name","box":[49,140,270,182]},{"kind":"school","box":[54,181,385,228]},{"kind":"city","box":[52,224,252,266]},{"kind":"secret","box":[54,269,351,306]}],"after":[{"kind":"name","box":[49,140,270,182]},{"kind":"school","box":[54,181,385,228]},{"kind":"city","box":[52,224,252,266]},{"kind":"secret","box":[54,269,351,306]}]},
+    {"image":"sample-318.png","truth":[{"kind":"name","box":[76,133,338,162]},{"kind":"school","box":[66,175,446,204]},{"kind":"phone","box":[68,216,427,245]}],"before":[{"kind":"name","box":[66,121,154,164]},{"kind":"name","box":[127,121,346,169]},{"kind":"school","box":[58,163,175,207]},{"kind":"phone","box":[61,205,308,252]}],"after":[{"kind":"name","box":[66,121,346,169]},{"kind":"school","box":[58,161,454,213]},{"kind":"phone","box":[61,204,435,252]}]},
+    {"image":"sample-319.png","truth":[{"kind":"name","box":[70,149,281,169]},{"kind":"school","box":[69,191,371,217]},{"kind":"document","box":[61,232,383,254]}],"before":[{"kind":"name","box":[62,137,290,178]},{"kind":"school","box":[61,180,377,221]},{"kind":"document","box":[27,107,856,538]}],"after":[{"kind":"name","box":[62,137,290,178]},{"kind":"school","box":[61,180,377,221]},{"kind":"document","box":[53,218,389,264]}]},
+    {"image":"sample-320.png","truth":[],"before":[],"after":[]}
+  ],
+  "independent_rows": [
+    {"image":"ticket-00.png","truth":[{"kind":"school","box":[49,85,212,114]},{"kind":"address","box":[18,148,203,175]},{"kind":"plate","box":[20,207,143,224]},{"kind":"city","box":[36,275,157,303]}],"before":[{"kind":"name","box":[14,13,219,58]},{"kind":"school","box":[41,76,217,120]},{"kind":"address","box":[8,136,207,185]},{"kind":"plate","box":[12,197,150,234]},{"kind":"city","box":[25,264,163,312]}],"after":[{"kind":"name","box":[14,13,219,58]},{"kind":"school","box":[41,76,217,120]},{"kind":"address","box":[8,136,207,185]},{"kind":"plate","box":[12,197,150,234]},{"kind":"city","box":[25,264,163,312]}]},
+    {"image":"ticket-01.png","truth":[{"kind":"secret","box":[19,22,245,46]},{"kind":"name","box":[56,87,352,117]},{"kind":"phone","box":[38,213,284,236]},{"kind":"document","box":[37,275,190,299]},{"kind":"qr","box":[488,145,588,245]}],"before":[{"kind":"qr","box":[480,137,595,252]},{"kind":"secret","box":[14,14,251,53]},{"kind":"name","box":[50,76,357,120]},{"kind":"phone","box":[32,204,287,243]},{"kind":"document","box":[30,262,197,305]}],"after":[{"kind":"qr","box":[480,137,595,252]},{"kind":"secret","box":[14,14,251,53]},{"kind":"name","box":[50,76,357,120]},{"kind":"phone","box":[32,204,287,243]},{"kind":"document","box":[30,262,197,305]}]},
+    {"image":"ticket-02.png","truth":[{"kind":"school","box":[30,28,235,53]},{"kind":"plate","box":[40,93,170,115]},{"kind":"city","box":[54,146,164,170]},{"kind":"name","box":[23,205,219,222]},{"kind":"metadata","box":null}],"before":[{"kind":"school","box":[21,19,243,76]},{"kind":"name","box":[21,19,243,76]},{"kind":"plate","box":[34,86,176,134]},{"kind":"city","box":[47,140,173,190]},{"kind":"name","box":[16,196,225,244]},{"kind":"name","box":[24,263,213,321]},{"kind":"metadata","box":null}],"after":[{"kind":"school","box":[21,19,243,76]},{"kind":"plate","box":[34,86,176,134]},{"kind":"city","box":[47,140,173,190]},{"kind":"name","box":[16,196,225,244]},{"kind":"metadata","box":null}]},
+    {"image":"ticket-03.png","truth":[{"kind":"secret","box":[25,28,303,58]},{"kind":"phone","box":[29,86,288,105]},{"kind":"document","box":[48,150,143,172]},{"kind":"address","box":[52,208,237,226]}],"before":[{"kind":"secret","box":[17,20,309,72]},{"kind":"phone","box":[23,79,294,122]},{"kind":"document","box":[38,141,153,190]}],"after":[{"kind":"secret","box":[17,20,309,72]},{"kind":"phone","box":[23,79,294,122]},{"kind":"document","box":[38,141,153,190]},{"kind":"address","box":[45,201,244,244]}]},
+    {"image":"ticket-04.png","truth":[{"kind":"city","box":[47,29,267,58]},{"kind":"document","box":[42,152,433,176]},{"kind":"school","box":[42,213,296,234]},{"kind":"address","box":[35,271,302,298]},{"kind":"qr","box":[488,184,588,284]}],"before":[{"kind":"qr","box":[480,176,595,291]},{"kind":"name","box":[37,75,278,119]},{"kind":"document","box":[37,141,437,181]},{"kind":"school","box":[36,204,302,243]},{"kind":"address","box":[30,261,306,304]}],"after":[{"kind":"qr","box":[480,176,595,291]},{"kind":"city","box":[39,16,272,66]},{"kind":"name","box":[37,75,278,119]},{"kind":"document","box":[37,141,437,181]},{"kind":"school","box":[36,204,302,243]},{"kind":"address","box":[30,261,306,304]}]},
+    {"image":"ticket-05.png","truth":[{"kind":"name","box":[59,28,260,54]},{"kind":"secret","box":[36,155,278,182]},{"kind":"phone","box":[49,213,306,240]},{"kind":"plate","box":[50,276,233,299]}],"before":[{"kind":"name","box":[50,20,266,75]},{"kind":"secret","box":[29,146,284,200]},{"kind":"phone","box":[38,204,315,260]},{"kind":"plate","box":[44,268,241,320]}],"after":[{"kind":"name","box":[50,20,266,75]},{"kind":"secret","box":[29,146,284,200]},{"kind":"phone","box":[38,204,315,260]},{"kind":"plate","box":[44,268,241,320]}]},
+    {"image":"ticket-06.png","truth":[{"kind":"address","box":[34,87,226,111]},{"kind":"plate","box":[47,150,199,171]},{"kind":"phone","box":[58,213,289,239]},{"kind":"school","box":[20,269,315,299]},{"kind":"metadata","box":null}],"before":[{"kind":"name","box":[45,16,282,77]},{"kind":"address","box":[24,77,235,136]},{"kind":"plate","box":[40,143,207,196]},{"kind":"phone","box":[48,207,297,258]},{"kind":"school","box":[10,257,321,323]},{"kind":"name","box":[10,257,321,323]},{"kind":"metadata","box":null}],"after":[{"kind":"name","box":[45,16,282,77]},{"kind":"address","box":[24,77,235,136]},{"kind":"plate","box":[40,143,207,196]},{"kind":"phone","box":[48,207,297,258]},{"kind":"school","box":[10,257,321,323]},{"kind":"metadata","box":null}]},
+    {"image":"ticket-07.png","truth":[{"kind":"secret","box":[33,87,242,106]},{"kind":"city","box":[40,150,195,179]},{"kind":"document","box":[39,210,215,239]},{"kind":"name","box":[30,272,193,293]},{"kind":"qr","box":[488,38,588,138]}],"before":[{"kind":"qr","box":[480,30,595,147]},{"kind":"secret","box":[28,76,245,114]},{"kind":"city","box":[33,138,202,185]},{"kind":"document","box":[32,200,221,243]},{"kind":"name","box":[32,200,221,243]},{"kind":"name","box":[24,263,199,300]}],"after":[{"kind":"qr","box":[479,29,596,148]},{"kind":"secret","box":[28,76,245,114]},{"kind":"city","box":[33,138,202,185]},{"kind":"document","box":[32,200,221,243]},{"kind":"name","box":[24,263,199,300]}]},
+    {"image":"ticket-08.png","truth":[{"kind":"document","box":[50,27,446,59]},{"kind":"school","box":[58,148,258,172]},{"kind":"address","box":[36,215,305,245]},{"kind":"phone","box":[18,272,268,292]}],"before":[{"kind":"document","box":[42,21,453,71]},{"kind":"name","box":[36,84,257,135]},{"kind":"school","box":[49,140,266,191]},{"kind":"address","box":[28,208,310,259]},{"kind":"phone","box":[12,265,273,309]}],"after":[{"kind":"document","box":[42,21,453,71]},{"kind":"name","box":[36,84,257,135]},{"kind":"school","box":[49,140,266,191]},{"kind":"address","box":[28,208,310,259]},{"kind":"phone","box":[12,265,273,309]}]},
+    {"image":"ticket-09.png","truth":[{"kind":"city","box":[22,26,185,53]},{"kind":"secret","box":[35,88,298,110]},{"kind":"plate","box":[24,209,181,230]},{"kind":"name","box":[50,275,368,304]}],"before":[{"kind":"city","box":[15,17,193,60]},{"kind":"phone","box":[30,80,302,119]},{"kind":"secret","box":[30,80,302,119]},{"kind":"plate","box":[18,200,188,240]},{"kind":"name","box":[42,263,374,314]}],"after":[{"kind":"city","box":[15,17,193,60]},{"kind":"secret","box":[30,80,302,119]},{"kind":"plate","box":[18,200,188,240]},{"kind":"name","box":[42,263,374,314]}]},
+    {"image":"ticket-10.png","truth":[{"kind":"phone","box":[58,25,294,43]},{"kind":"name","box":[43,88,267,110]},{"kind":"plate","box":[18,153,143,172]},{"kind":"school","box":[31,277,214,298]},{"kind":"qr","box":[517,215,592,290]},{"kind":"metadata","box":null}],"before":[{"kind":"qr","box":[509,207,599,297]},{"kind":"phone","box":[53,19,297,59]},{"kind":"name","box":[35,77,272,127]},{"kind":"plate","box":[12,144,149,193]},{"kind":"name","box":[43,207,238,259]},{"kind":"school","box":[23,267,222,317]},{"kind":"name","box":[23,267,222,317]},{"kind":"metadata","box":null}],"after":[{"kind":"qr","box":[509,207,599,297]},{"kind":"phone","box":[53,19,297,59]},{"kind":"name","box":[35,77,272,127]},{"kind":"plate","box":[12,144,149,193]},{"kind":"school","box":[23,267,222,317]},{"kind":"metadata","box":null}]},
+    {"image":"ticket-11.png","truth":[{"kind":"secret","box":[57,29,251,46]},{"kind":"document","box":[41,82,268,105]},{"kind":"address","box":[49,150,253,178]},{"kind":"city","box":[24,276,161,300]}],"before":[{"kind":"secret","box":[53,22,255,52]},{"kind":"document","box":[35,72,272,115]},{"kind":"address","box":[46,143,259,180]},{"kind":"city","box":[18,265,165,306]}],"after":[{"kind":"secret","box":[53,22,255,52]},{"kind":"document","box":[35,72,272,115]},{"kind":"address","box":[46,143,259,180]},{"kind":"city","box":[18,265,165,306]}]},
+    {"image":"ticket-12.png","truth":[{"kind":"city","box":[43,26,136,46]},{"kind":"plate","box":[25,85,150,102]},{"kind":"phone","box":[21,209,252,230]},{"kind":"school","box":[25,271,257,301]}],"before":[{"kind":"city","box":[34,17,145,58]},{"kind":"plate","box":[19,75,156,113]},{"kind":"name","box":[38,140,259,180]},{"kind":"phone","box":[14,198,257,239]},{"kind":"school","box":[16,262,264,309]}],"after":[{"kind":"city","box":[34,17,145,58]},{"kind":"plate","box":[19,75,156,113]},{"kind":"name","box":[38,140,259,180]},{"kind":"phone","box":[14,198,257,239]},{"kind":"school","box":[16,262,264,309]}]},
+    {"image":"ticket-13.png","truth":[{"kind":"name","box":[57,30,254,57]},{"kind":"secret","box":[49,87,352,109]},{"kind":"address","box":[57,145,291,172]},{"kind":"document","box":[38,278,166,297]},{"kind":"qr","box":[517,40,592,115]}],"before":[{"kind":"qr","box":[509,32,599,122]},{"kind":"name","box":[51,20,259,61]},{"kind":"secret","box":[44,77,355,114]},{"kind":"address","box":[50,135,296,176]},{"kind":"document","box":[33,271,170,304]}],"after":[{"kind":"qr","box":[509,32,599,122]},{"kind":"name","box":[51,20,259,61]},{"kind":"secret","box":[44,77,355,114]},{"kind":"address","box":[50,135,296,176]},{"kind":"document","box":[33,271,170,304]}]},
+    {"image":"ticket-14.png","truth":[{"kind":"phone","box":[33,22,285,43]},{"kind":"school","box":[59,90,297,120]},{"kind":"city","box":[42,149,186,174]},{"kind":"name","box":[19,274,229,291]},{"kind":"metadata","box":null}],"before":[{"kind":"phone","box":[29,15,289,54]},{"kind":"school","box":[51,80,302,130]},{"kind":"name","box":[51,80,302,130]},{"kind":"city","box":[35,139,194,187]},{"kind":"name","box":[52,203,270,245]},{"kind":"name","box":[13,265,235,301]},{"kind":"metadata","box":null}],"after":[{"kind":"phone","box":[29,15,289,54]},{"kind":"school","box":[51,80,302,130]},{"kind":"city","box":[35,139,194,187]},{"kind":"name","box":[52,203,270,245]},{"kind":"name","box":[13,265,235,301]},{"kind":"metadata","box":null}]},
+    {"image":"ticket-15.png","truth":[{"kind":"secret","box":[43,24,261,43]},{"kind":"address","box":[40,91,264,110]},{"kind":"plate","box":[39,151,191,175]},{"kind":"document","box":[39,213,275,235]}],"before":[{"kind":"qr","box":[73,82,241,308]},{"kind":"secret","box":[32,14,270,77]},{"kind":"address","box":[34,86,270,130]},{"kind":"plate","box":[30,143,197,198]},{"kind":"document","box":[32,207,281,258]}],"after":[{"kind":"secret","box":[32,14,270,77]},{"kind":"address","box":[34,86,270,130]},{"kind":"plate","box":[30,143,197,198]},{"kind":"document","box":[32,207,281,258]}]},
+    {"image":"ticket-16.png","truth":[{"kind":"document","box":[43,28,220,57]},{"kind":"address","box":[40,151,231,177]},{"kind":"phone","box":[27,213,210,230]},{"kind":"plate","box":[24,270,147,287]},{"kind":"qr","box":[517,99,592,174]}],"before":[{"kind":"qr","box":[509,91,599,181]},{"kind":"document","box":[37,17,224,61]},{"kind":"name","box":[49,87,310,130]},{"kind":"address","box":[31,139,234,183]},{"kind":"phone","box":[21,204,214,237]},{"kind":"plate","box":[18,260,154,295]}],"after":[{"kind":"qr","box":[509,91,599,181]},{"kind":"document","box":[37,17,224,61]},{"kind":"name","box":[49,87,310,130]},{"kind":"address","box":[31,139,234,183]},{"kind":"phone","box":[21,204,214,237]},{"kind":"plate","box":[18,260,154,295]}]},
+    {"image":"ticket-17.png","truth":[{"kind":"secret","box":[25,87,246,109]},{"kind":"name","box":[26,150,322,179]},{"kind":"city","box":[32,213,174,244]},{"kind":"school","box":[36,266,171,289]}],"before":[{"kind":"secret","box":[17,78,252,125]},{"kind":"name","box":[20,142,326,190]},{"kind":"city","box":[22,202,183,258]},{"kind":"school","box":[29,256,178,300]}],"after":[{"kind":"secret","box":[17,78,252,125]},{"kind":"name","box":[20,142,326,190]},{"kind":"city","box":[22,202,183,258]},{"kind":"school","box":[29,256,178,300]}]},
+    {"image":"ticket-18.png","truth":[{"kind":"plate","box":[52,88,181,110]},{"kind":"name","box":[56,147,277,167]},{"kind":"document","box":[58,213,176,241]},{"kind":"school","box":[35,272,208,293]},{"kind":"metadata","box":null}],"before":[{"kind":"name","box":[16,16,218,62]},{"kind":"plate","box":[47,80,186,117]},{"kind":"name","box":[50,139,282,175]},{"kind":"document","box":[50,201,185,247]},{"kind":"school","box":[29,263,213,300]},{"kind":"name","box":[29,263,213,300]},{"kind":"metadata","box":null}],"after":[{"kind":"plate","box":[47,80,186,117]},{"kind":"name","box":[50,139,282,175]},{"kind":"document","box":[50,201,185,247]},{"kind":"school","box":[29,263,213,300]},{"kind":"metadata","box":null}]},
+    {"image":"ticket-19.png","truth":[{"kind":"city","box":[30,94,181,127]},{"kind":"phone","box":[32,149,279,168]},{"kind":"secret","box":[58,212,309,240]},{"kind":"address","box":[35,276,281,301]},{"kind":"qr","box":[488,50,588,150]}],"before":[{"kind":"qr","box":[480,42,595,157]},{"kind":"city","box":[24,84,189,130]},{"kind":"phone","box":[28,141,284,174]},{"kind":"secret","box":[50,200,315,246]}],"after":[{"kind":"qr","box":[480,42,595,157]},{"kind":"city","box":[24,84,189,130]},{"kind":"phone","box":[28,141,284,174]},{"kind":"secret","box":[50,200,315,246]},{"kind":"address","box":[29,268,286,309]}]},
+    {"image":"ticket-20.png","truth":[{"kind":"plate","box":[48,94,230,118]},{"kind":"city","box":[25,153,244,182]},{"kind":"address","box":[48,213,298,239]},{"kind":"secret","box":[40,274,325,306]}],"before":[{"kind":"name","box":[21,10,222,53]},{"kind":"plate","box":[44,84,236,128]},{"kind":"address","box":[40,201,304,248]},{"kind":"secret","box":[32,263,329,316]}],"after":[{"kind":"name","box":[21,10,222,53]},{"kind":"plate","box":[44,84,236,128]},{"kind":"city","box":[16,142,252,194]},{"kind":"address","box":[40,201,304,248]},{"kind":"secret","box":[32,263,329,316]}]},
+    {"image":"ticket-21.png","truth":[{"kind":"school","box":[23,21,243,40]},{"kind":"phone","box":[60,86,356,116]},{"kind":"name","box":[47,150,239,174]},{"kind":"document","box":[26,214,417,238]}],"before":[{"kind":"school","box":[17,12,250,50]},{"kind":"phone","box":[56,78,361,119]},{"kind":"name","box":[39,139,246,182]},{"kind":"document","box":[19,204,422,245]}],"after":[{"kind":"school","box":[17,12,250,50]},{"kind":"phone","box":[56,78,361,119]},{"kind":"name","box":[39,139,246,182]},{"kind":"document","box":[19,204,422,245]}]},
+    {"image":"ticket-22.png","truth":[{"kind":"address","box":[25,21,194,42]},{"kind":"secret","box":[23,84,270,106]},{"kind":"phone","box":[30,143,253,169]},{"kind":"document","box":[45,207,226,237]},{"kind":"qr","box":[517,95,592,170]},{"kind":"metadata","box":null}],"before":[{"kind":"qr","box":[508,86,600,178]},{"kind":"address","box":[17,12,201,52]},{"kind":"secret","box":[18,74,273,115]},{"kind":"phone","box":[20,131,260,176]},{"kind":"document","box":[37,194,235,245]},{"kind":"name","box":[37,194,235,245]},{"kind":"name","box":[50,260,260,300]},{"kind":"metadata","box":null}],"after":[{"kind":"qr","box":[508,86,600,180]},{"kind":"address","box":[17,12,201,52]},{"kind":"secret","box":[18,74,273,115]},{"kind":"phone","box":[20,131,260,176]},{"kind":"document","box":[37,194,235,245]},{"kind":"name","box":[50,260,260,300]},{"kind":"metadata","box":null}]},
+    {"image":"ticket-23.png","truth":[{"kind":"city","box":[42,19,168,42]},{"kind":"school","box":[44,89,299,117]},{"kind":"plate","box":[54,149,183,167]},{"kind":"name","box":[54,272,206,292]}],"before":[{"kind":"city","box":[32,7,179,68]},{"kind":"school","box":[38,83,303,130]},{"kind":"name","box":[38,83,303,130]},{"kind":"plate","box":[46,139,192,191]},{"kind":"name","box":[47,265,212,309]}],"after":[{"kind":"city","box":[32,7,179,68]},{"kind":"school","box":[38,83,303,130]},{"kind":"plate","box":[46,139,192,191]},{"kind":"name","box":[47,265,212,309]}]},
+    {"image":"ticket-24.png","truth":[{"kind":"city","box":[52,28,203,52]},{"kind":"name","box":[25,143,257,165]},{"kind":"document","box":[44,214,440,246]},{"kind":"address","box":[59,273,303,300]}],"before":[{"kind":"city","box":[46,20,210,57]},{"kind":"name","box":[52,82,284,126]},{"kind":"name","box":[18,132,263,174]},{"kind":"document","box":[36,206,446,251]},{"kind":"address","box":[50,260,311,309]}],"after":[{"kind":"city","box":[46,20,210,57]},{"kind":"name","box":[52,82,284,126]},{"kind":"name","box":[18,132,263,174]},{"kind":"document","box":[36,206,446,251]},{"kind":"address","box":[50,260,311,309]}]},
+    {"image":"ticket-25.png","truth":[{"kind":"secret","box":[35,82,234,99]},{"kind":"plate","box":[53,146,225,169]},{"kind":"school","box":[52,211,298,243]},{"kind":"phone","box":[56,272,311,293]},{"kind":"qr","box":[546,201,596,251]}],"before":[{"kind":"qr","box":[538,193,603,258]},{"kind":"secret","box":[27,72,240,125]},{"kind":"plate","box":[44,138,234,197]},{"kind":"school","box":[45,202,304,264]},{"kind":"phone","box":[48,265,316,316]}],"after":[{"kind":"qr","box":[538,193,603,258]},{"kind":"secret","box":[27,72,240,125]},{"kind":"plate","box":[44,138,234,197]},{"kind":"school","box":[45,202,304,264]},{"kind":"phone","box":[48,265,316,316]}]},
+    {"image":"ticket-26.png","truth":[{"kind":"document","box":[48,24,267,46]},{"kind":"name","box":[29,93,359,126]},{"kind":"school","box":[30,151,219,173]},{"kind":"city","box":[49,213,186,237]},{"kind":"metadata","box":null}],"before":[{"kind":"document","box":[41,16,274,71]},{"kind":"name","box":[21,86,365,143]},{"kind":"school","box":[23,142,227,199]},{"kind":"name","box":[23,142,227,199]},{"kind":"city","box":[40,201,195,261]},{"kind":"name","box":[49,263,236,321]},{"kind":"metadata","box":null}],"after":[{"kind":"document","box":[41,16,274,71]},{"kind":"name","box":[21,86,365,143]},{"kind":"school","box":[23,142,227,199]},{"kind":"city","box":[40,201,195,261]},{"kind":"metadata","box":null}]},
+    {"image":"ticket-27.png","truth":[{"kind":"phone","box":[49,24,322,45]},{"kind":"secret","box":[39,88,299,110]},{"kind":"plate","box":[25,149,164,171]},{"kind":"address","box":[54,216,245,241]}],"before":[{"kind":"phone","box":[41,16,325,71]},{"kind":"secret","box":[28,74,306,139]},{"kind":"plate","box":[16,141,174,201]},{"kind":"address","box":[47,210,253,262]}],"after":[{"kind":"phone","box":[41,16,325,71]},{"kind":"secret","box":[28,74,306,139]},{"kind":"plate","box":[16,141,174,201]},{"kind":"address","box":[47,210,253,262]}]},
+    {"image":"ticket-28.png","truth":[{"kind":"phone","box":[39,85,285,107]},{"kind":"address","box":[35,150,253,175]},{"kind":"school","box":[50,215,266,243]},{"kind":"document","box":[30,271,163,292]},{"kind":"qr","box":[546,81,596,131]}],"before":[{"kind":"qr","box":[538,73,603,138]},{"kind":"name","box":[47,15,276,60]},{"kind":"phone","box":[33,77,290,118]},{"kind":"address","box":[28,138,260,184]},{"kind":"school","box":[42,206,272,253]},{"kind":"document","box":[24,262,169,304]}],"after":[{"kind":"qr","box":[538,73,603,138]},{"kind":"name","box":[47,15,276,60]},{"kind":"phone","box":[33,77,290,118]},{"kind":"address","box":[28,138,260,184]},{"kind":"school","box":[42,206,272,253]},{"kind":"document","box":[24,262,169,304]}]},
+    {"image":"ticket-29.png","truth":[{"kind":"city","box":[50,27,152,48]},{"kind":"plate","box":[44,88,164,105]},{"kind":"secret","box":[59,214,412,239]},{"kind":"name","box":[52,276,249,303]}],"before":[{"kind":"city","box":[40,17,160,57]},{"kind":"plate","box":[38,80,168,113]},{"kind":"secret","box":[54,204,418,243]},{"kind":"name","box":[47,268,255,306]}],"after":[{"kind":"city","box":[40,17,160,57]},{"kind":"plate","box":[38,80,168,113]},{"kind":"secret","box":[54,204,418,243]},{"kind":"name","box":[47,268,255,306]}]},
+    {"image":"ticket-30.png","truth":[{"kind":"city","box":[27,84,194,113]},{"kind":"address","box":[32,147,238,164]},{"kind":"name","box":[35,207,280,226]},{"kind":"secret","box":[45,271,280,292]},{"kind":"metadata","box":null}],"before":[{"kind":"name","box":[53,18,256,60]},{"kind":"city","box":[20,74,201,121]},{"kind":"address","box":[26,138,246,174]},{"kind":"name","box":[28,197,286,237]},{"kind":"secret","box":[39,262,286,301]},{"kind":"metadata","box":null}],"after":[{"kind":"name","box":[53,18,256,60]},{"kind":"city","box":[20,74,201,121]},{"kind":"address","box":[26,138,246,174]},{"kind":"name","box":[28,197,286,237]},{"kind":"secret","box":[39,262,286,301]},{"kind":"metadata","box":null}]},
+    {"image":"ticket-31.png","truth":[{"kind":"school","box":[27,32,272,65]},{"kind":"document","box":[53,89,254,107]},{"kind":"phone","box":[54,149,343,172]},{"kind":"plate","box":[55,209,171,226]},{"kind":"qr","box":[517,170,592,245]}],"before":[{"kind":"qr","box":[509,162,599,252]},{"kind":"school","box":[19,20,279,72]},{"kind":"name","box":[19,20,279,72]},{"kind":"document","box":[48,77,260,115]},{"kind":"phone","box":[49,141,348,180]},{"kind":"plate","box":[48,200,175,234]}],"after":[{"kind":"qr","box":[509,162,599,252]},{"kind":"school","box":[19,20,279,72]},{"kind":"document","box":[48,77,260,115]},{"kind":"phone","box":[49,141,348,180]},{"kind":"plate","box":[48,200,175,234]}]},
+    {"image":"ticket-32.png","truth":[],"before":[{"kind":"name","box":[40,23,294,74]}],"after":[{"kind":"name","box":[40,23,294,74]}]},
+    {"image":"ticket-33.png","truth":[],"before":[],"after":[]},
+    {"image":"ticket-34.png","truth":[],"before":[{"kind":"name","box":[15,20,228,79]}],"after":[]},
+    {"image":"ticket-35.png","truth":[],"before":[],"after":[]},
+    {"image":"ticket-36.png","truth":[],"before":[{"kind":"name","box":[20,13,223,54]}],"after":[{"kind":"name","box":[20,13,223,54]}]},
+    {"image":"ticket-37.png","truth":[],"before":[],"after":[]},
+    {"image":"ticket-38.png","truth":[],"before":[{"kind":"name","box":[23,15,246,77]}],"after":[{"kind":"name","box":[23,15,246,77]}]},
+    {"image":"ticket-39.png","truth":[],"before":[],"after":[]}
+  ]
+}

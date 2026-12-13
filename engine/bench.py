@@ -117,6 +117,21 @@ def matches(detected, truth):
     return sum(assign(i, set()) for i in range(len(detected)))
 
 
+def count_detections(detected, truth, by_kind):
+    """Accumulate one-to-one matches. No OCR strings or image data in reports."""
+    matched = 0
+    for kind in sorted({item["kind"] for item in detected + truth}):
+        predictions = [item for item in detected if item["kind"] == kind]
+        annotations = [item for item in truth if item["kind"] == kind]
+        tp = matches(predictions, annotations)
+        counts = by_kind.setdefault(kind, dict(tp=0, fp=0, fn=0))
+        counts["tp"] += tp
+        counts["fp"] += len(predictions) - tp
+        counts["fn"] += len(annotations) - tp
+        matched += tp
+    return matched
+
+
 def measured(call):
     process = psutil.Process()
     stop = threading.Event()
@@ -160,6 +175,7 @@ def run(manifest, count=400, threshold=16, scenario="conference", split="all", p
     context = dict(corpus_sha256=corpus_digest, count=len(records), scenario=scenario, threshold=threshold, split=split)
     rows = []
     totals = [0, 0, 0]
+    by_kind = {}
     start = 0
     if checkpoint:
         from . import detect, graph
@@ -182,7 +198,7 @@ def run(manifest, count=400, threshold=16, scenario="conference", split="all", p
             saved = json.loads(checkpoint.read_text(encoding="utf-8"))
             if saved["context"] != context:
                 raise ValueError("Контрольная точка относится к другому корпусу, окружению или настройкам")
-            rows, totals = saved["rows"], saved["totals"]
+            rows, totals, by_kind = saved["rows"], saved["totals"], saved["by_kind"]
             start = len(rows) // len(METHODS)
             if len(rows) % len(METHODS) or start > len(records) or len(totals) != 3:
                 raise ValueError("Повреждена контрольная точка эксперимента")
@@ -195,7 +211,7 @@ def run(manifest, count=400, threshold=16, scenario="conference", split="all", p
         if not ready:
             raise RuntimeError("Для эксперимента нужны обе модели PaddleOCR и YuNet")
         truth = [{**t, "id": f"t{i}", "confidence": 1} for i, t in enumerate(record["truth"])]
-        tp = matches(found, truth)
+        tp = count_detections(found, truth, by_kind)
         totals = [a + b for a, b in zip(totals, (tp, len(found), len(truth)))]
         predicted_utility = utility_regions(found)
         pixel_count = image.width * image.height
@@ -218,7 +234,7 @@ def run(manifest, count=400, threshold=16, scenario="conference", split="all", p
                              optimizer_status=cut["status"], optimizer_feasible=cut["feasible"]))
         if index == len(records) or index % 5 == 0:
             if checkpoint:
-                save_report(checkpoint, dict(context=context, rows=rows, totals=totals))
+                save_report(checkpoint, dict(context=context, rows=rows, totals=totals, by_kind=by_kind))
             if progress:
                 progress(index, len(records))
     tp, predicted, annotated = totals
@@ -233,6 +249,7 @@ def run(manifest, count=400, threshold=16, scenario="conference", split="all", p
     return dict(count=len(records), scenario=scenario, threshold=threshold, split=split, seed=dataset.get("seed"),
                 manifest_sha256=sha256(raw).hexdigest(), corpus_sha256=corpus_digest,
                 detection_counts=dict(matched=tp, detected=predicted, annotated=annotated),
+                detection_by_kind=by_kind,
                 precision=precision, recall=recall, f1=2*precision*recall/max(1e-12, precision+recall),
                 summary=summary, rows=rows)
 

@@ -8,6 +8,7 @@ import re
 import shutil
 import subprocess
 import tempfile
+import unicodedata
 import warnings
 from functools import lru_cache
 
@@ -22,19 +23,33 @@ MODELS = ROOT / "models"
 Image.MAX_IMAGE_PIXELS = 32_000_000
 WARN = "Распознавание может пропустить данные. Проверьте изображение вручную."
 
+PLATE_LETTER = r"[АВЕКМНОРСТУХABEKMHOPCTYX]"
 PATTERNS = {
-    "phone": r"\b(?:телефон|phone)\s*[:：]|(?<!\d)\+?\d{10,15}(?!\d)|(?<!\d)(?:\+?[178][ .-]?)?\(?\d{3}\)?[ .-]\d{3}[ .-]\d{2}[ .-]?\d{2}(?!\d)",
-    "address": r"\b(?:ул\.|улица |проспект |street |(?:address|адрес)\s*[:：]|кв\.|квартира |дом\s*\d)|\b\d{1,5}\s+\w+\s+(?:St|Rd|Ave|Street)\b",
-    "plate": r"\b[АВЕКМНОРСТУХABEKMHOPCTYX]\s?\d{3}\s?[АВЕКМНОРСТУХABEKMHOPCTYX]{2}\s?\d{2,3}\b|\b[A-Z]{2}\d{2}\s?[A-Z]{3}\b",
-    "school": r"\b(?:школа|лицей|гимназия|school|academy)\b",
-    "city": r"\b(?:город |г\.\s*|city\s*:)",
-    "name": r"\b(?:имя|фио|name|student|фамилия)\s*[:：.]",
-    "document": r"\b(?:паспорт|удостоверение личности|водительское удостоверение|passport|identity card|driver.s licen[cs]e)\b",
-    "secret": r"\b(?:пароль|логин|уч[её]тная запись|дата рождения|домофон|username|date of birth|секретно|ключ доступа|password|confidential|api[ _-]?key|token|снилс|инн)\b|\b\d{4}(?:[ -]?\d{4}){3}\b",
+    "phone": (r"\b(?:телефон|тел\.?|моб\.?|phone|mobile|tel\.?)\s*:"
+              r"|(?<!\d)\+?\d{10,15}(?!\d)"
+              r"|(?<!\d)(?:\+?[178][ .-]*)?\(?\d{3}\)?[ .-]*\d{3}[ .-]*\d{2}[ .-]*\d{2}(?!\d)"),
+    "address": (r"\b(?:ул\.|улица |проспект |пр-т |пер\.|переулок |наб\.|street |(?:address|адрес)\s*:|кв\.|квартира |дом\s*\d)"
+                r"|\b\d{1,5}\s+(?:[\w'-]+\s+){1,4}(?:St|Rd|Ave|Street|Road|Avenue|Lane|Blvd|Drive)\b"),
+    "plate": (rf"\b{PLATE_LETTER}\s?\d{{3}}\s?{PLATE_LETTER}\s?{PLATE_LETTER}[ -]?\d{{2,3}}\b"
+              r"|\b[A-Z]{2}\s?\d{2}[ -]?[A-Z]{3}\b"),
+    "school": r"\b(?:школа|лицей|гимназия|колледж|университет|school|academy|college|university)\b",
+    "city": r"\b(?:город\b|г\.\s*(?=[а-яё])|city\s*:)",
+    "name": (r"\b(?:имя|ф\.?\s?и\.?\s?о|name|student|фамилия)\s*[:.]"
+             r"|^(?:имя|фио|фамилия|name|student)\s+[^\W\d_]{2,}\s+[^\W\d_]{2,}$"),
+    "document": r"\b(?:паспорт|удостоверение личности|водительское удостоверение|passport|identity card|driver['’]?s? licen[cs]e)\b",
+    "secret": (r"\b(?:пароль|логин|уч[её]тная запись|дата рождения|домофон|username|date of birth|секретно|ключ доступа|"
+               r"password|confidential|api[ _-]?key|token|снилс|инн)\b|\b\d{4}(?:[ -]?\d{4}){3}\b"),
+}
+# Only tolerate a substitution in a field label, never in the value.
+LABELS = {
+    "city": ("город",), "school": ("школа", "лицей", "гимназия", "school", "academy"),
+    "phone": ("телефон", "phone"), "secret": ("пароль", "логин", "password", "username"),
+    "document": ("паспорт", "passport"), "address": ("улица", "адрес", "address"),
 }
 CYRILLIC = re.compile("[А-Яа-яЁё]")
 OCR_WORD = re.compile("[A-Za-zА-Яа-яЁё]+")
 LATIN_LOOKALIKES = str.maketrans("ABCEHKMOPTXYaceopxy", "АВСЕНКМОРТХУасеорху")
+CYRILLIC_LOOKALIKES = str.maketrans("АВСЕНКМОРТХУасеорху", "ABCEHKMOPTXYaceopxy")
 EVENT_LABEL = re.compile(r"(?:семинар|вебинар|лекция|конференция|практикум|seminar|webinar|lecture|conference|workshop)", re.I)
 
 
@@ -104,8 +119,17 @@ def paddle_cache():
 def text_engines():
     from natasha import Doc, NewsEmbedding, NewsNERTagger, Segmenter
     from presidio_analyzer.predefined_recognizers import CreditCardRecognizer, EmailRecognizer, PhoneRecognizer
+    from tldextract import TLDExtract
+
+    # Presidio's default validator fetches a public suffix list on first use.
+    suffixes = TLDExtract(suffix_list_urls=(), cache_dir=None)
+
+    class OfflineEmailRecognizer(EmailRecognizer):
+        def validate_result(self, pattern_text):
+            return bool(suffixes(pattern_text).fqdn)
+
     return Doc, Segmenter(), NewsNERTagger(NewsEmbedding()), (
-        ("secret", EmailRecognizer()), ("secret", CreditCardRecognizer()),
+        ("secret", OfflineEmailRecognizer()), ("secret", CreditCardRecognizer()),
         ("phone", PhoneRecognizer(supported_regions=("RU", "US", "GB"))),
     )
 
@@ -164,10 +188,19 @@ def visual_regions(bgr):
     return documents
 
 
-def document_region(box, candidates):
+def document_region(box, candidates, fields=(), portraits=()):
     left, top, right, bottom = box
-    inside = [b for b in candidates if b[0] <= left and b[1] <= top and b[2] >= right and b[3] >= bottom
-              and b[3] - b[1] >= 2.5 * (bottom - top)]
+    inside = []
+    for candidate in candidates:
+        x, y, r, b = candidate
+        if not (x <= left and y <= top and r >= right and b >= bottom and b-y >= 2.5 * (bottom-top)):
+            continue
+        # A reference below other fields is not a heading. A portrait inside
+        # the same card is independent evidence even for nonstandard layouts.
+        has_portrait = any(x <= l and y <= t and u <= r and v <= b for l, t, u, v in portraits)
+        above = any(x <= l and y <= t and u <= r and v <= top for l, t, u, v in fields)
+        if has_portrait or (not above and (top + bottom) / 2 <= y + (b-y) / 3):
+            inside.append(candidate)
     return min(inside, key=lambda b: (b[2]-b[0]) * (b[3]-b[1]), default=None)
 
 
@@ -178,38 +211,119 @@ def normalize_name_text(line):
     )
 
 
-def person_spans(line):
+def entity_spans(line):
     doc_type, segmenter, ner, _ = text_engines()
     doc = doc_type(line)
     doc.segment(segmenter)
     doc.tag_ner(ner)
-    return [span for span in doc.spans if span.type == "PER"]
+    return doc.spans
+
+
+def person_spans(line):
+    return [span for span in entity_spans(line) if span.type == "PER"]
+
+
+def approximate_label(line):
+    prefix = re.match(r"^([a-zA-Zа-яА-ЯёЁ]{5,12})([:.,\s]+)(\S)", line)
+    if not prefix or not (":" in prefix[2] or prefix[3].isupper() or prefix[3].isdigit()):
+        return None
+    word = prefix[1].casefold()
+    for kind, labels in LABELS.items():
+        for label in labels:
+            if len(label) == len(word) and sum(a != b for a, b in zip(label, word)) == 1:
+                return kind
+    return None
+
+
+def plate_candidate(line):
+    """Correct homoglyphs only within a complete registration number."""
+    candidate = line.upper().translate(CYRILLIC_LOOKALIKES)
+    if not re.fullmatch(r"[A-Z0-9 -]{7,14}", candidate):
+        return False
+    if re.fullmatch(PATTERNS["plate"], candidate):
+        return True
+    # O can be a letter in a plate. Only replace it inside a numeric group.
+    candidate = re.sub(r"(?<=\d)O(?=\d|\b)|\bO(?=\d)", "0", candidate)
+    return bool(re.fullmatch(PATTERNS["plate"], candidate))
 
 
 def text_kinds(line):
-    found = {kind: .94 for kind, pattern in PATTERNS.items() if re.search(pattern, line, re.I)}
+    line = unicodedata.normalize("NFKC", line).strip()
+    line = re.sub(r"[‐‑‒–—−]", "-", line)
+    line = re.sub(r"\s*([@.])\s*", r"\1", line) if "@" in line else line
+    normalized = normalize_name_text(line)
+    found = {kind: .94 for kind, pattern in PATTERNS.items()
+             if re.search(pattern, line, re.I) or (normalized != line and re.search(pattern, normalized, re.I))}
+    if not found and plate_candidate(line):
+        found["plate"] = .82
+    if not found and (kind := approximate_label(normalized)):
+        found[kind] = .76
+
+    # A numeric ID alone is not evidence of a second, independent phone field.
+    numeric_id = re.search(r"\b(?:инн|снилс)\b", normalized, re.I)
+    if numeric_id and not re.search(r"тел|phone|\+", line, re.I):
+        found.pop("phone", None)
     _, _, _, recognizers = text_engines()
     for kind, recognizer in recognizers:
+        if numeric_id and kind == "phone" and "phone" not in found:
+            continue
         hits = recognizer.analyze(line, entities=recognizer.supported_entities)
         if hits:
             found[kind] = max(found.get(kind, 0), max(hit.score for hit in hits))
-    if CYRILLIC.search(line):
-        if person_spans(normalize_name_text(line)):
-            found.setdefault("name", .8)
-    elif re.fullmatch(r"[A-Z][a-z]+(?: [A-Z][a-z]+){1,2}", line):
-        found.setdefault("name", .62)
+
+    # Use the whole line for disambiguation. Natasha often treats isolated
+    # capitalized words in addresses and organizations as people.
+    if CYRILLIC.search(normalized) and found.keys().isdisjoint({"city", "school", "address", "name"}):
+        for span in entity_spans(normalized):
+            if span.type == "PER" and (not found or (span.start > 0 and len(OCR_WORD.findall(span.text)) >= 2)):
+                found.setdefault("name", .8)
+            elif span.type == "LOC" and not found and span.start == 0 and span.stop == len(normalized):
+                found["city"] = .74
+    elif (not found and re.fullmatch(r"[A-Z][a-z]+(?:[ '-][A-Z][a-z]+){1,2}", line)
+          and not re.search(r"\b(?:Home|Menu|File|Edit|View|Tools|Help|Page|New|Save|Search|Download|"
+                            r"Account|Profile|Dashboard|Summary|Details|Close|Print|Create|Delete|Show|Update|"
+                            r"Privacy|Service|Personal|Contact|Support|About)\b|(?:tions?|ments?|ings)\b", line)):
+        found["name"] = .62
     return found
 
 
-def text_regions(page):
-    lines = []
+def ocr_lines(page):
+    """Reassemble adjacent OCR fragments before assigning types and masks."""
+    fragments = []
     for text, score, polygon in zip(page["rec_texts"], page["rec_scores"], page["rec_polys"]):
         if not (text := text.strip()):
             continue
         left, top = np.min(polygon, axis=0)
         right, bottom = np.max(polygon, axis=0)
-        box = tuple(map(int, (left, top, right, bottom)))
-        kinds = {kind: float(score) * strength for kind, strength in text_kinds(text).items()}
+        if right > left and bottom > top:
+            fragments.append((tuple(map(int, (left, top, right, bottom))), text, float(score)))
+
+    # Scan left to right. Only join a close neighbour on the same baseline
+    # and of similar height. Do not bridge columns or separate form fields.
+    rows = []
+    for box, text, score in sorted(fragments):
+        l, t, r, b = box
+        for i in range(len(rows) - 1, -1, -1):
+            (x, y, end, bottom), prior, confidence = rows[i]
+            h = min(b - t, bottom - y)
+            if (max(b - t, bottom - y) > 2 * h or abs((t+b) - (y+bottom)) > .65 * h
+                    or not -.65 * h <= l - end <= .55 * h):
+                continue
+            if re.match(r"^[^\W\d_]+\s*[:：]", text) and not prior.endswith((':', '：')):
+                continue
+            weight = len(prior) / (len(prior) + len(text))
+            rows[i] = ((x, min(y, t), max(end, r), max(bottom, b)), prior + " " + text,
+                       confidence * weight + score * (1 - weight))
+            break
+        else:
+            rows.append((box, text, score))
+    return sorted(rows, key=lambda row: (row[0][1], row[0][0]))
+
+
+def text_regions(page):
+    lines = []
+    for box, text, score in ocr_lines(page):
+        kinds = {kind: score * strength for kind, strength in text_kinds(text).items()}
         lines.append((normalize_name_text(text), box, kinds))
 
     # OCR reads vertically stacked badge fields as separate lines.
@@ -251,6 +365,31 @@ def text_regions(page):
     yield from combined
 
 
+def ocr_input(bgr):
+    """Stretch low contrast without changing page geometry or the exported image."""
+    step = max(1, max(bgr.shape[:2]) // 512)
+    sample = cv2.cvtColor(bgr[::step, ::step], cv2.COLOR_BGR2GRAY)
+    lo, hi = cv2.minMaxLoc(sample)[:2]
+    if 8 <= hi - lo < 100:
+        gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
+        return cv2.cvtColor(cv2.normalize(gray, None, 0, 255, cv2.NORM_MINMAX), cv2.COLOR_GRAY2BGR)
+    return bgr
+
+
+def qr_boxes(bgr):
+    # ArUco locates the corner markers without decoding any private payload.
+    # OpenCV's single-code fallback can also return arbitrary groups of text.
+    ok, points = cv2.QRCodeDetectorAruco().detectMulti(bgr)
+    if not ok:
+        ok, points = cv2.QRCodeDetector().detectMulti(bgr)
+    if not ok:
+        return
+    for polygon in np.asarray(points).reshape(-1, 4, 2):
+        l, t = polygon.min(axis=0)
+        r, b = polygon.max(axis=0)
+        yield l, t, r, b
+
+
 def analyze(path):
     image, tags = open_image(path)
     rgb = np.asarray(image)
@@ -277,21 +416,16 @@ def analyze(path):
         ready = False
         notes.append("YuNet не установлен.")
     documents = visual_regions(bgr)
-    qr = cv2.QRCodeDetector()
-    ok, points = qr.detectMulti(bgr)
-    if not ok:
-        ok, points = qr.detect(bgr)
-    if ok:
-        for polygon in np.asarray(points).reshape(-1, 4, 2):
-            l, t = polygon.min(axis=0)
-            r, b = polygon.max(axis=0)
-            add("qr", (l, t, r, b), .99, "OpenCV", padding=8)
+    for box in qr_boxes(bgr):
+        add("qr", box, .99, "OpenCV", padding=8)
     pipeline = ocr()
     if pipeline is not None:
-        for page in pipeline.predict(bgr):
-            for kind, box, confidence in text_regions(page):
+        for page in pipeline.predict(ocr_input(bgr)):
+            regions = list(text_regions(page))
+            for kind, box, confidence in regions:
                 if kind == "document":
-                    region = document_region(box, documents)
+                    region = document_region(box, documents, [bounds for _, bounds, _ in regions],
+                                             [f["box"] for f in features if f["kind"] == "face"])
                     if region:
                         add(kind, region, confidence, "PaddleOCR · контур OpenCV", padding=8)
                         continue
