@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="600" viewBox="0 0 1000 600">
+<rect width="1000" height="600" fill="white"/><g font-family="sans-serif" fill="#172238">
+<text x="60" y="38" font-size="21">IDSpace: площадь масок при разных порогах</text>
+<text x="60" y="62" font-size="13">На каждом пороге во всех методах осталось 50/50 неполностью закрытых рамок</text>
+<path d="M80 90 V470 H780" stroke="#344050" fill="none"/>
+<text x="300" y="530" font-size="15">Порог риска τ</text>
+<text transform="translate(23,385) rotate(-90)" font-size="15">Средняя площадь масок, % изображения</text>
+<path d="M80 470 H780" stroke="#ddd"/><text x="50" y="474" font-size="12">0</text>
+<path d="M80 400 H780" stroke="#ddd"/><text x="50" y="404" font-size="12">1</text>
+<path d="M80 330 H780" stroke="#ddd"/><text x="50" y="334" font-size="12">2</text>
+<path d="M80 260 H780" stroke="#ddd"/><text x="50" y="264" font-size="12">3</text>
+<path d="M80 190 H780" stroke="#ddd"/><text x="50" y="194" font-size="12">4</text>
+<path d="M80 120 H780" stroke="#ddd"/><text x="50" y="124" font-size="12">5</text>
+<text x="74.0" y="490" font-size="12">0</text>
+<text x="214.0" y="490" font-size="12">8</text>
+<text x="354.0" y="490" font-size="12">16</text>
+<text x="494.0" y="490" font-size="12">24</text>
+<text x="774.0" y="490" font-size="12">40</text>
+<polyline points="80.0,223.0 220.0,223.0 360.0,223.0 500.0,223.0 780.0,223.0" fill="none" stroke="#284b82" stroke-width="3" opacity=".8"/>
+<circle cx="80.0" cy="223.0" r="5" fill="#284b82"><title>M1, τ=0: 3.528%</title></circle>
+<circle cx="220.0" cy="223.0" r="5" fill="#284b82"><title>M1, τ=8: 3.528%</title></circle>
+<circle cx="360.0" cy="223.0" r="5" fill="#284b82"><title>M1, τ=16: 3.528%</title></circle>
+<circle cx="500.0" cy="223.0" r="5" fill="#284b82"><title>M1, τ=24: 3.528%</title></circle>
+<circle cx="780.0" cy="223.0" r="5" fill="#284b82"><title>M1, τ=40: 3.528%</title></circle>
+<polyline points="80.0,223.0 220.0,226.4 360.0,392.4 500.0,399.9 780.0,402.7" fill="none" stroke="#bc6540" stroke-width="3" opacity=".8"/>
+<circle cx="80.0" cy="223.0" r="5" fill="#bc6540"><title>M2, τ=0: 3.528%</title></circle>
+<circle cx="220.0" cy="226.4" r="5" fill="#bc6540"><title>M2, τ=8: 3.481%</title></circle>
+<circle cx="360.0" cy="392.4" r="5" fill="#bc6540"><title>M2, τ=16: 1.109%</title></circle>
+<circle cx="500.0" cy="399.9" r="5" fill="#bc6540"><title>M2, τ=24: 1.002%</title></circle>
+<circle cx="780.0" cy="402.7" r="5" fill="#bc6540"><title>M2, τ=40: 0.961%</title></circle>
+<polyline points="80.0,223.0 220.0,226.4 360.0,389.0 500.0,399.9 780.0,402.7" fill="none" stroke="#399264" stroke-width="3" opacity=".8"/>
+<circle cx="80.0" cy="223.0" r="5" fill="#399264"><title>M3, τ=0: 3.528%</title></circle>
+<circle cx="220.0" cy="226.4" r="5" fill="#399264"><title>M3, τ=8: 3.481%</title></circle>
+<circle cx="360.0" cy="389.0" r="5" fill="#399264"><title>M3, τ=16: 1.157%</title></circle>
+<circle cx="500.0" cy="399.9" r="5" fill="#399264"><title>M3, τ=24: 1.002%</title></circle>
+<circle cx="780.0" cy="402.7" r="5" fill="#399264"><title>M3, τ=40: 0.961%</title></circle>
+<polyline points="80.0,223.0 220.0,226.4 360.0,389.0 500.0,399.9 780.0,402.7" fill="none" stroke="#965eab" stroke-width="3" opacity=".8"/>
+<circle cx="80.0" cy="223.0" r="5" fill="#965eab"><title>M4, τ=0: 3.528%</title></circle>
+<circle cx="220.0" cy="226.4" r="5" fill="#965eab"><title>M4, τ=8: 3.481%</title></circle>
+<circle cx="360.0" cy="389.0" r="5" fill="#965eab"><title>M4, τ=16: 1.157%</title></circle>
+<circle cx="500.0" cy="399.9" r="5" fill="#965eab"><title>M4, τ=24: 1.002%</title></circle>
+<circle cx="780.0" cy="402.7" r="5" fill="#965eab"><title>M4, τ=40: 0.961%</title></circle>
+<circle cx="825" cy="110" r="6" fill="#284b82"/><text x="840" y="115" font-size="14">M1</text>
+<circle cx="825" cy="140" r="6" fill="#bc6540"/><text x="840" y="145" font-size="14">M2</text>
+<circle cx="825" cy="170" r="6" fill="#399264"/><text x="840" y="175" font-size="14">M3</text>
+<circle cx="825" cy="200" r="6" fill="#965eab"/><text x="840" y="205" font-size="14">M4</text>
+</g></svg>

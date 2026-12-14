@@ -1,0 +1,222 @@
+[
+  {
+    "threshold": 0,
+    "method": "M1",
+    "n": 50,
+    "leakage": 1,
+    "masked": 0.035282649993896485,
+    "utility": 0.9890175532322323,
+    "protected": 0,
+    "residual": 18.0,
+    "optimizer_feasible": 1
+  },
+  {
+    "threshold": 0,
+    "method": "M2",
+    "n": 50,
+    "leakage": 1,
+    "masked": 0.035282649993896485,
+    "utility": 0.9890175532322323,
+    "protected": 0,
+    "residual": 18.0,
+    "optimizer_feasible": 1
+  },
+  {
+    "threshold": 0,
+    "method": "M3",
+    "n": 50,
+    "leakage": 1,
+    "masked": 0.035282649993896485,
+    "utility": 0.9890175532322323,
+    "protected": 0,
+    "residual": 18.0,
+    "optimizer_feasible": 1
+  },
+  {
+    "threshold": 0,
+    "method": "M4",
+    "n": 50,
+    "leakage": 1,
+    "masked": 0.035282649993896485,
+    "utility": 0.9890175532322323,
+    "protected": 0,
+    "residual": 18.0,
+    "optimizer_feasible": 1
+  },
+  {
+    "threshold": 8,
+    "method": "M1",
+    "n": 50,
+    "leakage": 1,
+    "masked": 0.035282649993896485,
+    "utility": 0.9890175532322323,
+    "protected": 0,
+    "residual": 18.0,
+    "optimizer_feasible": 1
+  },
+  {
+    "threshold": 8,
+    "method": "M2",
+    "n": 50,
+    "leakage": 1,
+    "masked": 0.034806861877441406,
+    "utility": 0.9897771127532218,
+    "protected": 0,
+    "residual": 18.0,
+    "optimizer_feasible": 1
+  },
+  {
+    "threshold": 8,
+    "method": "M3",
+    "n": 50,
+    "leakage": 1,
+    "masked": 0.034806861877441406,
+    "utility": 0.9897771127532218,
+    "protected": 0,
+    "residual": 18.0,
+    "optimizer_feasible": 1
+  },
+  {
+    "threshold": 8,
+    "method": "M4",
+    "n": 50,
+    "leakage": 1,
+    "masked": 0.034806861877441406,
+    "utility": 0.9897771127532218,
+    "protected": 0,
+    "residual": 18.0,
+    "optimizer_feasible": 1
+  },
+  {
+    "threshold": 16,
+    "method": "M1",
+    "n": 50,
+    "leakage": 1,
+    "masked": 0.035282649993896485,
+    "utility": 0.9890175532322323,
+    "protected": 0,
+    "residual": 18.0,
+    "optimizer_feasible": 1
+  },
+  {
+    "threshold": 16,
+    "method": "M2",
+    "n": 50,
+    "leakage": 1,
+    "masked": 0.01109283447265625,
+    "utility": 1.0,
+    "protected": 0,
+    "residual": 18.0,
+    "optimizer_feasible": 1
+  },
+  {
+    "threshold": 16,
+    "method": "M3",
+    "n": 50,
+    "leakage": 1,
+    "masked": 0.011568622589111328,
+    "utility": 0.9992404404790105,
+    "protected": 0,
+    "residual": 18.0,
+    "optimizer_feasible": 1
+  },
+  {
+    "threshold": 16,
+    "method": "M4",
+    "n": 50,
+    "leakage": 1,
+    "masked": 0.011568622589111328,
+    "utility": 0.9992404404790105,
+    "protected": 0,
+    "residual": 18.0,
+    "optimizer_feasible": 1
+  },
+  {
+    "threshold": 24,
+    "method": "M1",
+    "n": 50,
+    "leakage": 1,
+    "masked": 0.035282649993896485,
+    "utility": 0.9890175532322323,
+    "protected": 0,
+    "residual": 18.0,
+    "optimizer_feasible": 1
+  },
+  {
+    "threshold": 24,
+    "method": "M2",
+    "n": 50,
+    "leakage": 1,
+    "masked": 0.01001556396484375,
+    "utility": 1.0,
+    "protected": 0,
+    "residual": 18.0,
+    "optimizer_feasible": 1
+  },
+  {
+    "threshold": 24,
+    "method": "M3",
+    "n": 50,
+    "leakage": 1,
+    "masked": 0.01001556396484375,
+    "utility": 1.0,
+    "protected": 0,
+    "residual": 18.0,
+    "optimizer_feasible": 1
+  },
+  {
+    "threshold": 24,
+    "method": "M4",
+    "n": 50,
+    "leakage": 1,
+    "masked": 0.01001556396484375,
+    "utility": 1.0,
+    "protected": 0,
+    "residual": 18.0,
+    "optimizer_feasible": 1
+  },
+  {
+    "threshold": 40,
+    "method": "M1",
+    "n": 50,
+    "leakage": 1,
+    "masked": 0.035282649993896485,
+    "utility": 0.9890175532322323,
+    "protected": 0,
+    "residual": 18.0,
+    "optimizer_feasible": 1
+  },
+  {
+    "threshold": 40,
+    "method": "M2",
+    "n": 50,
+    "leakage": 1,
+    "masked": 0.009607772827148437,
+    "utility": 1.0,
+    "protected": 0,
+    "residual": 18.0,
+    "optimizer_feasible": 1
+  },
+  {
+    "threshold": 40,
+    "method": "M3",
+    "n": 50,
+    "leakage": 1,
+    "masked": 0.009607772827148437,
+    "utility": 1.0,
+    "protected": 0,
+    "residual": 18.0,
+    "optimizer_feasible": 1
+  },
+  {
+    "threshold": 40,
+    "method": "M4",
+    "n": 50,
+    "leakage": 1,
+    "masked": 0.009607772827148437,
+    "utility": 1.0,
+    "protected": 0,
+    "residual": 18.0,
+    "optimizer_feasible": 1
+  }
+]
