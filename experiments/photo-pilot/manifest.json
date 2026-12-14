@@ -1,0 +1,1 @@
+{"version":2,"records":[{"image":"generated-badge.png","split":"test","truth":[{"kind":"name","box":[450,395,800,470]},{"kind":"phone","box":[515,620,698,665]},{"kind":"secret","box":[520,665,779,716]},{"kind":"qr","box":[784,580,912,704]}],"utility":[{"box":[1080,225,1535,810],"value":5}]}]}

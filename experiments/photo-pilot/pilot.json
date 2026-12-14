@@ -1,0 +1,135 @@
+{
+  "count": 1,
+  "scenario": "conference",
+  "threshold": 16.0,
+  "split": "test",
+  "seed": null,
+  "manifest_sha256": "d5814435ad671cb8a9ff40ca6e183ee17ec96ba0562024b4eb149da00fb64210",
+  "corpus_sha256": "a498f5829e65a7088b03c76783655cd481ae01971926ef15feea6631643eaede",
+  "detection_counts": {
+    "matched": 4,
+    "detected": 6,
+    "annotated": 4
+  },
+  "detection_by_kind": {
+    "name": {
+      "tp": 1,
+      "fp": 2,
+      "fn": 0
+    },
+    "phone": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "qr": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "secret": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "precision": 0.6666666666666666,
+  "recall": 1.0,
+  "f1": 0.8,
+  "summary": {
+    "M1": {
+      "leakage": 0,
+      "oracle_risk": 0.0,
+      "protected": 1,
+      "masked": 0.06554985046386719,
+      "utility": 0.9609105219816467,
+      "milliseconds": 30474.425195000094,
+      "peak_rss_mib": 816.875,
+      "optimizer_feasible": 1
+    },
+    "M2": {
+      "leakage": 1,
+      "oracle_risk": 4.0,
+      "protected": 1,
+      "masked": 0.030325571695963543,
+      "utility": 0.981915889055204,
+      "milliseconds": 30566.42205800017,
+      "peak_rss_mib": 823.00390625,
+      "optimizer_feasible": 1
+    },
+    "M3": {
+      "leakage": 1,
+      "oracle_risk": 4.0,
+      "protected": 1,
+      "masked": 0.030325571695963543,
+      "utility": 0.981915889055204,
+      "milliseconds": 30483.651779999946,
+      "peak_rss_mib": 823.015625,
+      "optimizer_feasible": 1
+    },
+    "M4": {
+      "leakage": 1,
+      "oracle_risk": 4.0,
+      "protected": 1,
+      "masked": 0.030325571695963543,
+      "utility": 0.981915889055204,
+      "milliseconds": 30483.249635999982,
+      "peak_rss_mib": 823.015625,
+      "optimizer_feasible": 1
+    }
+  },
+  "rows": [
+    {
+      "image": "generated-badge.png",
+      "method": "M1",
+      "leakage": 0,
+      "oracle_risk": 0.0,
+      "protected": 1,
+      "masked": 0.06554985046386719,
+      "utility": 0.9609105219816467,
+      "milliseconds": 30474.425195000094,
+      "peak_rss_mib": 816.875,
+      "optimizer_status": "all",
+      "optimizer_feasible": true
+    },
+    {
+      "image": "generated-badge.png",
+      "method": "M2",
+      "leakage": 1,
+      "oracle_risk": 4.0,
+      "protected": 1,
+      "masked": 0.030325571695963543,
+      "utility": 0.981915889055204,
+      "milliseconds": 30566.42205800017,
+      "peak_rss_mib": 823.00390625,
+      "optimizer_status": "OPTIMAL",
+      "optimizer_feasible": true
+    },
+    {
+      "image": "generated-badge.png",
+      "method": "M3",
+      "leakage": 1,
+      "oracle_risk": 4.0,
+      "protected": 1,
+      "masked": 0.030325571695963543,
+      "utility": 0.981915889055204,
+      "milliseconds": 30483.651779999946,
+      "peak_rss_mib": 823.015625,
+      "optimizer_status": "OPTIMAL",
+      "optimizer_feasible": true
+    },
+    {
+      "image": "generated-badge.png",
+      "method": "M4",
+      "leakage": 1,
+      "oracle_risk": 4.0,
+      "protected": 1,
+      "masked": 0.030325571695963543,
+      "utility": 0.981915889055204,
+      "milliseconds": 30483.249635999982,
+      "peak_rss_mib": 823.015625,
+      "optimizer_status": "OPTIMAL",
+      "optimizer_feasible": true
+    }
+  ]
+}
