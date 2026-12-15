@@ -66,7 +66,7 @@ def _decode_image(path):
     with warnings.catch_warnings():
         warnings.simplefilter("error", Image.DecompressionBombWarning)
         with Image.open(path) as original:
-            if original.format not in {"PNG", "JPEG", "WEBP", "BMP", "TIFF"} or original.n_frames != 1:
+            if original.format not in {"PNG", "JPEG", "WEBP", "BMP", "TIFF"} or getattr(original, "n_frames", 1) != 1:
                 raise ValueError("Поддерживаются однослойные PNG, JPEG, WebP, BMP и TIFF")
             metadata = sorted(set(original.info) - {"dpi", "jfif", "jfif_version", "jfif_unit", "jfif_density"})
             if original.getexif():
@@ -177,15 +177,33 @@ def visual_regions(bgr):
     small = cv2.resize(bgr, (max(1, round(width * scale)), max(1, round(height * scale))))
     gray = cv2.cvtColor(small, cv2.COLOR_BGR2GRAY)
     contours, _ = cv2.findContours(cv2.Canny(gray, 55, 150), cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)
-    documents = []
+    documents = set()
     for contour in contours:
         corners = cv2.approxPolyDP(contour, .025 * cv2.arcLength(contour, True), True)
         if len(corners) != 4 or not cv2.isContourConvex(corners):
             continue
         x, y, w, h = cv2.boundingRect(corners)
         if 1.2 <= w / h <= 2.2 and .025 <= w * h / gray.size <= .85 and cv2.contourArea(corners) >= .78 * w * h:
-            documents.append(tuple(round(value / scale) for value in (x, y, x+w, y+h)))
-    return documents
+            documents.add(tuple(round(value / scale) for value in (x, y, x+w, y+h)))
+
+    # Card outlines can be rounded, rotated, or visible in color only. Close
+    # short gaps before measuring rectangularity in the contour's own frame.
+    lab = cv2.cvtColor(small, cv2.COLOR_BGR2LAB)
+    edges = cv2.Canny(lab[:, :, 0], 38, 110)
+    for channel in (1, 2):
+        edges |= cv2.Canny(lab[:, :, channel], 18, 54)
+    closed = cv2.morphologyEx(edges, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+    contours, _ = cv2.findContours(closed, cv2.RETR_LIST, cv2.CHAIN_APPROX_SIMPLE)
+    for contour in contours:
+        _, (a, b), _ = cv2.minAreaRect(contour)
+        area = a * b
+        if not .015 * gray.size <= area <= .90 * gray.size or max(a, b) > 3 * min(a, b):
+            continue
+        if cv2.contourArea(contour) < .70 * area:
+            continue
+        x, y, w, h = cv2.boundingRect(contour)
+        documents.add(tuple(round(value / scale) for value in (x, y, x+w, y+h)))
+    return sorted(documents)
 
 
 def document_region(box, candidates, fields=(), portraits=()):
@@ -202,6 +220,60 @@ def document_region(box, candidates, fields=(), portraits=()):
         if has_portrait or (not above and (top + bottom) / 2 <= y + (b-y) / 3):
             inside.append(candidate)
     return min(inside, key=lambda b: (b[2]-b[0]) * (b[3]-b[1]), default=None)
+
+
+
+DOCUMENT_FIELDS = tuple(re.compile(pattern, re.I) for pattern in (
+    r"\b(?:surname|given names?|forename|nom|pr[eé]nom|cognome|apellido|mbiemri|фамилия)\b",
+    r"\b(?:birth|naissance|nacimiento|nascita|lindjes|рождения)\b",
+    r"\b(?:expir\w*|valid until|validite|scadenza|vencimiento|skadimit|действителен)\b",
+    r"\b(?:nationality|nationalit[eé]|nacionalidad|cittadinanza|shtet[eë]sia|гражданство)\b",
+    r"\b(?:signature|firma|n[eë]nshkrimi|подпись)\b",
+))
+DOCUMENT_TITLE = re.compile(
+    r"\b(?:identity document|identification card|national id|id card|carte (?:nationale d['’ ]?)?identit[eé]|"
+    r"carteira de identidade|carta d['’ ]identit[aà]|documento (?:de identidad|nacional de identidad)|"
+    r"let[eë]rnjoftim|passaporto|passeport|pasaporte|passaporte|personalausweis)\b", re.I
+)
+DOCUMENT_DATE = re.compile(
+    r"(?<!\d)(?:\d{4}\s*[./-]\s*\d{1,2}\s*[./-]\s*\d{1,2}|"
+    r"\d{1,2}\s*[./-]\s*\d{1,2}\s*[./-]\s*(?:\d{4}|\d{2})|"
+    r"\d{1,2}\s+\d{1,2}\s+\d{4})(?!\d)"
+)
+MRZ_LINE = re.compile(r"(?:[PIVAC][A-Z<][A-Z]{3}[A-Z<]+<{2}|[A-Z0-9<]{12,}<{2})[A-Z0-9<]*")
+
+
+def contains_box(outer, inner):
+    return outer[0] <= inner[0] and outer[1] <= inner[1] and outer[2] >= inner[2] and outer[3] >= inner[3]
+
+
+def document_boxes(candidates, lines, headings, portraits):
+    """Require document evidence as well as a plausible card outline."""
+    proposals = []
+    for candidate in candidates:
+        local = [(box, text, score) for box, text, score in lines if contains_box(candidate, box)]
+        has_portrait = any(contains_box(candidate, box) for box in portraits)
+        text = " ".join(line for _, line, _ in local)
+        fields = sum(bool(pattern.search(text)) for pattern in DOCUMENT_FIELDS)
+        dates = sum(bool(DOCUMENT_DATE.search(line)) for _, line, _ in local)
+        mrz = any(len(value) >= 25 and MRZ_LINE.fullmatch(value)
+                  for _, line, _ in local for value in [re.sub(r"\s+", "", line.upper())])
+        anchored = any(document_region(box, (candidate,), [bounds for bounds, _, _ in local], portraits)
+                       for box, _ in headings)
+        if anchored or mrz or (has_portrait and (fields >= 2 or dates >= 2)):
+            x, y, r, b = candidate
+            proposals.append(((r-x) * (b-y), candidate, .94 if anchored or mrz else .85))
+
+    # Inner outlines of a card are common. Prefer the larger of near-duplicate
+    # proposals, retaining separately located documents.
+    retained = []
+    for area, box, confidence in sorted(proposals, reverse=True):
+        x, y, r, b = box
+        if any(max(0, min(r, u) - max(x, l)) * max(0, min(b, v) - max(y, t)) >= .78 * area
+               for (l, t, u, v), _ in retained):
+            continue
+        retained.append((box, confidence))
+    return retained
 
 
 def normalize_name_text(line):
@@ -320,9 +392,9 @@ def ocr_lines(page):
     return sorted(rows, key=lambda row: (row[0][1], row[0][0]))
 
 
-def text_regions(page):
+def text_regions(page, fragments=None):
     lines = []
-    for box, text, score in ocr_lines(page):
+    for box, text, score in ocr_lines(page) if fragments is None else fragments:
         kinds = {kind: score * strength for kind, strength in text_kinds(text).items()}
         lines.append((normalize_name_text(text), box, kinds))
 
@@ -421,16 +493,22 @@ def analyze(path):
     pipeline = ocr()
     if pipeline is not None:
         for page in pipeline.predict(ocr_input(bgr)):
-            regions = list(text_regions(page))
-            for kind, box, confidence in regions:
-                if kind == "document":
-                    region = document_region(box, documents, [bounds for _, bounds, _ in regions],
-                                             [f["box"] for f in features if f["kind"] == "face"])
-                    if region:
-                        add(kind, region, confidence, "PaddleOCR · контур OpenCV", padding=8)
-                        continue
+            fragments = ocr_lines(page)
+            regions = list(text_regions(page, fragments))
+            headings = [(box, confidence) for kind, box, confidence in regions if kind == "document"]
+            headings.extend((box, .94 * score) for box, text, score in fragments if DOCUMENT_TITLE.search(text))
+            portraits = [f["box"] for f in features if f["kind"] == "face"]
+            confirmed = document_boxes(documents, fragments, headings, portraits)
+            for box, confidence in confirmed:
+                padding = max(8, round(.02 * min(box[2] - box[0], box[3] - box[1])))
+                add("document", box, confidence, "PaddleOCR · контур OpenCV", padding=padding)
+            for box, confidence in dict(headings).items():
+                if not any(contains_box(region, box) for region, _ in confirmed):
+                    add("document", box, confidence, "PaddleOCR · заголовок")
                     notes.append("Найден заголовок документа. Проверьте границы и остальные поля документа.")
-                add(kind, box, confidence, "PaddleOCR · Presidio · Natasha")
+            for kind, box, confidence in regions:
+                if kind != "document":
+                    add(kind, box, confidence, "PaddleOCR · Presidio · Natasha")
     else:
         ready = False
         notes.append("Модели PaddleOCR не установлены.")

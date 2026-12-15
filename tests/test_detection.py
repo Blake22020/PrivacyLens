@@ -86,3 +86,61 @@ def test_qr_without_decoding():
     frame[50:50+len(data), 260:260+len(data)] = data
     [(l, t, r, b)] = qr_boxes(frame)
     assert 260 <= l < r <= 260+len(data) and 50 <= t < b <= 50+len(data)
+
+
+def test_jpeg_and_bmp_without_animation_attribute(tmp_path):
+    from PIL import Image
+    from engine.detect import open_image
+
+    for suffix in ("jpg", "bmp"):
+        path = tmp_path / f"card.{suffix}"
+        Image.new("RGB", (37, 29), "white").save(path)
+        image, tags = open_image(path)
+        assert image.size == (37, 29)
+        assert "exif" not in tags
+
+
+def test_animated_webp_is_rejected(tmp_path):
+    from PIL import Image
+    from engine.detect import open_image
+
+    path = tmp_path / "animated.webp"
+    Image.new("RGB", (40, 30), "white").save(
+        path, save_all=True, append_images=[Image.new("RGB", (40, 30), "red")], duration=100)
+    with pytest.raises(ValueError, match="однослойные"):
+        open_image(path)
+
+
+def test_rotated_document_outline_requires_document_evidence():
+    from engine.detect import document_boxes, visual_regions
+
+    frame = np.full((420, 540, 3), 38, np.uint8)
+    corners = cv2.boxPoints(((270, 210), (280, 155), 29)).astype(np.int32)
+    cv2.fillConvexPoly(frame, corners, (140, 180, 214))
+    candidates = visual_regions(frame)
+    portrait = (170, 142, 214, 200)
+    fields = [((240, 181, 325, 198), "Surname", .95),
+              ((248, 208, 351, 226), "Date of birth", .95)]
+    assert document_boxes(candidates, fields, [], []) == []
+    assert document_boxes(candidates, fields[:1], [], [portrait]) == []
+    [(box, _)] = document_boxes(candidates, fields, [], [portrait])
+    l, t, r, b = box
+    assert np.all((corners[:, 0] >= l-3) & (corners[:, 0] <= r+3))
+    assert np.all((corners[:, 1] >= t-3) & (corners[:, 1] <= b+3))
+
+
+def test_document_leaks_when_only_heading_is_covered():
+    from engine.detect import document_boxes
+
+    box = (110, 155, 190, 185)
+    assert document_boxes([], [(box, "National ID", .97)], [(box, .97)], []) == []
+
+
+def test_document_accepts_spaced_dates_only_with_portrait():
+    from engine.detect import document_boxes
+
+    box = (100, 100, 460, 315)
+    dates = [((240, 171, 361, 189), "09 . 04 . 1987", .9),
+             ((245, 220, 372, 240), "22 04 2032", .88)]
+    assert document_boxes([box], dates, [], []) == []
+    assert document_boxes([box], dates, [], [(121, 145, 211, 251)]) == [(box, .85)]

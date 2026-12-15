@@ -1,0 +1,5812 @@
+{
+  "mode": "real",
+  "scenario": "conference",
+  "thresholds": [
+    0,
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    32,
+    40
+  ],
+  "rescan_threshold": 16,
+  "equal_risk_tolerance": 1.0,
+  "manifest_sha256": "6b941a73f1915665439e088e1559e3ee558703a6cb100a8713fbd32b1806edbc",
+  "font_sha256": "57f73e11f51999432bf7ab22ce55b6f945d5eca1bf824404cfa9ec2e3718c84e",
+  "sources": {
+    "config/risk.json": "735b40c428941d1d31977b095cce79099d922ca37fee23fc26bb93e01c2f4ace",
+    "engine/graph.py": "8e0bf5801add6c6720a4579edbf72068fcfb97a34cd95241d8c7bafcbec1bc75",
+    "engine/detect.py": "675913a311700b5605e5ca3c6f39e7310a78badb0e55587844c3118eb1bc9090",
+    "engine/verify.py": "33a4477774b3915d7c0b1d1342b811c5025e2c63eb0d38f0ee1e7fc76fe40ee9",
+    "engine/bench.py": "0ca09caae21661e9288880ed506b6c7e8373717a3e691e9a8d51ec3b7307479f",
+    "experiments/privacycut/corpus.py": "b8e202c31fa2aa7fb265d39b6937aad0448a68e165769ae3099f1f4d3a915764",
+    "experiments/privacycut/run.py": "151c0b65dff060cac1a9616108e2441f0b418b321d3ed1253c2bdaf472aad40f",
+    "experiments/privacycut/photo-backgrounds.jpg": "06555ec517810ff83375b4dda354d2de101d00bb6f6544118139f0108e2983d1"
+  },
+  "packages": {
+    "Pillow": "13.0.0",
+    "qrcode": "8.2",
+    "ortools": "9.15.6755",
+    "opencv-contrib-python": "4.10.0.84",
+    "onnxruntime": "1.32.0",
+    "paddleocr": "3.8.0",
+    "paddlepaddle": "3.3.1",
+    "presidio-analyzer": "2.2.362",
+    "natasha": "1.6.0"
+  },
+  "models": {
+    "models/PP-OCRv5_mobile_det/inference.json": "05feef1acb00aa4cd7362b15f7f501fc4f99d7b1fa73c1c871e0c7b1504b0f5c",
+    "models/PP-OCRv5_mobile_det/inference.pdiparams": "afa1820cb16c1fd0dad589d0f8b389139061c1ef6d68019685fd07be997dda5b",
+    "models/PP-OCRv5_mobile_det/inference.yml": "98069072e1b6b37d727fd9d9f11725faa46d6ea0de012f2ed26caea011c37699",
+    "models/cyrillic_PP-OCRv5_mobile_rec/inference.json": "5d90f1bfca52d80c01de176c5238fae2459995a99ff1dbfe5319ab4ed1735df2",
+    "models/cyrillic_PP-OCRv5_mobile_rec/inference.pdiparams": "434dc9fa2a99fa3653e08f8cf793ae56be7dd41c35c4980e6255147cc02bbc80",
+    "models/cyrillic_PP-OCRv5_mobile_rec/inference.yml": "5c76cc91fa98410178a09f498db10050d0ec1634a660053d3005ab7be581f501",
+    "models/yunet.onnx": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4"
+  },
+  "detection_by_kind": {
+    "name": {
+      "tp": 40,
+      "fp": 0,
+      "fn": 0
+    },
+    "school": {
+      "tp": 32,
+      "fp": 0,
+      "fn": 0
+    },
+    "city": {
+      "tp": 32,
+      "fp": 0,
+      "fn": 0
+    },
+    "address": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 2
+    },
+    "plate": {
+      "tp": 8,
+      "fp": 0,
+      "fn": 0
+    },
+    "phone": {
+      "tp": 16,
+      "fp": 0,
+      "fn": 0
+    },
+    "qr": {
+      "tp": 12,
+      "fp": 0,
+      "fn": 0
+    },
+    "metadata": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0
+    },
+    "secret": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "inputs": [
+    {
+      "image": "scene-00-0.png",
+      "sha256": "046cc6bbc7c8f6cb2dcafb9b417091abf588f572846123ca63ac95c515090eb6",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "name",
+          "box": [
+            144,
+            143,
+            374,
+            178
+          ],
+          "confidence": 0.88115,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "school",
+          "box": [
+            144,
+            190,
+            435,
+            226
+          ],
+          "confidence": 0.92729,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-00-1.png",
+      "sha256": "9eba40611867f3f7e31d6f7089e34a4fe4c30d1d0c703ede265af19ebf6440e1",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "name",
+          "box": [
+            136,
+            134,
+            381,
+            175
+          ],
+          "confidence": 0.89915,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "school",
+          "box": [
+            137,
+            180,
+            382,
+            220
+          ],
+          "confidence": 0.93736,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-00-2.png",
+      "sha256": "a07fb8cf632c7c9ae769c8fa87109c7a5d25026dee475391ab2c8e86f2245332",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "name",
+          "box": [
+            146,
+            130,
+            452,
+            169
+          ],
+          "confidence": 0.93206,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "school",
+          "box": [
+            146,
+            178,
+            526,
+            222
+          ],
+          "confidence": 0.89845,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-00-3.png",
+      "sha256": "d0baca5ceb16d7e20dd2470e9c984d6fe37ebc534f37c50467e7110a25f61a8b",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "name",
+          "box": [
+            144,
+            143,
+            349,
+            182
+          ],
+          "confidence": 0.93031,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "school",
+          "box": [
+            144,
+            190,
+            406,
+            231
+          ],
+          "confidence": 0.93697,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-01-0.png",
+      "sha256": "4618a156ba2f0382b760c2c9449bca918652f33a6824b1117a3431455827291d",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "name",
+          "box": [
+            135,
+            135,
+            375,
+            173
+          ],
+          "confidence": 0.89047,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "city",
+          "box": [
+            134,
+            183,
+            379,
+            220
+          ],
+          "confidence": 0.71063,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-01-1.png",
+      "sha256": "d63dcbbe16b047f1d59b45c58b35e6d89f74c506dfa3d41bbd4f84fdc1c3a055",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "name",
+          "box": [
+            139,
+            141,
+            383,
+            180
+          ],
+          "confidence": 0.93207,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "city",
+          "box": [
+            139,
+            189,
+            351,
+            231
+          ],
+          "confidence": 0.93967,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-01-2.png",
+      "sha256": "0fcbaf92ea886d94f9f2196b3484263ab7afb5c92819d661d3353459d61c0d49",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "name",
+          "box": [
+            148,
+            140,
+            462,
+            178
+          ],
+          "confidence": 0.93383,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "city",
+          "box": [
+            146,
+            186,
+            413,
+            229
+          ],
+          "confidence": 0.70739,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-01-3.png",
+      "sha256": "a10cc8e2f22da2c86b2478b4496296fa5a75b87741f6a4f9970b183a18693a9a",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "name",
+          "box": [
+            146,
+            140,
+            390,
+            185
+          ],
+          "confidence": 0.91302,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "city",
+          "box": [
+            148,
+            189,
+            348,
+            231
+          ],
+          "confidence": 0.93087,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-02-0.png",
+      "sha256": "bb3d67ad5da4c9d0b373043b35233960c60a974224fae61b27501be107936610",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "address",
+          "box": [
+            151,
+            141,
+            447,
+            178
+          ],
+          "confidence": 0.93652,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "plate",
+          "box": [
+            149,
+            189,
+            318,
+            228
+          ],
+          "confidence": 0.9356,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-02-1.png",
+      "sha256": "d53e3962d5b58f76c64dc0c24cda6b66d298f45091f924f68d0737b259dd5850",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "address",
+          "box": [
+            143,
+            143,
+            419,
+            182
+          ],
+          "confidence": 0.91696,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "plate",
+          "box": [
+            141,
+            191,
+            287,
+            230
+          ],
+          "confidence": 0.91073,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-02-2.png",
+      "sha256": "01adf740efd16bc5e0a358c91447d6c2e5c5885633d9b036e6c2650d62487366",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "plate",
+          "box": [
+            150,
+            185,
+            298,
+            217
+          ],
+          "confidence": 0.92235,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-02-3.png",
+      "sha256": "ce96fd4a5eeba1c40de04f9bed40d25a4d0de750b0a2ce49b2ab199af9673c65",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "address",
+          "box": [
+            139,
+            132,
+            361,
+            168
+          ],
+          "confidence": 0.93843,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "plate",
+          "box": [
+            139,
+            183,
+            267,
+            215
+          ],
+          "confidence": 0.9331,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-03-0.png",
+      "sha256": "6eea8f32d751285d9923233376554ed0dd14e00b6885b9aaea18d2f544a900d4",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "name",
+          "box": [
+            135,
+            135,
+            366,
+            172
+          ],
+          "confidence": 0.89731,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "phone",
+          "box": [
+            136,
+            183,
+            440,
+            218
+          ],
+          "confidence": 0.93252,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-03-1.png",
+      "sha256": "46bb54d5d5bc1c91c90d2d118f7c23a5c5eb462633b072ed8c58f1469e61d45f",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "name",
+          "box": [
+            138,
+            143,
+            358,
+            179
+          ],
+          "confidence": 0.92543,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "phone",
+          "box": [
+            139,
+            191,
+            523,
+            230
+          ],
+          "confidence": 0.93525,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-03-2.png",
+      "sha256": "ba90916201bae8e86f262de114869bc32bba85c8bfc2f156d371e1edecca2601",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "name",
+          "box": [
+            143,
+            132,
+            418,
+            170
+          ],
+          "confidence": 0.92195,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "phone",
+          "box": [
+            144,
+            181,
+            516,
+            221
+          ],
+          "confidence": 0.89755,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-03-3.png",
+      "sha256": "0cd4fff99c25979a7ce4d497208ac45aff5db1516de243661d11ed8e6f76d248",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "name",
+          "box": [
+            135,
+            132,
+            348,
+            169
+          ],
+          "confidence": 0.93886,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "phone",
+          "box": [
+            137,
+            182,
+            520,
+            221
+          ],
+          "confidence": 0.93858,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-04-0.png",
+      "sha256": "91563e17d9da813e4616e3475a9a84c302f3d4d4b6c1fff2500e61df595f4299",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "name",
+          "box": [
+            138,
+            136,
+            411,
+            178
+          ],
+          "confidence": 0.88597,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "school",
+          "box": [
+            139,
+            182,
+            459,
+            224
+          ],
+          "confidence": 0.89818,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f3",
+          "kind": "city",
+          "box": [
+            138,
+            230,
+            394,
+            270
+          ],
+          "confidence": 0.88156,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-04-1.png",
+      "sha256": "97a102ee73e74869ac1278e847f261ce51283c5fc03d10242591b452e687813b",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "name",
+          "box": [
+            149,
+            139,
+            352,
+            175
+          ],
+          "confidence": 0.93188,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "school",
+          "box": [
+            148,
+            187,
+            453,
+            232
+          ],
+          "confidence": 0.93951,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f3",
+          "kind": "city",
+          "box": [
+            148,
+            235,
+            362,
+            278
+          ],
+          "confidence": 0.93923,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-04-2.png",
+      "sha256": "2bf93eb26726583274394cb53c5c9cb1a9ea1fac117e68c11b292319fc863648",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "name",
+          "box": [
+            142,
+            133,
+            458,
+            176
+          ],
+          "confidence": 0.92006,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "school",
+          "box": [
+            140,
+            178,
+            433,
+            218
+          ],
+          "confidence": 0.93055,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f3",
+          "kind": "city",
+          "box": [
+            139,
+            229,
+            396,
+            266
+          ],
+          "confidence": 0.71519,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-04-3.png",
+      "sha256": "1ad7da4aeb1fb5b83116cb1605a9491bde1b5a96b42ca252e7a8b0c9cbfd2811",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "name",
+          "box": [
+            143,
+            142,
+            411,
+            189
+          ],
+          "confidence": 0.9359,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "school",
+          "box": [
+            145,
+            190,
+            429,
+            234
+          ],
+          "confidence": 0.93946,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f3",
+          "kind": "city",
+          "box": [
+            147,
+            239,
+            321,
+            275
+          ],
+          "confidence": 0.93921,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-05-0.png",
+      "sha256": "8a2e87c462dd313eb66b0b71d328a0a7f613901cc916329d3ee6eae14fe8c940",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "qr",
+          "box": [
+            510,
+            176,
+            641,
+            307
+          ],
+          "confidence": 0.99,
+          "source": "OpenCV"
+        },
+        {
+          "id": "f2",
+          "kind": "name",
+          "box": [
+            141,
+            140,
+            404,
+            182
+          ],
+          "confidence": 0.80889,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f3",
+          "kind": "school",
+          "box": [
+            143,
+            190,
+            485,
+            230
+          ],
+          "confidence": 0.92262,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-05-1.png",
+      "sha256": "ac0f09a7b210f599ca0a255e4ba4d5508567e7c628dc9a8956ce33fd7617cadd",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "qr",
+          "box": [
+            510,
+            176,
+            641,
+            307
+          ],
+          "confidence": 0.99,
+          "source": "OpenCV"
+        },
+        {
+          "id": "f2",
+          "kind": "name",
+          "box": [
+            140,
+            139,
+            393,
+            180
+          ],
+          "confidence": 0.9349,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f3",
+          "kind": "school",
+          "box": [
+            139,
+            187,
+            405,
+            227
+          ],
+          "confidence": 0.93916,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-05-2.png",
+      "sha256": "ba9dd48181cbd4fe6a508f9cd52ebc0f0833f9c3a7971472d2c8a03f9cbca8c5",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "qr",
+          "box": [
+            510,
+            176,
+            641,
+            307
+          ],
+          "confidence": 0.99,
+          "source": "OpenCV"
+        },
+        {
+          "id": "f2",
+          "kind": "name",
+          "box": [
+            138,
+            142,
+            413,
+            180
+          ],
+          "confidence": 0.91723,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f3",
+          "kind": "school",
+          "box": [
+            140,
+            193,
+            469,
+            229
+          ],
+          "confidence": 0.92976,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-05-3.png",
+      "sha256": "317e870794e543697e946c79e051798426f9ad3e0012dd5b23e4257909583fbd",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "qr",
+          "box": [
+            510,
+            176,
+            641,
+            307
+          ],
+          "confidence": 0.99,
+          "source": "OpenCV"
+        },
+        {
+          "id": "f2",
+          "kind": "name",
+          "box": [
+            147,
+            128,
+            350,
+            164
+          ],
+          "confidence": 0.93675,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f3",
+          "kind": "school",
+          "box": [
+            146,
+            174,
+            381,
+            213
+          ],
+          "confidence": 0.93868,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-06-0.png",
+      "sha256": "9458955447402d513e93afc254dc993af6bbb6566b45476472973dbcd29f8ff3",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "name",
+          "box": [
+            135,
+            135,
+            396,
+            176
+          ],
+          "confidence": 0.89538,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "city",
+          "box": [
+            133,
+            182,
+            401,
+            223
+          ],
+          "confidence": 0.71223,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f3",
+          "kind": "address",
+          "box": [
+            135,
+            234,
+            453,
+            272
+          ],
+          "confidence": 0.91979,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-06-1.png",
+      "sha256": "5fe4bcde7d4efcf6752486719f45ca9e905db7455d2c1df91d73b7bc90b968f0",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "name",
+          "box": [
+            148,
+            129,
+            384,
+            168
+          ],
+          "confidence": 0.93495,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "city",
+          "box": [
+            149,
+            177,
+            347,
+            216
+          ],
+          "confidence": 0.93908,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f3",
+          "kind": "address",
+          "box": [
+            147,
+            223,
+            361,
+            260
+          ],
+          "confidence": 0.93636,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-06-2.png",
+      "sha256": "319e2b68962307b4801172114fbfb41cc1e0c7af68d4f78cc8717fefddb2ce97",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "name",
+          "box": [
+            139,
+            145,
+            404,
+            180
+          ],
+          "confidence": 0.92865,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "city",
+          "box": [
+            137,
+            193,
+            425,
+            234
+          ],
+          "confidence": 0.71322,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f3",
+          "kind": "address",
+          "box": [
+            140,
+            240,
+            413,
+            276
+          ],
+          "confidence": 0.92228,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-06-3.png",
+      "sha256": "016fa479bca1f6a2e306b155dfc861dcd05cb8dc65e425115738d7064149b6ae",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "name",
+          "box": [
+            146,
+            141,
+            365,
+            180
+          ],
+          "confidence": 0.9243,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "city",
+          "box": [
+            146,
+            189,
+            358,
+            231
+          ],
+          "confidence": 0.93948,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f3",
+          "kind": "address",
+          "box": [
+            145,
+            235,
+            376,
+            273
+          ],
+          "confidence": 0.93453,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-07-0.png",
+      "sha256": "ec0e31a0ba50b1b3167421ab74d29328d9b7f80fe5e3e050b2801934afde7c2c",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "school",
+          "box": [
+            140,
+            142,
+            459,
+            182
+          ],
+          "confidence": 0.91083,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "city",
+          "box": [
+            137,
+            190,
+            396,
+            230
+          ],
+          "confidence": 0.71947,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f3",
+          "kind": "phone",
+          "box": [
+            140,
+            240,
+            471,
+            276
+          ],
+          "confidence": 0.92608,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-07-1.png",
+      "sha256": "0808d9e6e4568f824a290c75f2b35c9b4ed4e85b1393bc5fd744c82c4501f4fe",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "school",
+          "box": [
+            141,
+            139,
+            398,
+            180
+          ],
+          "confidence": 0.93922,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "city",
+          "box": [
+            143,
+            187,
+            319,
+            226
+          ],
+          "confidence": 0.93831,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f3",
+          "kind": "phone",
+          "box": [
+            143,
+            238,
+            514,
+            276
+          ],
+          "confidence": 0.93642,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-07-2.png",
+      "sha256": "d56758cbc41c849f93f552fb17d997d1a0f6518d4add192277f2fee29db86ad9",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "school",
+          "box": [
+            136,
+            135,
+            479,
+            177
+          ],
+          "confidence": 0.92433,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "city",
+          "box": [
+            135,
+            181,
+            402,
+            223
+          ],
+          "confidence": 0.7134,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f3",
+          "kind": "phone",
+          "box": [
+            135,
+            229,
+            442,
+            265
+          ],
+          "confidence": 0.93593,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-07-3.png",
+      "sha256": "7601937cca2d3c64cfd9dd57d75f7a9b8b747eacd3913c24954328a6dd59b684",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "school",
+          "box": [
+            149,
+            143,
+            414,
+            184
+          ],
+          "confidence": 0.92623,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "city",
+          "box": [
+            149,
+            191,
+            355,
+            234
+          ],
+          "confidence": 0.92629,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f3",
+          "kind": "phone",
+          "box": [
+            149,
+            238,
+            480,
+            278
+          ],
+          "confidence": 0.93524,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-08-0.png",
+      "sha256": "5ca3696e1ca758d8d965414def86c305d2b69e4514ca915a7073477ccd35ee14",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "name",
+          "box": [
+            146,
+            142,
+            426,
+            184
+          ],
+          "confidence": 0.89318,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "school",
+          "box": [
+            145,
+            187,
+            514,
+            233
+          ],
+          "confidence": 0.90411,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f3",
+          "kind": "city",
+          "box": [
+            143,
+            234,
+            403,
+            280
+          ],
+          "confidence": 0.9014,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f4",
+          "kind": "phone",
+          "box": [
+            146,
+            286,
+            519,
+            325
+          ],
+          "confidence": 0.92928,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-08-1.png",
+      "sha256": "a52ed8444ce993560bada28f666e91378b0e0fa4f4b76fd4db7c8a98f2c534b5",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "name",
+          "box": [
+            150,
+            131,
+            394,
+            170
+          ],
+          "confidence": 0.91755,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "school",
+          "box": [
+            148,
+            176,
+            446,
+            222
+          ],
+          "confidence": 0.93816,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f3",
+          "kind": "city",
+          "box": [
+            151,
+            225,
+            370,
+            270
+          ],
+          "confidence": 0.93949,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f4",
+          "kind": "phone",
+          "box": [
+            148,
+            273,
+            466,
+            314
+          ],
+          "confidence": 0.9364,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-08-2.png",
+      "sha256": "68640df050ff3cfdd00c667568e49ace5205040ee3541f04fb46bf348b59702e",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "name",
+          "box": [
+            145,
+            141,
+            451,
+            180
+          ],
+          "confidence": 0.9275,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "school",
+          "box": [
+            144,
+            188,
+            462,
+            228
+          ],
+          "confidence": 0.90142,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f3",
+          "kind": "city",
+          "box": [
+            142,
+            238,
+            421,
+            277
+          ],
+          "confidence": 0.7126,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f4",
+          "kind": "phone",
+          "box": [
+            144,
+            284,
+            503,
+            325
+          ],
+          "confidence": 0.93884,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-08-3.png",
+      "sha256": "b684349adfa5e283152e018aa940d292a31e9beddfa061c547724efeed0f2632",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "name",
+          "box": [
+            144,
+            139,
+            394,
+            183
+          ],
+          "confidence": 0.93637,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "school",
+          "box": [
+            145,
+            184,
+            401,
+            228
+          ],
+          "confidence": 0.9199,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f3",
+          "kind": "city",
+          "box": [
+            146,
+            235,
+            352,
+            277
+          ],
+          "confidence": 0.93757,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f4",
+          "kind": "phone",
+          "box": [
+            146,
+            283,
+            517,
+            325
+          ],
+          "confidence": 0.9381,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-09-0.png",
+      "sha256": "af27df87bddda1f3390812214d55b210149297fb24e460d88589ece26fdf4a8d",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "name",
+          "box": [
+            136,
+            142,
+            387,
+            181
+          ],
+          "confidence": 0.89332,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "school",
+          "box": [
+            135,
+            189,
+            502,
+            234
+          ],
+          "confidence": 0.92136,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f3",
+          "kind": "city",
+          "box": [
+            134,
+            237,
+            381,
+            277
+          ],
+          "confidence": 0.71373,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f4",
+          "kind": "address",
+          "box": [
+            136,
+            288,
+            421,
+            323
+          ],
+          "confidence": 0.90435,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f5",
+          "kind": "plate",
+          "box": [
+            135,
+            334,
+            268,
+            366
+          ],
+          "confidence": 0.92545,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-09-1.png",
+      "sha256": "eed20d49447db145484c80790b3416059c64721f641ff82d69330694dff8a6eb",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "name",
+          "box": [
+            136,
+            141,
+            365,
+            180
+          ],
+          "confidence": 0.92861,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "school",
+          "box": [
+            136,
+            188,
+            390,
+            227
+          ],
+          "confidence": 0.93222,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f3",
+          "kind": "city",
+          "box": [
+            138,
+            236,
+            312,
+            272
+          ],
+          "confidence": 0.93761,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f4",
+          "kind": "address",
+          "box": [
+            137,
+            284,
+            350,
+            319
+          ],
+          "confidence": 0.93554,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f5",
+          "kind": "plate",
+          "box": [
+            137,
+            333,
+            265,
+            366
+          ],
+          "confidence": 0.9259,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-09-2.png",
+      "sha256": "51b5cdc2aac42af08416024882b8850ad6c57e6e9e633ccba8e30c837d54679e",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "name",
+          "box": [
+            141,
+            144,
+            395,
+            179
+          ],
+          "confidence": 0.93299,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "school",
+          "box": [
+            140,
+            190,
+            509,
+            236
+          ],
+          "confidence": 0.93351,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f3",
+          "kind": "city",
+          "box": [
+            137,
+            237,
+            396,
+            280
+          ],
+          "confidence": 0.71759,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f4",
+          "kind": "plate",
+          "box": [
+            140,
+            335,
+            280,
+            370
+          ],
+          "confidence": 0.90893,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-09-3.png",
+      "sha256": "446486e3cdf7f04290e6de93832ba96ca269ea58e63f22202acc8580619c952b",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "name",
+          "box": [
+            147,
+            133,
+            367,
+            171
+          ],
+          "confidence": 0.93924,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f2",
+          "kind": "school",
+          "box": [
+            145,
+            179,
+            431,
+            223
+          ],
+          "confidence": 0.93964,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f3",
+          "kind": "city",
+          "box": [
+            147,
+            228,
+            375,
+            274
+          ],
+          "confidence": 0.93972,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f4",
+          "kind": "address",
+          "box": [
+            148,
+            276,
+            376,
+            312
+          ],
+          "confidence": 0.93827,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f5",
+          "kind": "plate",
+          "box": [
+            147,
+            326,
+            291,
+            362
+          ],
+          "confidence": 0.89369,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-10-0.png",
+      "sha256": "cee3a0af8393951eac50604c864c4c47a6e9a054468161e177a18181e6116543",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "qr",
+          "box": [
+            510,
+            128,
+            641,
+            259
+          ],
+          "confidence": 0.99,
+          "source": "OpenCV"
+        },
+        {
+          "id": "f2",
+          "kind": "name",
+          "box": [
+            141,
+            130,
+            372,
+            166
+          ],
+          "confidence": 0.89482,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f3",
+          "kind": "school",
+          "box": [
+            141,
+            176,
+            507,
+            221
+          ],
+          "confidence": 0.875,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f4",
+          "kind": "city",
+          "box": [
+            140,
+            225,
+            438,
+            270
+          ],
+          "confidence": 0.71172,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f5",
+          "kind": "secret",
+          "box": [
+            139,
+            271,
+            518,
+            316
+          ],
+          "confidence": 0.90571,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f6",
+          "kind": "metadata",
+          "box": null,
+          "confidence": 1.0,
+          "source": "Pillow"
+        }
+      ]
+    },
+    {
+      "image": "scene-10-1.png",
+      "sha256": "76ad1076d44eb0df2530d09e00ff740d0ff9103d5e3a64b20f5c38d1d3608c88",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "qr",
+          "box": [
+            510,
+            176,
+            641,
+            307
+          ],
+          "confidence": 0.99,
+          "source": "OpenCV"
+        },
+        {
+          "id": "f2",
+          "kind": "name",
+          "box": [
+            133,
+            141,
+            329,
+            176
+          ],
+          "confidence": 0.90918,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f3",
+          "kind": "school",
+          "box": [
+            133,
+            189,
+            378,
+            230
+          ],
+          "confidence": 0.92763,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f4",
+          "kind": "city",
+          "box": [
+            134,
+            239,
+            348,
+            282
+          ],
+          "confidence": 0.93921,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f5",
+          "kind": "secret",
+          "box": [
+            135,
+            287,
+            462,
+            325
+          ],
+          "confidence": 0.90841,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f6",
+          "kind": "metadata",
+          "box": null,
+          "confidence": 1.0,
+          "source": "Pillow"
+        }
+      ]
+    },
+    {
+      "image": "scene-10-2.png",
+      "sha256": "e7bffd609b806dcdf0dd3b51e2888481b264fe1ecdbf3dc5d60b6b9b083f8a94",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "qr",
+          "box": [
+            510,
+            128,
+            641,
+            259
+          ],
+          "confidence": 0.99,
+          "source": "OpenCV"
+        },
+        {
+          "id": "f2",
+          "kind": "name",
+          "box": [
+            150,
+            129,
+            403,
+            164
+          ],
+          "confidence": 0.9289,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f3",
+          "kind": "school",
+          "box": [
+            152,
+            180,
+            479,
+            214
+          ],
+          "confidence": 0.92727,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f4",
+          "kind": "city",
+          "box": [
+            150,
+            226,
+            415,
+            263
+          ],
+          "confidence": 0.88861,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f5",
+          "kind": "secret",
+          "box": [
+            148,
+            270,
+            553,
+            319
+          ],
+          "confidence": 0.85239,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f6",
+          "kind": "metadata",
+          "box": null,
+          "confidence": 1.0,
+          "source": "Pillow"
+        }
+      ]
+    },
+    {
+      "image": "scene-10-3.png",
+      "sha256": "99a7bea98546b434354a925d0e97cf3f5bbb17968c70e066ae5c4ed23a6baa8c",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "qr",
+          "box": [
+            510,
+            176,
+            641,
+            307
+          ],
+          "confidence": 0.99,
+          "source": "OpenCV"
+        },
+        {
+          "id": "f2",
+          "kind": "name",
+          "box": [
+            134,
+            143,
+            384,
+            185
+          ],
+          "confidence": 0.92607,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f3",
+          "kind": "school",
+          "box": [
+            133,
+            189,
+            419,
+            234
+          ],
+          "confidence": 0.93856,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f4",
+          "kind": "city",
+          "box": [
+            135,
+            237,
+            310,
+            275
+          ],
+          "confidence": 0.92272,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f5",
+          "kind": "secret",
+          "box": [
+            136,
+            288,
+            419,
+            322
+          ],
+          "confidence": 0.92033,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f6",
+          "kind": "metadata",
+          "box": null,
+          "confidence": 1.0,
+          "source": "Pillow"
+        }
+      ]
+    },
+    {
+      "image": "scene-11-0.png",
+      "sha256": "337958ab63a2ef7a7a6f5526db56998e81761679be39d24bf3222b7423bdcc6d",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "qr",
+          "box": [
+            510,
+            176,
+            641,
+            307
+          ],
+          "confidence": 0.99,
+          "source": "OpenCV"
+        },
+        {
+          "id": "f2",
+          "kind": "name",
+          "box": [
+            149,
+            129,
+            421,
+            172
+          ],
+          "confidence": 0.73513,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f3",
+          "kind": "school",
+          "box": [
+            150,
+            176,
+            468,
+            218
+          ],
+          "confidence": 0.93183,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f4",
+          "kind": "city",
+          "box": [
+            150,
+            226,
+            393,
+            262
+          ],
+          "confidence": 0.87914,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f5",
+          "kind": "phone",
+          "box": [
+            150,
+            274,
+            494,
+            312
+          ],
+          "confidence": 0.93295,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-11-1.png",
+      "sha256": "163fb53670b88beeb01b952c8d014c11bb31513d090c628c22ebae07ea981785",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "qr",
+          "box": [
+            510,
+            176,
+            641,
+            307
+          ],
+          "confidence": 0.99,
+          "source": "OpenCV"
+        },
+        {
+          "id": "f2",
+          "kind": "name",
+          "box": [
+            149,
+            130,
+            360,
+            166
+          ],
+          "confidence": 0.91062,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f3",
+          "kind": "school",
+          "box": [
+            147,
+            175,
+            393,
+            216
+          ],
+          "confidence": 0.92798,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f4",
+          "kind": "city",
+          "box": [
+            149,
+            226,
+            331,
+            262
+          ],
+          "confidence": 0.93003,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f5",
+          "kind": "phone",
+          "box": [
+            149,
+            274,
+            494,
+            312
+          ],
+          "confidence": 0.9273,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-11-2.png",
+      "sha256": "f7594233f425f3d5f714adb2bd833033d41e90573abfb071312823f8b51fafff",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "qr",
+          "box": [
+            510,
+            176,
+            641,
+            307
+          ],
+          "confidence": 0.99,
+          "source": "OpenCV"
+        },
+        {
+          "id": "f2",
+          "kind": "name",
+          "box": [
+            140,
+            136,
+            446,
+            174
+          ],
+          "confidence": 0.9299,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f3",
+          "kind": "school",
+          "box": [
+            138,
+            182,
+            458,
+            223
+          ],
+          "confidence": 0.90478,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f4",
+          "kind": "city",
+          "box": [
+            138,
+            230,
+            394,
+            270
+          ],
+          "confidence": 0.70769,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f5",
+          "kind": "phone",
+          "box": [
+            138,
+            278,
+            496,
+            319
+          ],
+          "confidence": 0.93783,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    },
+    {
+      "image": "scene-11-3.png",
+      "sha256": "9faeaf8388fba03249911be6a3b8f79b014c4ded2d48fcfd2851879d34687c33",
+      "detections": [
+        {
+          "id": "f1",
+          "kind": "qr",
+          "box": [
+            510,
+            176,
+            641,
+            307
+          ],
+          "confidence": 0.99,
+          "source": "OpenCV"
+        },
+        {
+          "id": "f2",
+          "kind": "name",
+          "box": [
+            133,
+            139,
+            385,
+            184
+          ],
+          "confidence": 0.93666,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f3",
+          "kind": "school",
+          "box": [
+            133,
+            186,
+            419,
+            231
+          ],
+          "confidence": 0.93888,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f4",
+          "kind": "city",
+          "box": [
+            136,
+            235,
+            310,
+            271
+          ],
+          "confidence": 0.93923,
+          "source": "PaddleOCR · Presidio · Natasha"
+        },
+        {
+          "id": "f5",
+          "kind": "phone",
+          "box": [
+            136,
+            285,
+            479,
+            320
+          ],
+          "confidence": 0.908,
+          "source": "PaddleOCR · Presidio · Natasha"
+        }
+      ]
+    }
+  ],
+  "summary": [
+    {
+      "group": "all",
+      "threshold": 0,
+      "method": "M1",
+      "images": 48,
+      "leaks": 3,
+      "features": 160,
+      "leak_rate": 0.01875,
+      "risk": 0.3958333333333333,
+      "protected": 0.9375,
+      "mask": 0.0906821886698405,
+      "utility": 0.8918963588750546,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "all",
+      "threshold": 0,
+      "method": "M2",
+      "images": 48,
+      "leaks": 3,
+      "features": 160,
+      "leak_rate": 0.01875,
+      "risk": 0.3958333333333333,
+      "protected": 0.9375,
+      "mask": 0.0906821886698405,
+      "utility": 0.8918963588750546,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "all",
+      "threshold": 0,
+      "method": "M3",
+      "images": 48,
+      "leaks": 3,
+      "features": 160,
+      "leak_rate": 0.01875,
+      "risk": 0.3958333333333333,
+      "protected": 0.9375,
+      "mask": 0.0906821886698405,
+      "utility": 0.8918963588750546,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "all",
+      "threshold": 0,
+      "method": "M4",
+      "images": 48,
+      "leaks": 3,
+      "features": 160,
+      "leak_rate": 0.01875,
+      "risk": 0.3958333333333333,
+      "protected": 0.9375,
+      "mask": 0.0906821886698405,
+      "utility": 0.8918963588750546,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "all",
+      "threshold": 4,
+      "method": "M1",
+      "images": 48,
+      "leaks": 3,
+      "features": 160,
+      "leak_rate": 0.01875,
+      "risk": 0.3958333333333333,
+      "protected": 0.9583333333333334,
+      "mask": 0.0906821886698405,
+      "utility": 0.8918963588750546,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "all",
+      "threshold": 4,
+      "method": "M2",
+      "images": 48,
+      "leaks": 46,
+      "features": 160,
+      "leak_rate": 0.2875,
+      "risk": 3.0,
+      "protected": 0.9583333333333334,
+      "mask": 0.06336122088962132,
+      "utility": 0.9376250047348953,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "all",
+      "threshold": 4,
+      "method": "M3",
+      "images": 48,
+      "leaks": 46,
+      "features": 160,
+      "leak_rate": 0.2875,
+      "risk": 3.0,
+      "protected": 0.9583333333333334,
+      "mask": 0.06336122088962132,
+      "utility": 0.9376250047348953,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "all",
+      "threshold": 4,
+      "method": "M4",
+      "images": 48,
+      "leaks": 46,
+      "features": 160,
+      "leak_rate": 0.2875,
+      "risk": 3.0,
+      "protected": 0.9583333333333334,
+      "mask": 0.06336122088962132,
+      "utility": 0.9376250047348953,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "all",
+      "threshold": 8,
+      "method": "M1",
+      "images": 48,
+      "leaks": 3,
+      "features": 160,
+      "leak_rate": 0.01875,
+      "risk": 0.3958333333333333,
+      "protected": 1,
+      "mask": 0.0906821886698405,
+      "utility": 0.8918963588750546,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "all",
+      "threshold": 8,
+      "method": "M2",
+      "images": 48,
+      "leaks": 96,
+      "features": 160,
+      "leak_rate": 0.6,
+      "risk": 13.8125,
+      "protected": 0.6875,
+      "mask": 0.03769053353203668,
+      "utility": 0.9690836097448042,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "all",
+      "threshold": 8,
+      "method": "M3",
+      "images": 48,
+      "leaks": 81,
+      "features": 160,
+      "leak_rate": 0.50625,
+      "risk": 5.166666666666667,
+      "protected": 0.9791666666666666,
+      "mask": 0.04579899046156141,
+      "utility": 0.9624427618435719,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "all",
+      "threshold": 8,
+      "method": "M4",
+      "images": 48,
+      "leaks": 81,
+      "features": 160,
+      "leak_rate": 0.50625,
+      "risk": 5.166666666666667,
+      "protected": 0.9791666666666666,
+      "mask": 0.04579899046156141,
+      "utility": 0.9624427618435719,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "all",
+      "threshold": 12,
+      "method": "M1",
+      "images": 48,
+      "leaks": 3,
+      "features": 160,
+      "leak_rate": 0.01875,
+      "risk": 0.3958333333333333,
+      "protected": 1,
+      "mask": 0.0906821886698405,
+      "utility": 0.8918963588750546,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "all",
+      "threshold": 12,
+      "method": "M2",
+      "images": 48,
+      "leaks": 110,
+      "features": 160,
+      "leak_rate": 0.6875,
+      "risk": 25.020833333333332,
+      "protected": 0.3958333333333333,
+      "mask": 0.030634244283040363,
+      "utility": 0.974836961919214,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "all",
+      "threshold": 12,
+      "method": "M3",
+      "images": 48,
+      "leaks": 83,
+      "features": 160,
+      "leak_rate": 0.51875,
+      "risk": 6.125,
+      "protected": 0.9375,
+      "mask": 0.04490444395277235,
+      "utility": 0.9631782714238691,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "all",
+      "threshold": 12,
+      "method": "M4",
+      "images": 48,
+      "leaks": 83,
+      "features": 160,
+      "leak_rate": 0.51875,
+      "risk": 6.125,
+      "protected": 0.9375,
+      "mask": 0.04490444395277235,
+      "utility": 0.9631782714238691,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "all",
+      "threshold": 16,
+      "method": "M1",
+      "images": 48,
+      "leaks": 3,
+      "features": 160,
+      "leak_rate": 0.01875,
+      "risk": 0.3958333333333333,
+      "protected": 1,
+      "mask": 0.0906821886698405,
+      "utility": 0.8918963588750546,
+      "solver_feasible": 1,
+      "rescan_pass_rate": 1,
+      "rescan_passed_with_leaks": 3
+    },
+    {
+      "group": "all",
+      "threshold": 16,
+      "method": "M2",
+      "images": 48,
+      "leaks": 117,
+      "features": 160,
+      "leak_rate": 0.73125,
+      "risk": 26.625,
+      "protected": 0.3958333333333333,
+      "mask": 0.027355353037516277,
+      "utility": 0.977541489700863,
+      "solver_feasible": 1,
+      "rescan_pass_rate": 0.4166666666666667,
+      "rescan_passed_with_leaks": 20
+    },
+    {
+      "group": "all",
+      "threshold": 16,
+      "method": "M3",
+      "images": 48,
+      "leaks": 92,
+      "features": 160,
+      "leak_rate": 0.575,
+      "risk": 8.604166666666666,
+      "protected": 0.9166666666666666,
+      "mask": 0.04067966673109266,
+      "utility": 0.9666604518104767,
+      "solver_feasible": 1,
+      "rescan_pass_rate": 0.9583333333333334,
+      "rescan_passed_with_leaks": 46
+    },
+    {
+      "group": "all",
+      "threshold": 16,
+      "method": "M4",
+      "images": 48,
+      "leaks": 91,
+      "features": 160,
+      "leak_rate": 0.56875,
+      "risk": 7.75,
+      "protected": 0.9375,
+      "mask": 0.04129934310913086,
+      "utility": 0.9661571725779396,
+      "solver_feasible": 1,
+      "rescan_pass_rate": 0.9791666666666666,
+      "rescan_passed_with_leaks": 47
+    },
+    {
+      "group": "all",
+      "threshold": 20,
+      "method": "M1",
+      "images": 48,
+      "leaks": 3,
+      "features": 160,
+      "leak_rate": 0.01875,
+      "risk": 0.3958333333333333,
+      "protected": 1,
+      "mask": 0.0906821886698405,
+      "utility": 0.8918963588750546,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "all",
+      "threshold": 20,
+      "method": "M2",
+      "images": 48,
+      "leaks": 121,
+      "features": 160,
+      "leak_rate": 0.75625,
+      "risk": 28.791666666666668,
+      "protected": 0.5,
+      "mask": 0.026227845085991755,
+      "utility": 0.9784920742680253,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "all",
+      "threshold": 20,
+      "method": "M3",
+      "images": 48,
+      "leaks": 114,
+      "features": 160,
+      "leak_rate": 0.7125,
+      "risk": 25.4375,
+      "protected": 0.5833333333333334,
+      "mask": 0.028703848520914715,
+      "utility": 0.9764476880226567,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "all",
+      "threshold": 20,
+      "method": "M4",
+      "images": 48,
+      "leaks": 98,
+      "features": 160,
+      "leak_rate": 0.6125,
+      "risk": 10.083333333333334,
+      "protected": 0.9583333333333334,
+      "mask": 0.03779432508680555,
+      "utility": 0.9690693333005458,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "all",
+      "threshold": 24,
+      "method": "M1",
+      "images": 48,
+      "leaks": 3,
+      "features": 160,
+      "leak_rate": 0.01875,
+      "risk": 0.3958333333333333,
+      "protected": 1,
+      "mask": 0.0906821886698405,
+      "utility": 0.8918963588750546,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "all",
+      "threshold": 24,
+      "method": "M2",
+      "images": 48,
+      "leaks": 121,
+      "features": 160,
+      "leak_rate": 0.75625,
+      "risk": 28.791666666666668,
+      "protected": 0.5,
+      "mask": 0.026227845085991755,
+      "utility": 0.9784920742680253,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "all",
+      "threshold": 24,
+      "method": "M3",
+      "images": 48,
+      "leaks": 114,
+      "features": 160,
+      "leak_rate": 0.7125,
+      "risk": 25.4375,
+      "protected": 0.5833333333333334,
+      "mask": 0.028703848520914715,
+      "utility": 0.9764476880226567,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "all",
+      "threshold": 24,
+      "method": "M4",
+      "images": 48,
+      "leaks": 98,
+      "features": 160,
+      "leak_rate": 0.6125,
+      "risk": 10.083333333333334,
+      "protected": 0.9583333333333334,
+      "mask": 0.03779432508680555,
+      "utility": 0.9690693333005458,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "all",
+      "threshold": 32,
+      "method": "M1",
+      "images": 48,
+      "leaks": 3,
+      "features": 160,
+      "leak_rate": 0.01875,
+      "risk": 0.3958333333333333,
+      "protected": 1,
+      "mask": 0.0906821886698405,
+      "utility": 0.8918963588750546,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "all",
+      "threshold": 32,
+      "method": "M2",
+      "images": 48,
+      "leaks": 124,
+      "features": 160,
+      "leak_rate": 0.775,
+      "risk": 30.416666666666668,
+      "protected": 0.5,
+      "mask": 0.025503900316026475,
+      "utility": 0.9790796461789186,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "all",
+      "threshold": 32,
+      "method": "M3",
+      "images": 48,
+      "leaks": 121,
+      "features": 160,
+      "leak_rate": 0.75625,
+      "risk": 28.791666666666668,
+      "protected": 0.5,
+      "mask": 0.026227845085991755,
+      "utility": 0.9784920742680253,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "all",
+      "threshold": 32,
+      "method": "M4",
+      "images": 48,
+      "leaks": 103,
+      "features": 160,
+      "leak_rate": 0.64375,
+      "risk": 13.416666666666666,
+      "protected": 0.8541666666666666,
+      "mask": 0.03586615456475152,
+      "utility": 0.9706645872412802,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "all",
+      "threshold": 40,
+      "method": "M1",
+      "images": 48,
+      "leaks": 3,
+      "features": 160,
+      "leak_rate": 0.01875,
+      "risk": 0.3958333333333333,
+      "protected": 1,
+      "mask": 0.0906821886698405,
+      "utility": 0.8918963588750546,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "all",
+      "threshold": 40,
+      "method": "M2",
+      "images": 48,
+      "leaks": 124,
+      "features": 160,
+      "leak_rate": 0.775,
+      "risk": 30.416666666666668,
+      "protected": 0.5833333333333334,
+      "mask": 0.025503900316026475,
+      "utility": 0.9790796461789186,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "all",
+      "threshold": 40,
+      "method": "M3",
+      "images": 48,
+      "leaks": 121,
+      "features": 160,
+      "leak_rate": 0.75625,
+      "risk": 28.791666666666668,
+      "protected": 0.5833333333333334,
+      "mask": 0.026227845085991755,
+      "utility": 0.9784920742680253,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "all",
+      "threshold": 40,
+      "method": "M4",
+      "images": 48,
+      "leaks": 120,
+      "features": 160,
+      "leak_rate": 0.75,
+      "risk": 27.625,
+      "protected": 0.625,
+      "mask": 0.02690511279635959,
+      "utility": 0.9779423976297834,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "2",
+      "threshold": 0,
+      "method": "M1",
+      "images": 16,
+      "leaks": 1,
+      "features": 32,
+      "leak_rate": 0.03125,
+      "risk": 0.5,
+      "protected": 0.9375,
+      "mask": 0.048671722412109375,
+      "utility": 0.9463617314264652,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "2",
+      "threshold": 0,
+      "method": "M2",
+      "images": 16,
+      "leaks": 1,
+      "features": 32,
+      "leak_rate": 0.03125,
+      "risk": 0.5,
+      "protected": 0.9375,
+      "mask": 0.048671722412109375,
+      "utility": 0.9463617314264652,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "2",
+      "threshold": 0,
+      "method": "M3",
+      "images": 16,
+      "leaks": 1,
+      "features": 32,
+      "leak_rate": 0.03125,
+      "risk": 0.5,
+      "protected": 0.9375,
+      "mask": 0.048671722412109375,
+      "utility": 0.9463617314264652,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "2",
+      "threshold": 0,
+      "method": "M4",
+      "images": 16,
+      "leaks": 1,
+      "features": 32,
+      "leak_rate": 0.03125,
+      "risk": 0.5,
+      "protected": 0.9375,
+      "mask": 0.048671722412109375,
+      "utility": 0.9463617314264652,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "2",
+      "threshold": 4,
+      "method": "M1",
+      "images": 16,
+      "leaks": 1,
+      "features": 32,
+      "leak_rate": 0.03125,
+      "risk": 0.5,
+      "protected": 0.9375,
+      "mask": 0.048671722412109375,
+      "utility": 0.9463617314264652,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "2",
+      "threshold": 4,
+      "method": "M2",
+      "images": 16,
+      "leaks": 13,
+      "features": 32,
+      "leak_rate": 0.40625,
+      "risk": 2.75,
+      "protected": 0.9375,
+      "mask": 0.029536883036295574,
+      "utility": 0.9750246013787929,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "2",
+      "threshold": 4,
+      "method": "M3",
+      "images": 16,
+      "leaks": 13,
+      "features": 32,
+      "leak_rate": 0.40625,
+      "risk": 2.75,
+      "protected": 0.9375,
+      "mask": 0.029536883036295574,
+      "utility": 0.9750246013787929,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "2",
+      "threshold": 4,
+      "method": "M4",
+      "images": 16,
+      "leaks": 13,
+      "features": 32,
+      "leak_rate": 0.40625,
+      "risk": 2.75,
+      "protected": 0.9375,
+      "mask": 0.029536883036295574,
+      "utility": 0.9750246013787929,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "2",
+      "threshold": 8,
+      "method": "M1",
+      "images": 16,
+      "leaks": 1,
+      "features": 32,
+      "leak_rate": 0.03125,
+      "risk": 0.5,
+      "protected": 1,
+      "mask": 0.048671722412109375,
+      "utility": 0.9463617314264652,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "2",
+      "threshold": 8,
+      "method": "M2",
+      "images": 16,
+      "leaks": 24,
+      "features": 32,
+      "leak_rate": 0.75,
+      "risk": 9.25,
+      "protected": 0.75,
+      "mask": 0.01216729482014974,
+      "utility": 0.9895978032987051,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "2",
+      "threshold": 8,
+      "method": "M3",
+      "images": 16,
+      "leaks": 20,
+      "features": 32,
+      "leak_rate": 0.625,
+      "risk": 5.25,
+      "protected": 1,
+      "mask": 0.01821104685465495,
+      "utility": 0.9845836827278376,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "2",
+      "threshold": 8,
+      "method": "M4",
+      "images": 16,
+      "leaks": 20,
+      "features": 32,
+      "leak_rate": 0.625,
+      "risk": 5.25,
+      "protected": 1,
+      "mask": 0.01821104685465495,
+      "utility": 0.9845836827278376,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "2",
+      "threshold": 12,
+      "method": "M1",
+      "images": 16,
+      "leaks": 1,
+      "features": 32,
+      "leak_rate": 0.03125,
+      "risk": 0.5,
+      "protected": 1,
+      "mask": 0.048671722412109375,
+      "utility": 0.9463617314264652,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "2",
+      "threshold": 12,
+      "method": "M2",
+      "images": 16,
+      "leaks": 25,
+      "features": 32,
+      "leak_rate": 0.78125,
+      "risk": 10.875,
+      "protected": 0.6875,
+      "mask": 0.011414527893066406,
+      "utility": 0.9902408677615724,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "2",
+      "threshold": 12,
+      "method": "M3",
+      "images": 16,
+      "leaks": 21,
+      "features": 32,
+      "leak_rate": 0.65625,
+      "risk": 6.875,
+      "protected": 0.9375,
+      "mask": 0.017458279927571613,
+      "utility": 0.9852267471907049,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "2",
+      "threshold": 12,
+      "method": "M4",
+      "images": 16,
+      "leaks": 21,
+      "features": 32,
+      "leak_rate": 0.65625,
+      "risk": 6.875,
+      "protected": 0.9375,
+      "mask": 0.017458279927571613,
+      "utility": 0.9852267471907049,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "2",
+      "threshold": 16,
+      "method": "M1",
+      "images": 16,
+      "leaks": 1,
+      "features": 32,
+      "leak_rate": 0.03125,
+      "risk": 0.5,
+      "protected": 1,
+      "mask": 0.048671722412109375,
+      "utility": 0.9463617314264652,
+      "solver_feasible": 1,
+      "rescan_pass_rate": 1,
+      "rescan_passed_with_leaks": 1
+    },
+    {
+      "group": "2",
+      "threshold": 16,
+      "method": "M2",
+      "images": 16,
+      "leaks": 25,
+      "features": 32,
+      "leak_rate": 0.78125,
+      "risk": 10.875,
+      "protected": 0.6875,
+      "mask": 0.011414527893066406,
+      "utility": 0.9902408677615724,
+      "solver_feasible": 1,
+      "rescan_pass_rate": 0.75,
+      "rescan_passed_with_leaks": 12
+    },
+    {
+      "group": "2",
+      "threshold": 16,
+      "method": "M3",
+      "images": 16,
+      "leaks": 21,
+      "features": 32,
+      "leak_rate": 0.65625,
+      "risk": 6.875,
+      "protected": 0.9375,
+      "mask": 0.017458279927571613,
+      "utility": 0.9852267471907049,
+      "solver_feasible": 1,
+      "rescan_pass_rate": 1,
+      "rescan_passed_with_leaks": 16
+    },
+    {
+      "group": "2",
+      "threshold": 16,
+      "method": "M4",
+      "images": 16,
+      "leaks": 21,
+      "features": 32,
+      "leak_rate": 0.65625,
+      "risk": 6.875,
+      "protected": 0.9375,
+      "mask": 0.017458279927571613,
+      "utility": 0.9852267471907049,
+      "solver_feasible": 1,
+      "rescan_pass_rate": 1,
+      "rescan_passed_with_leaks": 16
+    },
+    {
+      "group": "2",
+      "threshold": 20,
+      "method": "M1",
+      "images": 16,
+      "leaks": 1,
+      "features": 32,
+      "leak_rate": 0.03125,
+      "risk": 0.5,
+      "protected": 1,
+      "mask": 0.048671722412109375,
+      "utility": 0.9463617314264652,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "2",
+      "threshold": 20,
+      "method": "M2",
+      "images": 16,
+      "leaks": 28,
+      "features": 32,
+      "leak_rate": 0.875,
+      "risk": 15.75,
+      "protected": 0.75,
+      "mask": 0.008810838063557943,
+      "utility": 0.9924671057317218,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "2",
+      "threshold": 20,
+      "method": "M3",
+      "images": 16,
+      "leaks": 25,
+      "features": 32,
+      "leak_rate": 0.78125,
+      "risk": 10.875,
+      "protected": 0.9375,
+      "mask": 0.011414527893066406,
+      "utility": 0.9902408677615724,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "2",
+      "threshold": 20,
+      "method": "M4",
+      "images": 16,
+      "leaks": 25,
+      "features": 32,
+      "leak_rate": 0.78125,
+      "risk": 10.875,
+      "protected": 0.9375,
+      "mask": 0.011414527893066406,
+      "utility": 0.9902408677615724,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "2",
+      "threshold": 24,
+      "method": "M1",
+      "images": 16,
+      "leaks": 1,
+      "features": 32,
+      "leak_rate": 0.03125,
+      "risk": 0.5,
+      "protected": 1,
+      "mask": 0.048671722412109375,
+      "utility": 0.9463617314264652,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "2",
+      "threshold": 24,
+      "method": "M2",
+      "images": 16,
+      "leaks": 28,
+      "features": 32,
+      "leak_rate": 0.875,
+      "risk": 15.75,
+      "protected": 0.75,
+      "mask": 0.008810838063557943,
+      "utility": 0.9924671057317218,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "2",
+      "threshold": 24,
+      "method": "M3",
+      "images": 16,
+      "leaks": 25,
+      "features": 32,
+      "leak_rate": 0.78125,
+      "risk": 10.875,
+      "protected": 0.9375,
+      "mask": 0.011414527893066406,
+      "utility": 0.9902408677615724,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "2",
+      "threshold": 24,
+      "method": "M4",
+      "images": 16,
+      "leaks": 25,
+      "features": 32,
+      "leak_rate": 0.78125,
+      "risk": 10.875,
+      "protected": 0.9375,
+      "mask": 0.011414527893066406,
+      "utility": 0.9902408677615724,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "2",
+      "threshold": 32,
+      "method": "M1",
+      "images": 16,
+      "leaks": 1,
+      "features": 32,
+      "leak_rate": 0.03125,
+      "risk": 0.5,
+      "protected": 1,
+      "mask": 0.048671722412109375,
+      "utility": 0.9463617314264652,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "2",
+      "threshold": 32,
+      "method": "M2",
+      "images": 16,
+      "leaks": 28,
+      "features": 32,
+      "leak_rate": 0.875,
+      "risk": 15.75,
+      "protected": 0.75,
+      "mask": 0.008810838063557943,
+      "utility": 0.9924671057317218,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "2",
+      "threshold": 32,
+      "method": "M3",
+      "images": 16,
+      "leaks": 28,
+      "features": 32,
+      "leak_rate": 0.875,
+      "risk": 15.75,
+      "protected": 0.75,
+      "mask": 0.008810838063557943,
+      "utility": 0.9924671057317218,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "2",
+      "threshold": 32,
+      "method": "M4",
+      "images": 16,
+      "leaks": 28,
+      "features": 32,
+      "leak_rate": 0.875,
+      "risk": 15.75,
+      "protected": 0.75,
+      "mask": 0.008810838063557943,
+      "utility": 0.9924671057317218,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "2",
+      "threshold": 40,
+      "method": "M1",
+      "images": 16,
+      "leaks": 1,
+      "features": 32,
+      "leak_rate": 0.03125,
+      "risk": 0.5,
+      "protected": 1,
+      "mask": 0.048671722412109375,
+      "utility": 0.9463617314264652,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "2",
+      "threshold": 40,
+      "method": "M2",
+      "images": 16,
+      "leaks": 28,
+      "features": 32,
+      "leak_rate": 0.875,
+      "risk": 15.75,
+      "protected": 1,
+      "mask": 0.008810838063557943,
+      "utility": 0.9924671057317218,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "2",
+      "threshold": 40,
+      "method": "M3",
+      "images": 16,
+      "leaks": 28,
+      "features": 32,
+      "leak_rate": 0.875,
+      "risk": 15.75,
+      "protected": 1,
+      "mask": 0.008810838063557943,
+      "utility": 0.9924671057317218,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "2",
+      "threshold": 40,
+      "method": "M4",
+      "images": 16,
+      "leaks": 28,
+      "features": 32,
+      "leak_rate": 0.875,
+      "risk": 15.75,
+      "protected": 1,
+      "mask": 0.008810838063557943,
+      "utility": 0.9924671057317218,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "3",
+      "threshold": 0,
+      "method": "M1",
+      "images": 16,
+      "leaks": 0,
+      "features": 48,
+      "leak_rate": 0.0,
+      "risk": 0.0,
+      "protected": 1,
+      "mask": 0.08529424667358398,
+      "utility": 0.8925306158407948,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "3",
+      "threshold": 0,
+      "method": "M2",
+      "images": 16,
+      "leaks": 0,
+      "features": 48,
+      "leak_rate": 0.0,
+      "risk": 0.0,
+      "protected": 1,
+      "mask": 0.08529424667358398,
+      "utility": 0.8925306158407948,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "3",
+      "threshold": 0,
+      "method": "M3",
+      "images": 16,
+      "leaks": 0,
+      "features": 48,
+      "leak_rate": 0.0,
+      "risk": 0.0,
+      "protected": 1,
+      "mask": 0.08529424667358398,
+      "utility": 0.8925306158407948,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "3",
+      "threshold": 0,
+      "method": "M4",
+      "images": 16,
+      "leaks": 0,
+      "features": 48,
+      "leak_rate": 0.0,
+      "risk": 0.0,
+      "protected": 1,
+      "mask": 0.08529424667358398,
+      "utility": 0.8925306158407948,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "3",
+      "threshold": 4,
+      "method": "M1",
+      "images": 16,
+      "leaks": 0,
+      "features": 48,
+      "leak_rate": 0.0,
+      "risk": 0.0,
+      "protected": 1,
+      "mask": 0.08529424667358398,
+      "utility": 0.8925306158407948,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "3",
+      "threshold": 4,
+      "method": "M2",
+      "images": 16,
+      "leaks": 16,
+      "features": 48,
+      "leak_rate": 0.3333333333333333,
+      "risk": 2.75,
+      "protected": 1,
+      "mask": 0.055936972300211586,
+      "utility": 0.9437716403603893,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "3",
+      "threshold": 4,
+      "method": "M3",
+      "images": 16,
+      "leaks": 16,
+      "features": 48,
+      "leak_rate": 0.3333333333333333,
+      "risk": 2.75,
+      "protected": 1,
+      "mask": 0.055936972300211586,
+      "utility": 0.9437716403603893,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "3",
+      "threshold": 4,
+      "method": "M4",
+      "images": 16,
+      "leaks": 16,
+      "features": 48,
+      "leak_rate": 0.3333333333333333,
+      "risk": 2.75,
+      "protected": 1,
+      "mask": 0.055936972300211586,
+      "utility": 0.9437716403603893,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "3",
+      "threshold": 8,
+      "method": "M1",
+      "images": 16,
+      "leaks": 0,
+      "features": 48,
+      "leak_rate": 0.0,
+      "risk": 0.0,
+      "protected": 1,
+      "mask": 0.08529424667358398,
+      "utility": 0.8925306158407948,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "3",
+      "threshold": 8,
+      "method": "M2",
+      "images": 16,
+      "leaks": 33,
+      "features": 48,
+      "leak_rate": 0.6875,
+      "risk": 11.3125,
+      "protected": 0.6875,
+      "mask": 0.030029296875,
+      "utility": 0.9752481358707302,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "3",
+      "threshold": 8,
+      "method": "M3",
+      "images": 16,
+      "leaks": 28,
+      "features": 48,
+      "leak_rate": 0.5833333333333334,
+      "risk": 4.75,
+      "protected": 1,
+      "mask": 0.03841606775919596,
+      "utility": 0.9683172271074378,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "3",
+      "threshold": 8,
+      "method": "M4",
+      "images": 16,
+      "leaks": 28,
+      "features": 48,
+      "leak_rate": 0.5833333333333334,
+      "risk": 4.75,
+      "protected": 1,
+      "mask": 0.03841606775919596,
+      "utility": 0.9683172271074378,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "3",
+      "threshold": 12,
+      "method": "M1",
+      "images": 16,
+      "leaks": 0,
+      "features": 48,
+      "leak_rate": 0.0,
+      "risk": 0.0,
+      "protected": 1,
+      "mask": 0.08529424667358398,
+      "utility": 0.8925306158407948,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "3",
+      "threshold": 12,
+      "method": "M2",
+      "images": 16,
+      "leaks": 36,
+      "features": 48,
+      "leak_rate": 0.75,
+      "risk": 19.75,
+      "protected": 0.5,
+      "mask": 0.02469778060913086,
+      "utility": 0.9795857998533279,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "3",
+      "threshold": 12,
+      "method": "M3",
+      "images": 16,
+      "leaks": 28,
+      "features": 48,
+      "leak_rate": 0.5833333333333334,
+      "risk": 5.5,
+      "protected": 1,
+      "mask": 0.0380706787109375,
+      "utility": 0.9686048444533274,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "3",
+      "threshold": 12,
+      "method": "M4",
+      "images": 16,
+      "leaks": 28,
+      "features": 48,
+      "leak_rate": 0.5833333333333334,
+      "risk": 5.5,
+      "protected": 1,
+      "mask": 0.0380706787109375,
+      "utility": 0.9686048444533274,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "3",
+      "threshold": 16,
+      "method": "M1",
+      "images": 16,
+      "leaks": 0,
+      "features": 48,
+      "leak_rate": 0.0,
+      "risk": 0.0,
+      "protected": 1,
+      "mask": 0.08529424667358398,
+      "utility": 0.8925306158407948,
+      "solver_feasible": 1,
+      "rescan_pass_rate": 1,
+      "rescan_passed_with_leaks": 0
+    },
+    {
+      "group": "3",
+      "threshold": 16,
+      "method": "M2",
+      "images": 16,
+      "leaks": 40,
+      "features": 48,
+      "leak_rate": 0.8333333333333334,
+      "risk": 21.0,
+      "protected": 0.5,
+      "mask": 0.018906593322753906,
+      "utility": 0.984417978163656,
+      "solver_feasible": 1,
+      "rescan_pass_rate": 0.5,
+      "rescan_passed_with_leaks": 8
+    },
+    {
+      "group": "3",
+      "threshold": 16,
+      "method": "M3",
+      "images": 16,
+      "leaks": 33,
+      "features": 48,
+      "leak_rate": 0.6875,
+      "risk": 7.75,
+      "protected": 0.9375,
+      "mask": 0.03052377700805664,
+      "utility": 0.9748866838532085,
+      "solver_feasible": 1,
+      "rescan_pass_rate": 0.9375,
+      "rescan_passed_with_leaks": 15
+    },
+    {
+      "group": "3",
+      "threshold": 16,
+      "method": "M4",
+      "images": 16,
+      "leaks": 33,
+      "features": 48,
+      "leak_rate": 0.6875,
+      "risk": 7.75,
+      "protected": 0.9375,
+      "mask": 0.03052377700805664,
+      "utility": 0.9748866838532085,
+      "solver_feasible": 1,
+      "rescan_pass_rate": 0.9375,
+      "rescan_passed_with_leaks": 15
+    },
+    {
+      "group": "3",
+      "threshold": 20,
+      "method": "M1",
+      "images": 16,
+      "leaks": 0,
+      "features": 48,
+      "leak_rate": 0.0,
+      "risk": 0.0,
+      "protected": 1,
+      "mask": 0.08529424667358398,
+      "utility": 0.8925306158407948,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "3",
+      "threshold": 20,
+      "method": "M2",
+      "images": 16,
+      "leaks": 40,
+      "features": 48,
+      "leak_rate": 0.8333333333333334,
+      "risk": 21.0,
+      "protected": 0.75,
+      "mask": 0.018906593322753906,
+      "utility": 0.984417978163656,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "3",
+      "threshold": 20,
+      "method": "M3",
+      "images": 16,
+      "leaks": 40,
+      "features": 48,
+      "leak_rate": 0.8333333333333334,
+      "risk": 21.0,
+      "protected": 0.75,
+      "mask": 0.018906593322753906,
+      "utility": 0.984417978163656,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "3",
+      "threshold": 20,
+      "method": "M4",
+      "images": 16,
+      "leaks": 36,
+      "features": 48,
+      "leak_rate": 0.75,
+      "risk": 10.75,
+      "protected": 1,
+      "mask": 0.026052474975585938,
+      "utility": 0.9786090454501595,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "3",
+      "threshold": 24,
+      "method": "M1",
+      "images": 16,
+      "leaks": 0,
+      "features": 48,
+      "leak_rate": 0.0,
+      "risk": 0.0,
+      "protected": 1,
+      "mask": 0.08529424667358398,
+      "utility": 0.8925306158407948,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "3",
+      "threshold": 24,
+      "method": "M2",
+      "images": 16,
+      "leaks": 40,
+      "features": 48,
+      "leak_rate": 0.8333333333333334,
+      "risk": 21.0,
+      "protected": 0.75,
+      "mask": 0.018906593322753906,
+      "utility": 0.984417978163656,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "3",
+      "threshold": 24,
+      "method": "M3",
+      "images": 16,
+      "leaks": 40,
+      "features": 48,
+      "leak_rate": 0.8333333333333334,
+      "risk": 21.0,
+      "protected": 0.75,
+      "mask": 0.018906593322753906,
+      "utility": 0.984417978163656,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "3",
+      "threshold": 24,
+      "method": "M4",
+      "images": 16,
+      "leaks": 36,
+      "features": 48,
+      "leak_rate": 0.75,
+      "risk": 10.75,
+      "protected": 1,
+      "mask": 0.026052474975585938,
+      "utility": 0.9786090454501595,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "3",
+      "threshold": 32,
+      "method": "M1",
+      "images": 16,
+      "leaks": 0,
+      "features": 48,
+      "leak_rate": 0.0,
+      "risk": 0.0,
+      "protected": 1,
+      "mask": 0.08529424667358398,
+      "utility": 0.8925306158407948,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "3",
+      "threshold": 32,
+      "method": "M2",
+      "images": 16,
+      "leaks": 40,
+      "features": 48,
+      "leak_rate": 0.8333333333333334,
+      "risk": 21.0,
+      "protected": 0.75,
+      "mask": 0.018906593322753906,
+      "utility": 0.984417978163656,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "3",
+      "threshold": 32,
+      "method": "M3",
+      "images": 16,
+      "leaks": 40,
+      "features": 48,
+      "leak_rate": 0.8333333333333334,
+      "risk": 21.0,
+      "protected": 0.75,
+      "mask": 0.018906593322753906,
+      "utility": 0.984417978163656,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "3",
+      "threshold": 32,
+      "method": "M4",
+      "images": 16,
+      "leaks": 36,
+      "features": 48,
+      "leak_rate": 0.75,
+      "risk": 10.75,
+      "protected": 1,
+      "mask": 0.026052474975585938,
+      "utility": 0.9786090454501595,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "3",
+      "threshold": 40,
+      "method": "M1",
+      "images": 16,
+      "leaks": 0,
+      "features": 48,
+      "leak_rate": 0.0,
+      "risk": 0.0,
+      "protected": 1,
+      "mask": 0.08529424667358398,
+      "utility": 0.8925306158407948,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "3",
+      "threshold": 40,
+      "method": "M2",
+      "images": 16,
+      "leaks": 40,
+      "features": 48,
+      "leak_rate": 0.8333333333333334,
+      "risk": 21.0,
+      "protected": 0.75,
+      "mask": 0.018906593322753906,
+      "utility": 0.984417978163656,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "3",
+      "threshold": 40,
+      "method": "M3",
+      "images": 16,
+      "leaks": 40,
+      "features": 48,
+      "leak_rate": 0.8333333333333334,
+      "risk": 21.0,
+      "protected": 0.75,
+      "mask": 0.018906593322753906,
+      "utility": 0.984417978163656,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "3",
+      "threshold": 40,
+      "method": "M4",
+      "images": 16,
+      "leaks": 40,
+      "features": 48,
+      "leak_rate": 0.8333333333333334,
+      "risk": 21.0,
+      "protected": 0.75,
+      "mask": 0.018906593322753906,
+      "utility": 0.984417978163656,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "4+",
+      "threshold": 0,
+      "method": "M1",
+      "images": 16,
+      "leaks": 2,
+      "features": 80,
+      "leak_rate": 0.025,
+      "risk": 0.6875,
+      "protected": 0.875,
+      "mask": 0.13808059692382812,
+      "utility": 0.8367967293579036,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "4+",
+      "threshold": 0,
+      "method": "M2",
+      "images": 16,
+      "leaks": 2,
+      "features": 80,
+      "leak_rate": 0.025,
+      "risk": 0.6875,
+      "protected": 0.875,
+      "mask": 0.13808059692382812,
+      "utility": 0.8367967293579036,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "4+",
+      "threshold": 0,
+      "method": "M3",
+      "images": 16,
+      "leaks": 2,
+      "features": 80,
+      "leak_rate": 0.025,
+      "risk": 0.6875,
+      "protected": 0.875,
+      "mask": 0.13808059692382812,
+      "utility": 0.8367967293579036,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "4+",
+      "threshold": 0,
+      "method": "M4",
+      "images": 16,
+      "leaks": 2,
+      "features": 80,
+      "leak_rate": 0.025,
+      "risk": 0.6875,
+      "protected": 0.875,
+      "mask": 0.13808059692382812,
+      "utility": 0.8367967293579036,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "4+",
+      "threshold": 4,
+      "method": "M1",
+      "images": 16,
+      "leaks": 2,
+      "features": 80,
+      "leak_rate": 0.025,
+      "risk": 0.6875,
+      "protected": 0.9375,
+      "mask": 0.13808059692382812,
+      "utility": 0.8367967293579036,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "4+",
+      "threshold": 4,
+      "method": "M2",
+      "images": 16,
+      "leaks": 17,
+      "features": 80,
+      "leak_rate": 0.2125,
+      "risk": 3.5,
+      "protected": 0.9375,
+      "mask": 0.10460980733235677,
+      "utility": 0.8940787724655036,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "4+",
+      "threshold": 4,
+      "method": "M3",
+      "images": 16,
+      "leaks": 17,
+      "features": 80,
+      "leak_rate": 0.2125,
+      "risk": 3.5,
+      "protected": 0.9375,
+      "mask": 0.10460980733235677,
+      "utility": 0.8940787724655036,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "4+",
+      "threshold": 4,
+      "method": "M4",
+      "images": 16,
+      "leaks": 17,
+      "features": 80,
+      "leak_rate": 0.2125,
+      "risk": 3.5,
+      "protected": 0.9375,
+      "mask": 0.10460980733235677,
+      "utility": 0.8940787724655036,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "4+",
+      "threshold": 8,
+      "method": "M1",
+      "images": 16,
+      "leaks": 2,
+      "features": 80,
+      "leak_rate": 0.025,
+      "risk": 0.6875,
+      "protected": 1,
+      "mask": 0.13808059692382812,
+      "utility": 0.8367967293579036,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "4+",
+      "threshold": 8,
+      "method": "M2",
+      "images": 16,
+      "leaks": 39,
+      "features": 80,
+      "leak_rate": 0.4875,
+      "risk": 20.875,
+      "protected": 0.625,
+      "mask": 0.07087500890096028,
+      "utility": 0.9424048900649775,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "4+",
+      "threshold": 8,
+      "method": "M3",
+      "images": 16,
+      "leaks": 33,
+      "features": 80,
+      "leak_rate": 0.4125,
+      "risk": 5.5,
+      "protected": 0.9375,
+      "mask": 0.08076985677083333,
+      "utility": 0.9344273756954402,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "4+",
+      "threshold": 8,
+      "method": "M4",
+      "images": 16,
+      "leaks": 33,
+      "features": 80,
+      "leak_rate": 0.4125,
+      "risk": 5.5,
+      "protected": 0.9375,
+      "mask": 0.08076985677083333,
+      "utility": 0.9344273756954402,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "4+",
+      "threshold": 12,
+      "method": "M1",
+      "images": 16,
+      "leaks": 2,
+      "features": 80,
+      "leak_rate": 0.025,
+      "risk": 0.6875,
+      "protected": 1,
+      "mask": 0.13808059692382812,
+      "utility": 0.8367967293579036,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "4+",
+      "threshold": 12,
+      "method": "M2",
+      "images": 16,
+      "leaks": 49,
+      "features": 80,
+      "leak_rate": 0.6125,
+      "risk": 44.4375,
+      "protected": 0,
+      "mask": 0.05579042434692383,
+      "utility": 0.9546842181427418,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "4+",
+      "threshold": 12,
+      "method": "M3",
+      "images": 16,
+      "leaks": 34,
+      "features": 80,
+      "leak_rate": 0.425,
+      "risk": 6.0,
+      "protected": 0.875,
+      "mask": 0.07918437321980794,
+      "utility": 0.9357032226275751,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "4+",
+      "threshold": 12,
+      "method": "M4",
+      "images": 16,
+      "leaks": 34,
+      "features": 80,
+      "leak_rate": 0.425,
+      "risk": 6.0,
+      "protected": 0.875,
+      "mask": 0.07918437321980794,
+      "utility": 0.9357032226275751,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "4+",
+      "threshold": 16,
+      "method": "M1",
+      "images": 16,
+      "leaks": 2,
+      "features": 80,
+      "leak_rate": 0.025,
+      "risk": 0.6875,
+      "protected": 1,
+      "mask": 0.13808059692382812,
+      "utility": 0.8367967293579036,
+      "solver_feasible": 1,
+      "rescan_pass_rate": 1,
+      "rescan_passed_with_leaks": 2
+    },
+    {
+      "group": "4+",
+      "threshold": 16,
+      "method": "M2",
+      "images": 16,
+      "leaks": 52,
+      "features": 80,
+      "leak_rate": 0.65,
+      "risk": 48.0,
+      "protected": 0,
+      "mask": 0.051744937896728516,
+      "utility": 0.9579656231773604,
+      "solver_feasible": 1,
+      "rescan_pass_rate": 0,
+      "rescan_passed_with_leaks": 0
+    },
+    {
+      "group": "4+",
+      "threshold": 16,
+      "method": "M3",
+      "images": 16,
+      "leaks": 38,
+      "features": 80,
+      "leak_rate": 0.475,
+      "risk": 11.1875,
+      "protected": 0.875,
+      "mask": 0.07405694325764973,
+      "utility": 0.9398679243875167,
+      "solver_feasible": 1,
+      "rescan_pass_rate": 0.9375,
+      "rescan_passed_with_leaks": 15
+    },
+    {
+      "group": "4+",
+      "threshold": 16,
+      "method": "M4",
+      "images": 16,
+      "leaks": 37,
+      "features": 80,
+      "leak_rate": 0.4625,
+      "risk": 8.625,
+      "protected": 0.9375,
+      "mask": 0.07591597239176433,
+      "utility": 0.9383580866899055,
+      "solver_feasible": 1,
+      "rescan_pass_rate": 1,
+      "rescan_passed_with_leaks": 16
+    },
+    {
+      "group": "4+",
+      "threshold": 20,
+      "method": "M1",
+      "images": 16,
+      "leaks": 2,
+      "features": 80,
+      "leak_rate": 0.025,
+      "risk": 0.6875,
+      "protected": 1,
+      "mask": 0.13808059692382812,
+      "utility": 0.8367967293579036,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "4+",
+      "threshold": 20,
+      "method": "M2",
+      "images": 16,
+      "leaks": 53,
+      "features": 80,
+      "leak_rate": 0.6625,
+      "risk": 49.625,
+      "protected": 0,
+      "mask": 0.050966103871663414,
+      "utility": 0.9585911389086982,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "4+",
+      "threshold": 20,
+      "method": "M3",
+      "images": 16,
+      "leaks": 49,
+      "features": 80,
+      "leak_rate": 0.6125,
+      "risk": 44.4375,
+      "protected": 0.0625,
+      "mask": 0.05579042434692383,
+      "utility": 0.9546842181427418,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "4+",
+      "threshold": 20,
+      "method": "M4",
+      "images": 16,
+      "leaks": 37,
+      "features": 80,
+      "leak_rate": 0.4625,
+      "risk": 8.625,
+      "protected": 0.9375,
+      "mask": 0.07591597239176433,
+      "utility": 0.9383580866899055,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "4+",
+      "threshold": 24,
+      "method": "M1",
+      "images": 16,
+      "leaks": 2,
+      "features": 80,
+      "leak_rate": 0.025,
+      "risk": 0.6875,
+      "protected": 1,
+      "mask": 0.13808059692382812,
+      "utility": 0.8367967293579036,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "4+",
+      "threshold": 24,
+      "method": "M2",
+      "images": 16,
+      "leaks": 53,
+      "features": 80,
+      "leak_rate": 0.6625,
+      "risk": 49.625,
+      "protected": 0,
+      "mask": 0.050966103871663414,
+      "utility": 0.9585911389086982,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "4+",
+      "threshold": 24,
+      "method": "M3",
+      "images": 16,
+      "leaks": 49,
+      "features": 80,
+      "leak_rate": 0.6125,
+      "risk": 44.4375,
+      "protected": 0.0625,
+      "mask": 0.05579042434692383,
+      "utility": 0.9546842181427418,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "4+",
+      "threshold": 24,
+      "method": "M4",
+      "images": 16,
+      "leaks": 37,
+      "features": 80,
+      "leak_rate": 0.4625,
+      "risk": 8.625,
+      "protected": 0.9375,
+      "mask": 0.07591597239176433,
+      "utility": 0.9383580866899055,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "4+",
+      "threshold": 32,
+      "method": "M1",
+      "images": 16,
+      "leaks": 2,
+      "features": 80,
+      "leak_rate": 0.025,
+      "risk": 0.6875,
+      "protected": 1,
+      "mask": 0.13808059692382812,
+      "utility": 0.8367967293579036,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "4+",
+      "threshold": 32,
+      "method": "M2",
+      "images": 16,
+      "leaks": 56,
+      "features": 80,
+      "leak_rate": 0.7,
+      "risk": 54.5,
+      "protected": 0,
+      "mask": 0.04879426956176758,
+      "utility": 0.960353854641378,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "4+",
+      "threshold": 32,
+      "method": "M3",
+      "images": 16,
+      "leaks": 53,
+      "features": 80,
+      "leak_rate": 0.6625,
+      "risk": 49.625,
+      "protected": 0,
+      "mask": 0.050966103871663414,
+      "utility": 0.9585911389086982,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "4+",
+      "threshold": 32,
+      "method": "M4",
+      "images": 16,
+      "leaks": 39,
+      "features": 80,
+      "leak_rate": 0.4875,
+      "risk": 13.75,
+      "protected": 0.8125,
+      "mask": 0.07273515065511067,
+      "utility": 0.9409176105419593,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "4+",
+      "threshold": 40,
+      "method": "M1",
+      "images": 16,
+      "leaks": 2,
+      "features": 80,
+      "leak_rate": 0.025,
+      "risk": 0.6875,
+      "protected": 1,
+      "mask": 0.13808059692382812,
+      "utility": 0.8367967293579036,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "4+",
+      "threshold": 40,
+      "method": "M2",
+      "images": 16,
+      "leaks": 56,
+      "features": 80,
+      "leak_rate": 0.7,
+      "risk": 54.5,
+      "protected": 0,
+      "mask": 0.04879426956176758,
+      "utility": 0.960353854641378,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "4+",
+      "threshold": 40,
+      "method": "M3",
+      "images": 16,
+      "leaks": 53,
+      "features": 80,
+      "leak_rate": 0.6625,
+      "risk": 49.625,
+      "protected": 0,
+      "mask": 0.050966103871663414,
+      "utility": 0.9585911389086982,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    },
+    {
+      "group": "4+",
+      "threshold": 40,
+      "method": "M4",
+      "images": 16,
+      "leaks": 52,
+      "features": 80,
+      "leak_rate": 0.65,
+      "risk": 46.125,
+      "protected": 0.125,
+      "mask": 0.05299790700276693,
+      "utility": 0.9569421089939724,
+      "solver_feasible": 1,
+      "rescan_pass_rate": null,
+      "rescan_passed_with_leaks": null
+    }
+  ],
+  "budgets": [
+    {
+      "cap": 0,
+      "method": "M1",
+      "point": null
+    },
+    {
+      "cap": 0,
+      "method": "M2",
+      "point": null
+    },
+    {
+      "cap": 0,
+      "method": "M3",
+      "point": null
+    },
+    {
+      "cap": 0,
+      "method": "M4",
+      "point": null
+    },
+    {
+      "cap": 0.05,
+      "method": "M1",
+      "point": {
+        "group": "all",
+        "threshold": 0,
+        "method": "M1",
+        "images": 48,
+        "leaks": 3,
+        "features": 160,
+        "leak_rate": 0.01875,
+        "risk": 0.3958333333333333,
+        "protected": 0.9375,
+        "mask": 0.0906821886698405,
+        "utility": 0.8918963588750546,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 0.05,
+      "method": "M2",
+      "point": {
+        "group": "all",
+        "threshold": 0,
+        "method": "M2",
+        "images": 48,
+        "leaks": 3,
+        "features": 160,
+        "leak_rate": 0.01875,
+        "risk": 0.3958333333333333,
+        "protected": 0.9375,
+        "mask": 0.0906821886698405,
+        "utility": 0.8918963588750546,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 0.05,
+      "method": "M3",
+      "point": {
+        "group": "all",
+        "threshold": 0,
+        "method": "M3",
+        "images": 48,
+        "leaks": 3,
+        "features": 160,
+        "leak_rate": 0.01875,
+        "risk": 0.3958333333333333,
+        "protected": 0.9375,
+        "mask": 0.0906821886698405,
+        "utility": 0.8918963588750546,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 0.05,
+      "method": "M4",
+      "point": {
+        "group": "all",
+        "threshold": 0,
+        "method": "M4",
+        "images": 48,
+        "leaks": 3,
+        "features": 160,
+        "leak_rate": 0.01875,
+        "risk": 0.3958333333333333,
+        "protected": 0.9375,
+        "mask": 0.0906821886698405,
+        "utility": 0.8918963588750546,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 0.1,
+      "method": "M1",
+      "point": {
+        "group": "all",
+        "threshold": 0,
+        "method": "M1",
+        "images": 48,
+        "leaks": 3,
+        "features": 160,
+        "leak_rate": 0.01875,
+        "risk": 0.3958333333333333,
+        "protected": 0.9375,
+        "mask": 0.0906821886698405,
+        "utility": 0.8918963588750546,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 0.1,
+      "method": "M2",
+      "point": {
+        "group": "all",
+        "threshold": 0,
+        "method": "M2",
+        "images": 48,
+        "leaks": 3,
+        "features": 160,
+        "leak_rate": 0.01875,
+        "risk": 0.3958333333333333,
+        "protected": 0.9375,
+        "mask": 0.0906821886698405,
+        "utility": 0.8918963588750546,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 0.1,
+      "method": "M3",
+      "point": {
+        "group": "all",
+        "threshold": 0,
+        "method": "M3",
+        "images": 48,
+        "leaks": 3,
+        "features": 160,
+        "leak_rate": 0.01875,
+        "risk": 0.3958333333333333,
+        "protected": 0.9375,
+        "mask": 0.0906821886698405,
+        "utility": 0.8918963588750546,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 0.1,
+      "method": "M4",
+      "point": {
+        "group": "all",
+        "threshold": 0,
+        "method": "M4",
+        "images": 48,
+        "leaks": 3,
+        "features": 160,
+        "leak_rate": 0.01875,
+        "risk": 0.3958333333333333,
+        "protected": 0.9375,
+        "mask": 0.0906821886698405,
+        "utility": 0.8918963588750546,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 0.2,
+      "method": "M1",
+      "point": {
+        "group": "all",
+        "threshold": 0,
+        "method": "M1",
+        "images": 48,
+        "leaks": 3,
+        "features": 160,
+        "leak_rate": 0.01875,
+        "risk": 0.3958333333333333,
+        "protected": 0.9375,
+        "mask": 0.0906821886698405,
+        "utility": 0.8918963588750546,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 0.2,
+      "method": "M2",
+      "point": {
+        "group": "all",
+        "threshold": 0,
+        "method": "M2",
+        "images": 48,
+        "leaks": 3,
+        "features": 160,
+        "leak_rate": 0.01875,
+        "risk": 0.3958333333333333,
+        "protected": 0.9375,
+        "mask": 0.0906821886698405,
+        "utility": 0.8918963588750546,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 0.2,
+      "method": "M3",
+      "point": {
+        "group": "all",
+        "threshold": 0,
+        "method": "M3",
+        "images": 48,
+        "leaks": 3,
+        "features": 160,
+        "leak_rate": 0.01875,
+        "risk": 0.3958333333333333,
+        "protected": 0.9375,
+        "mask": 0.0906821886698405,
+        "utility": 0.8918963588750546,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 0.2,
+      "method": "M4",
+      "point": {
+        "group": "all",
+        "threshold": 0,
+        "method": "M4",
+        "images": 48,
+        "leaks": 3,
+        "features": 160,
+        "leak_rate": 0.01875,
+        "risk": 0.3958333333333333,
+        "protected": 0.9375,
+        "mask": 0.0906821886698405,
+        "utility": 0.8918963588750546,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 0.3,
+      "method": "M1",
+      "point": {
+        "group": "all",
+        "threshold": 0,
+        "method": "M1",
+        "images": 48,
+        "leaks": 3,
+        "features": 160,
+        "leak_rate": 0.01875,
+        "risk": 0.3958333333333333,
+        "protected": 0.9375,
+        "mask": 0.0906821886698405,
+        "utility": 0.8918963588750546,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 0.3,
+      "method": "M2",
+      "point": {
+        "group": "all",
+        "threshold": 4,
+        "method": "M2",
+        "images": 48,
+        "leaks": 46,
+        "features": 160,
+        "leak_rate": 0.2875,
+        "risk": 3.0,
+        "protected": 0.9583333333333334,
+        "mask": 0.06336122088962132,
+        "utility": 0.9376250047348953,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 0.3,
+      "method": "M3",
+      "point": {
+        "group": "all",
+        "threshold": 4,
+        "method": "M3",
+        "images": 48,
+        "leaks": 46,
+        "features": 160,
+        "leak_rate": 0.2875,
+        "risk": 3.0,
+        "protected": 0.9583333333333334,
+        "mask": 0.06336122088962132,
+        "utility": 0.9376250047348953,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 0.3,
+      "method": "M4",
+      "point": {
+        "group": "all",
+        "threshold": 4,
+        "method": "M4",
+        "images": 48,
+        "leaks": 46,
+        "features": 160,
+        "leak_rate": 0.2875,
+        "risk": 3.0,
+        "protected": 0.9583333333333334,
+        "mask": 0.06336122088962132,
+        "utility": 0.9376250047348953,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 0.4,
+      "method": "M1",
+      "point": {
+        "group": "all",
+        "threshold": 0,
+        "method": "M1",
+        "images": 48,
+        "leaks": 3,
+        "features": 160,
+        "leak_rate": 0.01875,
+        "risk": 0.3958333333333333,
+        "protected": 0.9375,
+        "mask": 0.0906821886698405,
+        "utility": 0.8918963588750546,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 0.4,
+      "method": "M2",
+      "point": {
+        "group": "all",
+        "threshold": 4,
+        "method": "M2",
+        "images": 48,
+        "leaks": 46,
+        "features": 160,
+        "leak_rate": 0.2875,
+        "risk": 3.0,
+        "protected": 0.9583333333333334,
+        "mask": 0.06336122088962132,
+        "utility": 0.9376250047348953,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 0.4,
+      "method": "M3",
+      "point": {
+        "group": "all",
+        "threshold": 4,
+        "method": "M3",
+        "images": 48,
+        "leaks": 46,
+        "features": 160,
+        "leak_rate": 0.2875,
+        "risk": 3.0,
+        "protected": 0.9583333333333334,
+        "mask": 0.06336122088962132,
+        "utility": 0.9376250047348953,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 0.4,
+      "method": "M4",
+      "point": {
+        "group": "all",
+        "threshold": 4,
+        "method": "M4",
+        "images": 48,
+        "leaks": 46,
+        "features": 160,
+        "leak_rate": 0.2875,
+        "risk": 3.0,
+        "protected": 0.9583333333333334,
+        "mask": 0.06336122088962132,
+        "utility": 0.9376250047348953,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 0.5,
+      "method": "M1",
+      "point": {
+        "group": "all",
+        "threshold": 0,
+        "method": "M1",
+        "images": 48,
+        "leaks": 3,
+        "features": 160,
+        "leak_rate": 0.01875,
+        "risk": 0.3958333333333333,
+        "protected": 0.9375,
+        "mask": 0.0906821886698405,
+        "utility": 0.8918963588750546,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 0.5,
+      "method": "M2",
+      "point": {
+        "group": "all",
+        "threshold": 4,
+        "method": "M2",
+        "images": 48,
+        "leaks": 46,
+        "features": 160,
+        "leak_rate": 0.2875,
+        "risk": 3.0,
+        "protected": 0.9583333333333334,
+        "mask": 0.06336122088962132,
+        "utility": 0.9376250047348953,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 0.5,
+      "method": "M3",
+      "point": {
+        "group": "all",
+        "threshold": 4,
+        "method": "M3",
+        "images": 48,
+        "leaks": 46,
+        "features": 160,
+        "leak_rate": 0.2875,
+        "risk": 3.0,
+        "protected": 0.9583333333333334,
+        "mask": 0.06336122088962132,
+        "utility": 0.9376250047348953,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 0.5,
+      "method": "M4",
+      "point": {
+        "group": "all",
+        "threshold": 4,
+        "method": "M4",
+        "images": 48,
+        "leaks": 46,
+        "features": 160,
+        "leak_rate": 0.2875,
+        "risk": 3.0,
+        "protected": 0.9583333333333334,
+        "mask": 0.06336122088962132,
+        "utility": 0.9376250047348953,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 0.6,
+      "method": "M1",
+      "point": {
+        "group": "all",
+        "threshold": 0,
+        "method": "M1",
+        "images": 48,
+        "leaks": 3,
+        "features": 160,
+        "leak_rate": 0.01875,
+        "risk": 0.3958333333333333,
+        "protected": 0.9375,
+        "mask": 0.0906821886698405,
+        "utility": 0.8918963588750546,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 0.6,
+      "method": "M2",
+      "point": {
+        "group": "all",
+        "threshold": 8,
+        "method": "M2",
+        "images": 48,
+        "leaks": 96,
+        "features": 160,
+        "leak_rate": 0.6,
+        "risk": 13.8125,
+        "protected": 0.6875,
+        "mask": 0.03769053353203668,
+        "utility": 0.9690836097448042,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 0.6,
+      "method": "M3",
+      "point": {
+        "group": "all",
+        "threshold": 16,
+        "method": "M3",
+        "images": 48,
+        "leaks": 92,
+        "features": 160,
+        "leak_rate": 0.575,
+        "risk": 8.604166666666666,
+        "protected": 0.9166666666666666,
+        "mask": 0.04067966673109266,
+        "utility": 0.9666604518104767,
+        "solver_feasible": 1,
+        "rescan_pass_rate": 0.9583333333333334,
+        "rescan_passed_with_leaks": 46
+      }
+    },
+    {
+      "cap": 0.6,
+      "method": "M4",
+      "point": {
+        "group": "all",
+        "threshold": 16,
+        "method": "M4",
+        "images": 48,
+        "leaks": 91,
+        "features": 160,
+        "leak_rate": 0.56875,
+        "risk": 7.75,
+        "protected": 0.9375,
+        "mask": 0.04129934310913086,
+        "utility": 0.9661571725779396,
+        "solver_feasible": 1,
+        "rescan_pass_rate": 0.9791666666666666,
+        "rescan_passed_with_leaks": 47
+      }
+    },
+    {
+      "cap": 0.7,
+      "method": "M1",
+      "point": {
+        "group": "all",
+        "threshold": 0,
+        "method": "M1",
+        "images": 48,
+        "leaks": 3,
+        "features": 160,
+        "leak_rate": 0.01875,
+        "risk": 0.3958333333333333,
+        "protected": 0.9375,
+        "mask": 0.0906821886698405,
+        "utility": 0.8918963588750546,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 0.7,
+      "method": "M2",
+      "point": {
+        "group": "all",
+        "threshold": 12,
+        "method": "M2",
+        "images": 48,
+        "leaks": 110,
+        "features": 160,
+        "leak_rate": 0.6875,
+        "risk": 25.020833333333332,
+        "protected": 0.3958333333333333,
+        "mask": 0.030634244283040363,
+        "utility": 0.974836961919214,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 0.7,
+      "method": "M3",
+      "point": {
+        "group": "all",
+        "threshold": 16,
+        "method": "M3",
+        "images": 48,
+        "leaks": 92,
+        "features": 160,
+        "leak_rate": 0.575,
+        "risk": 8.604166666666666,
+        "protected": 0.9166666666666666,
+        "mask": 0.04067966673109266,
+        "utility": 0.9666604518104767,
+        "solver_feasible": 1,
+        "rescan_pass_rate": 0.9583333333333334,
+        "rescan_passed_with_leaks": 46
+      }
+    },
+    {
+      "cap": 0.7,
+      "method": "M4",
+      "point": {
+        "group": "all",
+        "threshold": 32,
+        "method": "M4",
+        "images": 48,
+        "leaks": 103,
+        "features": 160,
+        "leak_rate": 0.64375,
+        "risk": 13.416666666666666,
+        "protected": 0.8541666666666666,
+        "mask": 0.03586615456475152,
+        "utility": 0.9706645872412802,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 0.8,
+      "method": "M1",
+      "point": {
+        "group": "all",
+        "threshold": 0,
+        "method": "M1",
+        "images": 48,
+        "leaks": 3,
+        "features": 160,
+        "leak_rate": 0.01875,
+        "risk": 0.3958333333333333,
+        "protected": 0.9375,
+        "mask": 0.0906821886698405,
+        "utility": 0.8918963588750546,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 0.8,
+      "method": "M2",
+      "point": {
+        "group": "all",
+        "threshold": 32,
+        "method": "M2",
+        "images": 48,
+        "leaks": 124,
+        "features": 160,
+        "leak_rate": 0.775,
+        "risk": 30.416666666666668,
+        "protected": 0.5,
+        "mask": 0.025503900316026475,
+        "utility": 0.9790796461789186,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 0.8,
+      "method": "M3",
+      "point": {
+        "group": "all",
+        "threshold": 32,
+        "method": "M3",
+        "images": 48,
+        "leaks": 121,
+        "features": 160,
+        "leak_rate": 0.75625,
+        "risk": 28.791666666666668,
+        "protected": 0.5,
+        "mask": 0.026227845085991755,
+        "utility": 0.9784920742680253,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 0.8,
+      "method": "M4",
+      "point": {
+        "group": "all",
+        "threshold": 40,
+        "method": "M4",
+        "images": 48,
+        "leaks": 120,
+        "features": 160,
+        "leak_rate": 0.75,
+        "risk": 27.625,
+        "protected": 0.625,
+        "mask": 0.02690511279635959,
+        "utility": 0.9779423976297834,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 1,
+      "method": "M1",
+      "point": {
+        "group": "all",
+        "threshold": 0,
+        "method": "M1",
+        "images": 48,
+        "leaks": 3,
+        "features": 160,
+        "leak_rate": 0.01875,
+        "risk": 0.3958333333333333,
+        "protected": 0.9375,
+        "mask": 0.0906821886698405,
+        "utility": 0.8918963588750546,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 1,
+      "method": "M2",
+      "point": {
+        "group": "all",
+        "threshold": 32,
+        "method": "M2",
+        "images": 48,
+        "leaks": 124,
+        "features": 160,
+        "leak_rate": 0.775,
+        "risk": 30.416666666666668,
+        "protected": 0.5,
+        "mask": 0.025503900316026475,
+        "utility": 0.9790796461789186,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 1,
+      "method": "M3",
+      "point": {
+        "group": "all",
+        "threshold": 32,
+        "method": "M3",
+        "images": 48,
+        "leaks": 121,
+        "features": 160,
+        "leak_rate": 0.75625,
+        "risk": 28.791666666666668,
+        "protected": 0.5,
+        "mask": 0.026227845085991755,
+        "utility": 0.9784920742680253,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    },
+    {
+      "cap": 1,
+      "method": "M4",
+      "point": {
+        "group": "all",
+        "threshold": 40,
+        "method": "M4",
+        "images": 48,
+        "leaks": 120,
+        "features": 160,
+        "leak_rate": 0.75,
+        "risk": 27.625,
+        "protected": 0.625,
+        "mask": 0.02690511279635959,
+        "utility": 0.9779423976297834,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      }
+    }
+  ],
+  "equal_leakage": [
+    {
+      "first": {
+        "group": "all",
+        "threshold": 0,
+        "method": "M1",
+        "images": 48,
+        "leaks": 3,
+        "features": 160,
+        "leak_rate": 0.01875,
+        "risk": 0.3958333333333333,
+        "protected": 0.9375,
+        "mask": 0.0906821886698405,
+        "utility": 0.8918963588750546,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      },
+      "second": {
+        "group": "all",
+        "threshold": 0,
+        "method": "M2",
+        "images": 48,
+        "leaks": 3,
+        "features": 160,
+        "leak_rate": 0.01875,
+        "risk": 0.3958333333333333,
+        "protected": 0.9375,
+        "mask": 0.0906821886698405,
+        "utility": 0.8918963588750546,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      },
+      "utility_delta": 0.0
+    },
+    {
+      "first": {
+        "group": "all",
+        "threshold": 0,
+        "method": "M1",
+        "images": 48,
+        "leaks": 3,
+        "features": 160,
+        "leak_rate": 0.01875,
+        "risk": 0.3958333333333333,
+        "protected": 0.9375,
+        "mask": 0.0906821886698405,
+        "utility": 0.8918963588750546,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      },
+      "second": {
+        "group": "all",
+        "threshold": 0,
+        "method": "M3",
+        "images": 48,
+        "leaks": 3,
+        "features": 160,
+        "leak_rate": 0.01875,
+        "risk": 0.3958333333333333,
+        "protected": 0.9375,
+        "mask": 0.0906821886698405,
+        "utility": 0.8918963588750546,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      },
+      "utility_delta": 0.0
+    },
+    {
+      "first": {
+        "group": "all",
+        "threshold": 0,
+        "method": "M1",
+        "images": 48,
+        "leaks": 3,
+        "features": 160,
+        "leak_rate": 0.01875,
+        "risk": 0.3958333333333333,
+        "protected": 0.9375,
+        "mask": 0.0906821886698405,
+        "utility": 0.8918963588750546,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      },
+      "second": {
+        "group": "all",
+        "threshold": 0,
+        "method": "M4",
+        "images": 48,
+        "leaks": 3,
+        "features": 160,
+        "leak_rate": 0.01875,
+        "risk": 0.3958333333333333,
+        "protected": 0.9375,
+        "mask": 0.0906821886698405,
+        "utility": 0.8918963588750546,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      },
+      "utility_delta": 0.0
+    },
+    {
+      "first": {
+        "group": "all",
+        "threshold": 0,
+        "method": "M2",
+        "images": 48,
+        "leaks": 3,
+        "features": 160,
+        "leak_rate": 0.01875,
+        "risk": 0.3958333333333333,
+        "protected": 0.9375,
+        "mask": 0.0906821886698405,
+        "utility": 0.8918963588750546,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      },
+      "second": {
+        "group": "all",
+        "threshold": 0,
+        "method": "M3",
+        "images": 48,
+        "leaks": 3,
+        "features": 160,
+        "leak_rate": 0.01875,
+        "risk": 0.3958333333333333,
+        "protected": 0.9375,
+        "mask": 0.0906821886698405,
+        "utility": 0.8918963588750546,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      },
+      "utility_delta": 0.0
+    },
+    {
+      "first": {
+        "group": "all",
+        "threshold": 4,
+        "method": "M2",
+        "images": 48,
+        "leaks": 46,
+        "features": 160,
+        "leak_rate": 0.2875,
+        "risk": 3.0,
+        "protected": 0.9583333333333334,
+        "mask": 0.06336122088962132,
+        "utility": 0.9376250047348953,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      },
+      "second": {
+        "group": "all",
+        "threshold": 4,
+        "method": "M3",
+        "images": 48,
+        "leaks": 46,
+        "features": 160,
+        "leak_rate": 0.2875,
+        "risk": 3.0,
+        "protected": 0.9583333333333334,
+        "mask": 0.06336122088962132,
+        "utility": 0.9376250047348953,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      },
+      "utility_delta": 0.0
+    },
+    {
+      "first": {
+        "group": "all",
+        "threshold": 20,
+        "method": "M2",
+        "images": 48,
+        "leaks": 121,
+        "features": 160,
+        "leak_rate": 0.75625,
+        "risk": 28.791666666666668,
+        "protected": 0.5,
+        "mask": 0.026227845085991755,
+        "utility": 0.9784920742680253,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      },
+      "second": {
+        "group": "all",
+        "threshold": 32,
+        "method": "M3",
+        "images": 48,
+        "leaks": 121,
+        "features": 160,
+        "leak_rate": 0.75625,
+        "risk": 28.791666666666668,
+        "protected": 0.5,
+        "mask": 0.026227845085991755,
+        "utility": 0.9784920742680253,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      },
+      "utility_delta": 0.0
+    },
+    {
+      "first": {
+        "group": "all",
+        "threshold": 0,
+        "method": "M2",
+        "images": 48,
+        "leaks": 3,
+        "features": 160,
+        "leak_rate": 0.01875,
+        "risk": 0.3958333333333333,
+        "protected": 0.9375,
+        "mask": 0.0906821886698405,
+        "utility": 0.8918963588750546,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      },
+      "second": {
+        "group": "all",
+        "threshold": 0,
+        "method": "M4",
+        "images": 48,
+        "leaks": 3,
+        "features": 160,
+        "leak_rate": 0.01875,
+        "risk": 0.3958333333333333,
+        "protected": 0.9375,
+        "mask": 0.0906821886698405,
+        "utility": 0.8918963588750546,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      },
+      "utility_delta": 0.0
+    },
+    {
+      "first": {
+        "group": "all",
+        "threshold": 4,
+        "method": "M2",
+        "images": 48,
+        "leaks": 46,
+        "features": 160,
+        "leak_rate": 0.2875,
+        "risk": 3.0,
+        "protected": 0.9583333333333334,
+        "mask": 0.06336122088962132,
+        "utility": 0.9376250047348953,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      },
+      "second": {
+        "group": "all",
+        "threshold": 4,
+        "method": "M4",
+        "images": 48,
+        "leaks": 46,
+        "features": 160,
+        "leak_rate": 0.2875,
+        "risk": 3.0,
+        "protected": 0.9583333333333334,
+        "mask": 0.06336122088962132,
+        "utility": 0.9376250047348953,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      },
+      "utility_delta": 0.0
+    },
+    {
+      "first": {
+        "group": "all",
+        "threshold": 0,
+        "method": "M3",
+        "images": 48,
+        "leaks": 3,
+        "features": 160,
+        "leak_rate": 0.01875,
+        "risk": 0.3958333333333333,
+        "protected": 0.9375,
+        "mask": 0.0906821886698405,
+        "utility": 0.8918963588750546,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      },
+      "second": {
+        "group": "all",
+        "threshold": 0,
+        "method": "M4",
+        "images": 48,
+        "leaks": 3,
+        "features": 160,
+        "leak_rate": 0.01875,
+        "risk": 0.3958333333333333,
+        "protected": 0.9375,
+        "mask": 0.0906821886698405,
+        "utility": 0.8918963588750546,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      },
+      "utility_delta": 0.0
+    },
+    {
+      "first": {
+        "group": "all",
+        "threshold": 4,
+        "method": "M3",
+        "images": 48,
+        "leaks": 46,
+        "features": 160,
+        "leak_rate": 0.2875,
+        "risk": 3.0,
+        "protected": 0.9583333333333334,
+        "mask": 0.06336122088962132,
+        "utility": 0.9376250047348953,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      },
+      "second": {
+        "group": "all",
+        "threshold": 4,
+        "method": "M4",
+        "images": 48,
+        "leaks": 46,
+        "features": 160,
+        "leak_rate": 0.2875,
+        "risk": 3.0,
+        "protected": 0.9583333333333334,
+        "mask": 0.06336122088962132,
+        "utility": 0.9376250047348953,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      },
+      "utility_delta": 0.0
+    },
+    {
+      "first": {
+        "group": "all",
+        "threshold": 8,
+        "method": "M3",
+        "images": 48,
+        "leaks": 81,
+        "features": 160,
+        "leak_rate": 0.50625,
+        "risk": 5.166666666666667,
+        "protected": 0.9791666666666666,
+        "mask": 0.04579899046156141,
+        "utility": 0.9624427618435719,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      },
+      "second": {
+        "group": "all",
+        "threshold": 8,
+        "method": "M4",
+        "images": 48,
+        "leaks": 81,
+        "features": 160,
+        "leak_rate": 0.50625,
+        "risk": 5.166666666666667,
+        "protected": 0.9791666666666666,
+        "mask": 0.04579899046156141,
+        "utility": 0.9624427618435719,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      },
+      "utility_delta": 0.0
+    },
+    {
+      "first": {
+        "group": "all",
+        "threshold": 12,
+        "method": "M3",
+        "images": 48,
+        "leaks": 83,
+        "features": 160,
+        "leak_rate": 0.51875,
+        "risk": 6.125,
+        "protected": 0.9375,
+        "mask": 0.04490444395277235,
+        "utility": 0.9631782714238691,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      },
+      "second": {
+        "group": "all",
+        "threshold": 12,
+        "method": "M4",
+        "images": 48,
+        "leaks": 83,
+        "features": 160,
+        "leak_rate": 0.51875,
+        "risk": 6.125,
+        "protected": 0.9375,
+        "mask": 0.04490444395277235,
+        "utility": 0.9631782714238691,
+        "solver_feasible": 1,
+        "rescan_pass_rate": null,
+        "rescan_passed_with_leaks": null
+      },
+      "utility_delta": 0.0
+    }
+  ]
+}

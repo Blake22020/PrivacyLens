@@ -109,6 +109,8 @@ PYTHON="$PWD/artifacts/android-python/bin/python" bash scripts/build-android.sh
 
 [Сравнение и разбор ошибок](docs/results.md) · [Модель риска и методика](docs/methodology.md) · [Рамки и счётчики](docs/detection.json)
 
+[PrivacyCut на 48 размеченных сценах и повторный прогон IDSpace](experiments/privacycut/README.md)
+
 ```bash
 .venv/bin/python -m pytest -q tests
 .venv/bin/python -m engine.bench --count 400 --split all --scenario conference --threshold 16 \
