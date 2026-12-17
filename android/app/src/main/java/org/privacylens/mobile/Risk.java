@@ -32,7 +32,7 @@ final class Risk {
         return scenarios.optJSONObject(key).optInt("threshold");
     }
     static class Settings {
-        String scenario = "conference", method = "all", effect = "solid";
+        String scenario = "conference", method = "exact", effect = "solid";
         int limit = 16;
         Settings copy() {
             Settings s = new Settings();
@@ -131,10 +131,8 @@ final class Risk {
         for (Hit f : hits) f.selected = all || critical.contains(f.kind) || fixed(f);
         if (all)
             return "ALL";
-        if (hits.size() > 70) {
-            for (Hit f : hits) f.selected = true;
-            return "ALL_FALLBACK";
-        }
+        // Dense scans also use threshold-driven greedy selection; never switch
+        // implicitly to the mask-all baseline.
         Score best = evaluate(hits, s, masks(hits), order, false, false);
         while (!best.feasible) {
             Hit next = null;

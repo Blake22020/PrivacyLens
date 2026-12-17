@@ -60,7 +60,11 @@ public final class MainActivity extends Activity {
         settings.scenario = prefs.getString("scenario", "conference");
         settings.limit = prefs.getInt("limit", risk.threshold(settings.scenario));
         settings.effect = prefs.getString("effect", "solid");
-        settings.method = prefs.getString("method", "all");
+        // Older versions defaulted to "all" and also persisted that default.
+        // Migrate it once to PrivacyCut; explicit choices made hereafter persist.
+        String legacyMethod = prefs.getString("method", settings.method);
+        settings.method = prefs.getString("threshold_method",
+                "all".equals(legacyMethod) ? settings.method : legacyMethod);
         lesson = !prefs.getBoolean("introduced", false);
         prefs.edit().putBoolean("introduced", true).apply();
         ui = new Ui(this, prefs.getBoolean("light", false));
@@ -409,12 +413,12 @@ public final class MainActivity extends Activity {
     private void options() {
         Sheet sheet = new Sheet(ui, "Настройки");
         Risk.Settings draft = settings.copy();
-        List<String> methods = Arrays.asList("all", "exact", "greedy");
+        List<String> methods = Arrays.asList("exact", "greedy", "all");
         List<String> effects = Arrays.asList("adaptive", "solid", "pixelate", "blur");
         sheet.choice("Как скрыть",
                 Arrays.asList("Автоматически", "Сплошная маска", "Пикселизация", "Размытие"),
                 effects.indexOf(draft.effect), i -> draft.effect = effects.get(i));
-        sheet.choice("Алгоритм", Arrays.asList("Скрыть всё", "Точный подбор", "Быстрый · жадный"),
+        sheet.choice("Алгоритм", Arrays.asList("PrivacyCut · точный подбор", "Быстрый · жадный", "Скрыть всё"),
                 methods.indexOf(draft.method), i -> draft.method = methods.get(i));
         sheet.policy(risk, draft);
         sheet.note("При подборе часть данных может остаться видимой. Чем ниже порог, тем строже отбор.");
@@ -432,7 +436,7 @@ public final class MainActivity extends Activity {
             prefs.edit()
                     .putString("scenario", draft.scenario)
                     .putString("effect", draft.effect)
-                    .putString("method", draft.method)
+                    .putString("threshold_method", draft.method)
                     .putInt("limit", draft.limit)
                     .apply();
             settings = draft;

@@ -48,6 +48,82 @@ public class Integration {
         }
     }
     @Test
+    public void thresholdSelectionKeepsAllowedFindings() {
+        Risk risk = new Risk(RuntimeEnvironment.getApplication().getAssets());
+        Risk.Settings settings = new Risk.Settings();
+        assertEquals("exact", settings.method);
+        settings.limit = 16;
+        Hit face = new Hit("face", new Rect(0, 0, 20, 20), 1);
+        Hit city = new Hit("city", new Rect(30, 0, 50, 20), 1);
+        Hit phone = new Hit("phone", new Rect(60, 0, 80, 20), 1);
+        java.util.List<Hit> hits = java.util.Arrays.asList(face, city, phone);
+        for (String method : new String[] {"exact", "greedy"}) {
+            settings.method = method;
+            risk.optimize(hits, settings, 3);
+            Risk.Score score = risk.score(hits, settings, false);
+            assertTrue(score.feasible);
+            assertEquals(16.0, score.risk, 1e-8);
+            assertTrue(phone.selected);
+            assertFalse(face.selected);
+            assertFalse(city.selected);
+        }
+        settings.method = "exact";
+        settings.limit = 10;
+        risk.optimize(hits, settings, 3);
+        assertTrue(face.selected);
+        assertTrue(phone.selected);
+        assertFalse(city.selected);
+        assertEquals(2.0, risk.score(hits, settings, false).risk, 1e-8);
+        settings.method = "all";
+        risk.optimize(hits, settings, 3);
+        assertEquals(0.0, risk.score(hits, settings, false).risk, 1e-8);
+    }
+
+    @Test
+    public void denseScanDoesNotFallBackToMaskAll() {
+        Risk risk = new Risk(RuntimeEnvironment.getApplication().getAssets());
+        Risk.Settings settings = new Risk.Settings();
+        java.util.List<Hit> hits = new java.util.ArrayList<>();
+        for (int i = 0; i < 71; i++)
+            hits.add(new Hit("city", new Rect(i * 3, 0, i * 3 + 2, 2), 0.1));
+        assertEquals("GREEDY_FALLBACK", risk.optimize(hits, settings, 3));
+        assertTrue(risk.score(hits, settings, false).feasible);
+        assertEquals(14.2, risk.score(hits, settings, false).risk, 1e-8);
+        assertTrue(hits.stream().noneMatch(f -> f.selected));
+    }
+
+    @Test
+    public void rescanMasksOnlyWhatIsRequired() {
+        Risk risk = new Risk(RuntimeEnvironment.getApplication().getAssets());
+        Risk.Settings settings = new Risk.Settings();
+        Bitmap image = Bitmap.createBitmap(100, 100, Bitmap.Config.ARGB_8888);
+        try {
+            Document document = new Document(risk, settings, image, new Detector.Scan());
+            Detector.Scan residual = new Detector.Scan();
+            Hit face = new Hit("face", new Rect(0, 0, 20, 20), 1);
+            Hit city = new Hit("city", new Rect(30, 0, 50, 20), 1);
+            Hit phone = new Hit("phone", new Rect(60, 0, 80, 20), 1);
+            residual.hits.add(face);
+            residual.hits.add(city);
+            residual.hits.add(phone);
+            assertTrue(document.addVerificationMasks(residual));
+            assertEquals(1, document.automatic.size());
+            assertEquals(phone.box, document.automatic.get(0));
+            residual.hits.remove(phone);
+            assertFalse(document.addVerificationMasks(residual));
+            assertEquals(1, document.automatic.size());
+            settings.limit = 10;
+            assertTrue(document.addVerificationMasks(residual));
+            assertEquals(2, document.automatic.size());
+            assertEquals(face.box, document.automatic.get(1));
+            residual.hits.remove(face);
+            assertFalse(document.addVerificationMasks(residual));
+        } finally {
+            image.recycle();
+        }
+    }
+
+    @Test
     public void sensitiveLabels() {
         assertEquals("secret", Detector.kind("Дата рождения: 01.02.2000"));
         assertEquals("secret", Detector.kind("Логин: example"));
@@ -176,8 +252,9 @@ public class Integration {
         assertTrue(doc.canSave());
         assertNotNull(doc.verified);
         assertTrue(doc.remaining.risk <= doc.settings.limit);
-        assertEquals(5, doc.hits.size());
-        assertEquals(5, doc.current.hidden);
+        assertEquals("exact", doc.settings.method);
+        assertEquals(5, doc.scan.hits.size());
+        assertTrue(doc.current.feasible);
         pinch(m);
         tap("Показать оригинал");
         snap("before-auto", 390, 790);
@@ -192,12 +269,13 @@ public class Integration {
         assertTrue(m.compare);
         snap("split", 390, 790);
         tap("К маскам");
-        tap("Находки · 5");
+        tap("Находки · " + doc.hits.size());
         panel("found");
         tap("Проверить");
         await();
         panel("verified");
-        assertEquals(0, doc.checked.hits.size());
+        assertTrue(doc.remaining.feasible);
+        assertTrue(doc.remaining.risk <= doc.settings.limit + 1e-8);
         assertTrue(doc.canSave());
         assertNotNull(doc.verified);
 
@@ -351,8 +429,10 @@ public class Integration {
         assertTrue(doc.canSave());
         assertNotNull(doc.verified);
         Hit phone = doc.hits.stream().filter(x -> x.kind.equals("phone")).findFirst().get();
-        assertTrue(phone.selected);
-        phone.selected = false;
+        assertTrue(Risk.covered(Risk.masks(doc.hits), phone.box));
+        for (Hit hit : doc.scan.hits)
+            hit.selected = false;
+        doc.automatic.clear();
         m.edited();
         assertFalse(doc.canSave());
         tap("Проверить");

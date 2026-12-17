@@ -68,7 +68,7 @@ final class Document {
     void prepare(Detector detector) throws Exception {
         // Make the initial selection safe before examining the rendered output.
         if (!current.feasible) {
-            for (Hit hit : scan.hits) hit.selected = true;
+            status = risk.optimize(hits, settings, 3);
             changed();
         }
         // Every retry adds previously uncovered pixels to the solid masks.
@@ -78,22 +78,34 @@ final class Document {
             verify(detector);
             if (pass >= 3 || !checked.tags.isEmpty() || remaining.feasible)
                 return;
-            // A finding can survive a blur or pixelation. Only count the solid
-            // masks added by verification when deciding whether it has been retried.
-            Region covered = new Region();
-            for (Rect box : automatic) covered.union(box);
-            boolean added = false;
-            for (Hit hit : checked.hits) {
-                if (hit.box != null && !hit.box.isEmpty() && !Risk.covered(covered, hit.box)) {
-                    automatic.add(new Rect(hit.box));
-                    covered.union(hit.box);
-                    added = true;
-                }
-            }
-            if (!added)
+            if (!addVerificationMasks(checked))
                 return;
             changed();
         }
+    }
+    // Select only the additional masks needed by the actual PNG findings.
+    // Previously masked regions are not credited in this new risk calculation:
+    // a detector may still read a finding after blur or pixelation.
+    boolean addVerificationMasks(Detector.Scan residual) {
+        if (!residual.tags.isEmpty() || risk.score(residual.hits, settings, true).feasible)
+            return false;
+        List<Hit> candidates = new ArrayList<>();
+        for (Hit hit : residual.hits)
+            candidates.add(new Hit(hit.kind, hit.box, hit.confidence));
+        risk.optimize(candidates, settings, 3);
+
+        Region covered = new Region();
+        for (Rect box : automatic) covered.union(box);
+        boolean added = false;
+        for (Hit hit : candidates) {
+            if (hit.selected && hit.box != null && !hit.box.isEmpty()
+                    && !Risk.covered(covered, hit.box)) {
+                automatic.add(new Rect(hit.box));
+                covered.union(hit.box);
+                added = true;
+            }
+        }
+        return added;
     }
     boolean canSave() {
         return current.feasible && checked != null && verified != null && checked.ready
