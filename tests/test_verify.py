@@ -2,12 +2,13 @@ import hashlib
 import io
 import json
 import zipfile
+from pathlib import Path
 
 import pytest
 from PIL import Image, ImageDraw, PngImagePlugin
 
 from engine import service
-from engine.detect import MODELS, ROOT, open_image, text_regions
+from engine.detect import MODELS, open_image, text_regions
 from engine.verify import mask_parameters, png_clean, render
 
 
@@ -107,9 +108,9 @@ def test_adaptive_pixelation_and_manual_style_override(tmp_path, monkeypatch):
         assert output.getpixel((8, 20)) == (255, 255, 255)
 
 
-@pytest.mark.skipif(not (MODELS / "yunet.onnx").is_file() or
-                    not (ROOT / "docs/media/sample-before.png").is_file(), reason="Run model setup first")
+@pytest.mark.skipif(not (MODELS / "yunet.onnx").is_file(), reason="Run model setup first")
 def test_actual_detectors_and_export_use_verified_bytes(tmp_path, monkeypatch):
+    fixture = Path(__file__).with_name("fixtures") / "export-card.png"
     analyze = service.analyze
     scans = []
 
@@ -120,7 +121,7 @@ def test_actual_detectors_and_export_use_verified_bytes(tmp_path, monkeypatch):
     monkeypatch.setattr(service, "analyze", count_scan)
     monkeypatch.setattr("engine.verify.analyze", count_scan)
     workspace = service.Workspace(tmp_path)
-    picture = workspace.execute("load", {"path": str(ROOT / "docs/media/sample-before.png")})
+    picture = workspace.execute("load", {"path": str(fixture)})
     assert picture["ready"]
     assert {"name", "school", "qr", "metadata"} <= {feature["kind"] for feature in picture["features"]}
     assert not any(feature["kind"] == "plate" for feature in picture["features"])
@@ -136,13 +137,13 @@ def test_actual_detectors_and_export_use_verified_bytes(tmp_path, monkeypatch):
     changed = workspace.execute("prepare", {**options, "manual": [[50, 45, 300, 110]]})
     assert not first["exportable"] and not changed["exportable"]
     assert first["verification"]["sha256"] != changed["verification"]["sha256"]
-    assert scans == ["sample-before.png"]
+    assert scans == [fixture.name]
     with pytest.raises(ValueError):
         workspace.execute("export", {"path": str(png), "sha256": changed["verification"]["sha256"]})
     assert not png.exists()
     checked = workspace.execute("verify", options)
     assert checked["exportable"], checked["verification"]
-    assert scans == ["sample-before.png", "redacted.png"]
+    assert scans == [fixture.name, "redacted.png"]
     with pytest.raises(ValueError, match="изменился"):
         workspace.execute("export", {"path": str(png), "sha256": changed["verification"]["sha256"]})
     digest = checked["verification"]["sha256"]
