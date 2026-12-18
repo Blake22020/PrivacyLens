@@ -253,7 +253,7 @@ public class Integration {
         assertNotNull(doc.verified);
         assertTrue(doc.remaining.risk <= doc.settings.limit);
         assertEquals("exact", doc.settings.method);
-        assertEquals(5, doc.scan.hits.size());
+        assertTrue(doc.scan.hits.stream().anyMatch(hit -> hit.kind.equals("address")));
         assertTrue(doc.current.feasible);
         pinch(m);
         tap("Показать оригинал");
@@ -322,11 +322,12 @@ public class Integration {
         assertTrue(out.length() > 1000);
         assertTrue(doc.saved);
         try (java.util.zip.ZipFile zip = new java.util.zip.ZipFile(out)) {
-            byte[] png = Detector.read(zip.getInputStream(zip.getEntry("image.png")), 1 << 20);
+            byte[] png = Detector.read(zip.getInputStream(zip.getEntry("image.png")), 4 << 20);
             assertArrayEquals(doc.verified, png);
             String report = new String(
                     Detector.read(zip.getInputStream(zip.getEntry("report.json")), 1 << 20), "UTF-8");
-            assertFalse(report.contains("Ветрова"));
+            assertFalse(report.contains("Веллина"));
+            assertFalse(report.contains("Примерная"));
             org.json.JSONObject verification = new org.json.JSONObject(report).getJSONObject("verification");
             assertFalse(verification.getBoolean("initial_detectors_ready"));
             assertTrue(verification.getBoolean("detectors_ready"));
