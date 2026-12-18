@@ -30,7 +30,8 @@ try {
     if (-not $crt) { throw 'Install the x64 Visual C++ Redistributable component in Visual Studio Build Tools.' }
     Copy-Item (Join-Path $crt.DirectoryName '*.dll') -Destination (Split-Path $python)
 
-    Invoke-BuildStep uv @('pip', 'install', '--python', $python, '-r', 'requirements.txt')
+    # Install into the project-local Python copy that will be shipped in the installer.
+    Invoke-BuildStep uv @('pip', 'install', '--break-system-packages', '--python', $python, '-r', 'requirements.txt')
     Invoke-BuildStep $python @('scripts/models.py')
     Invoke-BuildStep $python @('-X', 'utf8', '-m', 'pytest', '-q', 'tests')
     Invoke-BuildStep npm.cmd @('ci')

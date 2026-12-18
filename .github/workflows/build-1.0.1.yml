@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: f5a0d898a8eb1be162f4ea353639ac9905eb92fa
+          ref: bcd9de972f6febb95bb83f492de6465f9942c43f
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -33,7 +33,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: f5a0d898a8eb1be162f4ea353639ac9905eb92fa
+          ref: bcd9de972f6febb95bb83f492de6465f9942c43f
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -58,3 +58,31 @@ jobs:
             artifacts/release-v1.0.1/PrivacyLens-linux-x86_64.tar.gz
             artifacts/release-v1.0.1/install-linux.sh
           if-no-files-found: error
+  draft:
+    needs: [windows, linux]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: PrivacyLens-1.0.1-*
+          merge-multiple: true
+          path: release
+      - name: Save desktop builds to the release draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          cd release
+          test -s PrivacyLens_1.0.1_x64-setup.exe
+          test -s PrivacyLens-linux-x86_64.tar.gz
+          test -s install-linux.sh
+          sha256sum PrivacyLens_1.0.1_x64-setup.exe PrivacyLens-linux-x86_64.tar.gz install-linux.sh > SHA256SUMS
+          cat > notes.md <<'NOTES'
+          - Новый встроенный пример: фото с квитанцией, на которой видны вымышленные имя, адрес и телефон. В README показан результат со сплошной маской.
+          - Улучшено обнаружение документов. Добавлена оценка PrivacyCut на 48 размеченных сценах.
+          - Исправлены пороговый подбор масок и повторная проверка PNG на Android.
+          NOTES
+          gh release create v1.0.1 --draft --target bcd9de972f6febb95bb83f492de6465f9942c43f --title "PrivacyLens 1.0.1" --notes-file notes.md PrivacyLens_1.0.1_x64-setup.exe PrivacyLens-linux-x86_64.tar.gz install-linux.sh SHA256SUMS
