@@ -1,6 +1,6 @@
 {
   "productName": "PrivacyLens",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "identifier": "org.privacylens.desktop",
   "build": {"beforeDevCommand": "npm run dev", "devUrl": "http://127.0.0.1:1438", "beforeBuildCommand": "npm run build", "frontendDist": "../dist"},
   "app": {

@@ -18,7 +18,8 @@ export async function openBrowserImage(file?:File) {
     canvas.getContext('2d')!.drawImage(source,0,0);
     const preview = canvas.toDataURL();
     if (!preview.startsWith('data:image/png')) throw new Error();
-    const boxes:Box[] = file ? [] : [[54,136,311,174],[50,179,438,216],[61,220,366,257],[715,249,818,352]];
+    // Cover the personal details on the delivery slip in the bundled 1200 × 900 photo.
+    const boxes:Box[] = file ? [] : [[728,641,1154,825]];
     return {picture:{name:file?.name ?? 'Пример.png', width,height,preview,
       features:[],critical:[],ready:false,tags:[],notes:[]}, boxes};
   } catch(e) {
